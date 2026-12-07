@@ -10,7 +10,7 @@
 ## In progress
 - Credits bought (badge shows 1000). ~26 credits/image + 30/3D.
 - Dad chibi: 4 images made in Aimia (Chrome tab makerworld.com/en/makerlab/aimia/generate/144944).
-  Options 3+4 (Seedream) look best (1+2 added a cap). Waiting for Jacob to pick, then 'Use for 3D generation' + Download 3MF
+  Round 1 rejected (heads too big; cap is fine). Round 2 (normal heads, 974 credits left) shown; waiting for pick or "between" style. Then "Use for 3D generation" + Download 3MF
 - Waiting for him to say who is in each photo in private/:
   kid.jpg (boy at canyon - Ben or Henry?), girl.jpg (sunglasses - Makenna/Mom/Oriana?),
   anime-art.png (artist "sketchtenou" art - maybe for Oriana; personal only, never publish)
