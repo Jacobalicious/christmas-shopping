@@ -4,7 +4,7 @@
 - PICKS.md: chosen gifts so far
 - Repo public at github.com/Jacobalicious/christmas-shopping
 ## In progress
-- GitHub Pages NOT enabled yet (Jacob must run the gh api pages command; classifier blocks Claude)
+- Chibi figure of Jacob via MakerWorld MakerLab (Aimia / Hi3D tool) in his Chrome; waiting on him to log in. Photo: private/face-photo.png (git-ignored). Blender MCP addon installed+connected but no generator keys
 ## Next
 - Jacob picks from cute lists; then fill CARDS with each person's message; Jacob prints models; write tags with NFC Tools
 ## Must know
