@@ -8,9 +8,10 @@
 - Blender MCP addon installed + connected, but no generator keys (not needed; using Aimia)
 
 ## In progress
-- Jacob is buying Aimia credits (350 credits = $3). Free uses are gone; ~26 credits/image + 30/3D.
+- Credits bought (badge shows 1000). ~26 credits/image + 30/3D.
+- Dad chibi: 4 images made in Aimia (Chrome tab makerworld.com/en/makerlab/aimia/generate/144944).
+  Options 3+4 (Seedream) look best (1+2 added a cap). Waiting for Jacob to pick, then 'Use for 3D generation' + Download 3MF
 - Waiting for him to say who is in each photo in private/:
-  dad.jpg (Jacob + Dad, Dad = red "Rocket" moto jacket, right side - plan: chibi on motorcycle),
   kid.jpg (boy at canyon - Ben or Henry?), girl.jpg (sunglasses - Makenna/Mom/Oriana?),
   anime-art.png (artist "sketchtenou" art - maybe for Oriana; personal only, never publish)
 
