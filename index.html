@@ -81,6 +81,7 @@ const IDEAS = [
   { id:'stand', t:'Phone / headphone stand with name', tag:'friends', g:55, hrs:3, extra:0, why:'Useful desk thing in their favourite colours.' },
 ];
 
+const NFC = 0.25; // NTAG215 sticker, ~$12.50 / 50 on Amazon (B087M9FLM4)
 const $ = s => document.querySelector(s);
 const store = JSON.parse(localStorage.getItem('xmas') || '{"people":[],"perKg":15,"budget":10}');
 let filter = 'all';
@@ -109,13 +110,16 @@ function render() {
 
   let grand = 0, hrs = 0;
   $('#people').innerHTML = store.people.map((p, n) => {
-    const total = p.gifts.reduce((s, id) => s + cost(byId(id)), 0);
+    const total = p.gifts.reduce((s, id) => s + cost(byId(id)), 0) + (p.nfc ? NFC * p.gifts.length : 0);
+    const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '');
     grand += total; hrs += p.gifts.reduce((s, id) => s + byId(id).hrs, 0);
     return `<div class="person">
       <div class="top"><b>${p.name}</b>
         <span class="${total > store.budget ? 'over' : 'ok'}">${money(total)} / ${money(+store.budget)}</span>
         <button class="ghost" data-del="${n}">✕</button></div>
       ${p.likes ? `<div class="who">Likes: ${p.likes}</div>` : ''}
+      <div class="who"><label><input type="checkbox" data-nfc="${n}" ${p.nfc?'checked':''}> NFC tag in each gift (+${money(NFC)})</label>
+        ${p.nfc ? ` · <a href="card.html#${slug}" target="_blank" style="color:var(--gold)">card page #${slug}</a>` : ''}</div>
       <ul>${p.gifts.map((id, k) => `<li>${byId(id).t} – ${money(cost(byId(id)))}<button class="ghost" data-rm="${n}:${k}">remove</button></li>`).join('') || '<li class="who">nothing yet</li>'}</ul>
     </div>`;
   }).join('') || '<div class="who">No one yet. Add the people you\'re buying for.</div>';
@@ -130,6 +134,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const d = e.target.dataset;
+  if (d.nfc) { store.people[+d.nfc].nfc = e.target.checked; save(); render(); return; }
   if (d.give && e.target.value !== '') { store.people[+e.target.value].gifts.push(d.give); save(); render(); }
 });
 $('#addPerson').onclick = () => {
