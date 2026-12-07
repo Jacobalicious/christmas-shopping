@@ -1,7 +1,7 @@
 ## Done
 - index.html: gift planner (ideas, people, budget, NFC tickbox), localStorage
 - card.html: NFC tap-to-open card; content in CARDS object, tag holds card.html#key
-- PICKS.md: first picks (Jacob only liked Oriana Totoro 641002); cute options in research/cute-picks*.md
+- PICKS.md: chosen gifts so far
 - Repo public at github.com/Jacobalicious/christmas-shopping
 ## In progress
 - GitHub Pages NOT enabled yet (Jacob must run the gh api pages command; classifier blocks Claude)
