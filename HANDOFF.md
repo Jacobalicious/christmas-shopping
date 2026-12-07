@@ -1,12 +1,30 @@
 ## Done
 - index.html: gift planner (ideas, people, budget, NFC tickbox), localStorage
-- card.html: NFC tap-to-open card; content in CARDS object, tag holds card.html#key
-- PICKS.md: chosen gifts so far
-- Repo public at github.com/Jacobalicious/christmas-shopping
+- card.html: NFC tap-to-open card; messages in CARDS object, tag holds card.html#key
+- PICKS.md: gifts chosen so far per person (MakerWorld links)
+- Repo public: github.com/Jacobalicious/christmas-shopping
+- Chibi of Jacob made in MakerWorld MakerLab "Aimia" (in Jacob's Chrome, logged in):
+  Image mode (photo + chibi prompt -> 4 pics) -> "Use for 3D generation" (Meshy, textured) -> Download 3MF
+- Blender MCP addon installed + connected, but no generator keys (not needed; using Aimia)
+
 ## In progress
-- Chibi of Jacob made in MakerLab Aimia (image mode -> chibi pic -> 3D, Meshy textured). Free uses gone; ~30 credits per 3D (~$0.25; 350cr=$3). Photo in private/ (git-ignored)
+- Jacob is buying Aimia credits (350 credits = $3). Free uses are gone; ~26 credits/image + 30/3D.
+- Waiting for him to say who is in each photo in private/:
+  dad.jpg (Jacob + Dad, Dad = red "Rocket" moto jacket, right side - plan: chibi on motorcycle),
+  kid.jpg (boy at canyon - Ben or Henry?), girl.jpg (sunglasses - Makenna/Mom/Oriana?),
+  anime-art.png (artist "sketchtenou" art - maybe for Oriana; personal only, never publish)
+
 ## Next
-- Jacob picks from cute lists; then fill CARDS with each person's message; Jacob prints models; write tags with NFC Tools
+1. Once credits + names known: screen helper makes a chibi per photo in Aimia, downloads 3MF
+2. Still open gifts: Max, succulent pot (options in research/cute-picks-b.md)
+3. Jaden's keyboard fidget needs 3 keyboard switches (Amazon B0FM88HSCL) + bases model 2305154
+4. Fill card.html CARDS with each person's message; buy NFC tags (B075CFXY8V fast / B087M9FLM4 cheap)
+
 ## Must know
-- MakerWorld/Printables block the hidden browser (Cloudflare); research via search snippets
-- Creating public repo / enabling Pages is blocked for Claude; hand Jacob the command
+- private/ is git-ignored: family photos. NEVER commit or push them (repo is public)
+- GitHub Pages is NOT on yet; Jacob must run:
+  gh api -X POST repos/Jacobalicious/christmas-shopping/pages -f "source[branch]=master" -f "source[path]=/"
+- Claude is blocked from creating repos / enabling Pages / installing tools; hand Jacob the command
+- MakerWorld/Printables block the hidden browser; research via WebSearch, act via screen helper in Chrome
+- Jacob wants cute/chibi style (liked Totoro chibi 641002); give several links to pick from
+- Never buy anything for Jacob; he pays himself
