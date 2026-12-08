@@ -13,8 +13,8 @@
   DONE: private/dad-moto.3mf (4 colours: grey, black, red, peach; Meshy, 898 credits left)
 - Waiting for him to say who is in each photo in private/:
   kid.jpg = Henry, girl.jpg (sunglasses - Makenna/Mom/Oriana?),
-  pink-art.png (sketchtenou art): NOT Makenna; recipient unknown. DONE private/pink-shark.3mf (6 colours; in Bambu map maroon+black+slate to one black spool = 4). 848 credits. Never publish
-  girl.jpg = Makenna. Pink v1 rejected (3 legs); v2 images (shark between legs) shown, 822 credits; waiting for pick (1 or 3 best)
+  pink-art.png (sketchtenou art): NOT Makenna; recipient unknown. 6 colours; in Bambu map maroon+black+slate to one black spool = 4). 848 credits. Never publish
+  girl.jpg = Makenna. Pink v2 DONE (image 2, overwrote private/pink-shark.3mf), 798 credits. Next: Henry + Makenna chibis
 
 ## Next
 1. Once credits + names known: screen helper makes a chibi per photo in Aimia, downloads 3MF
