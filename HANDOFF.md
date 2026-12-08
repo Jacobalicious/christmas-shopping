@@ -13,7 +13,8 @@
   DONE: private/dad-moto.3mf (4 colours: grey, black, red, peach; Meshy, 898 credits left)
 - Waiting for him to say who is in each photo in private/:
   kid.jpg = Henry, girl.jpg (sunglasses - Makenna/Mom/Oriana?),
-  pink-art.png (sketchtenou pink shark-hug art) = figure for Makenna. 4 images made (Aimia generate/145373, 872 credits). Waiting for pick -> 3D (Standard quality, export 4 colours) -> 3MF. Personal only, never publish
+  pink-art.png (sketchtenou art): NOT Makenna; recipient unknown. DONE private/pink-shark.3mf (6 colours; in Bambu map maroon+black+slate to one black spool = 4). 848 credits. Never publish
+  girl.jpg = probably Makenna (confirm)
 
 ## Next
 1. Once credits + names known: screen helper makes a chibi per photo in Aimia, downloads 3MF
