@@ -14,7 +14,7 @@
 - Waiting for him to say who is in each photo in private/:
   kid.jpg = Henry, girl.jpg (sunglasses - Makenna/Mom/Oriana?),
   pink-art.png (sketchtenou art): NOT Makenna; recipient unknown. 6 colours; in Bambu map maroon+black+slate to one black spool = 4). 848 credits. Never publish
-  Makenna: 4 images at aimia/generate/145748 (748 credits), waiting for pick.
+  Makenna DONE: private/makenna.3mf (image 1, 5 colours: rose/red merge into another spool for 4). 724 credits. Next: Henry
   Pink final = v2 picture 3 (2 legs OK), private/pink-shark.3mf, 774 credits. Next: Henry + Makenna chibis (asked Jacob for prop/hobby)
 
 ## Next
