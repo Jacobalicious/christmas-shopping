@@ -14,7 +14,8 @@
 - Waiting for him to say who is in each photo in private/:
   kid.jpg = Henry, girl.jpg (sunglasses - Makenna/Mom/Oriana?),
   pink-art.png (sketchtenou art): NOT Makenna; recipient unknown. 6 colours; in Bambu map maroon+black+slate to one black spool = 4). 848 credits. Never publish
-  girl.jpg = Makenna. Pink final = v2 picture 3 (2 legs OK), private/pink-shark.3mf, 774 credits. Next: Henry + Makenna chibis (asked Jacob for prop/hobby)
+  Makenna: 4 images at aimia/generate/145748 (748 credits), waiting for pick.
+  Pink final = v2 picture 3 (2 legs OK), private/pink-shark.3mf, 774 credits. Next: Henry + Makenna chibis (asked Jacob for prop/hobby)
 
 ## Next
 1. Once credits + names known: screen helper makes a chibi per photo in Aimia, downloads 3MF
