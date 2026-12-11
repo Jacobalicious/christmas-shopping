@@ -8,17 +8,14 @@
 - Blender MCP addon installed + connected, but no generator keys (not needed; using Aimia)
 
 ## In progress
-- Credits bought (badge shows 1000). ~26 credits/image + 30/3D.
-- Dad chibi: 4 images made in Aimia (Chrome tab makerworld.com/en/makerlab/aimia/generate/144944).
-  DONE: private/dad-moto.3mf (4 colours: grey, black, red, peach; Meshy, 898 credits left)
-- Waiting for him to say who is in each photo in private/:
-  kid.jpg = Henry, girl.jpg (sunglasses - Makenna/Mom/Oriana?),
-  pink-art.png (sketchtenou art): NOT Makenna; recipient unknown. 6 colours; in Bambu map maroon+black+slate to one black spool = 4). 848 credits. Never publish
-  Makenna DONE: private/makenna.3mf (image 1, 5 colours: rose/red merge into another spool for 4). 724 credits. Next: Henry
-  Pink final = v2 picture 3 (2 legs OK), private/pink-shark.3mf, 774 credits. Next: Henry + Makenna chibis (asked Jacob for prop/hobby)
+- Aimia figures DONE (in private/, 3MF): dad-moto (4 col), pink-shark (6 col, map darks to 1 black), makenna (5 col).
+  pink-shark recipient unknown (NOT Makenna); sketchtenou art, never publish.
+- Henry (kid.jpg): 4 images at aimia/generate/193809, helper suggests #3 (Seedream Pro). 3D Generate click
+  was blocked by permission prompt -> waiting for Jacob to OK the pick. 698 credits left.
+- Aimia tips: 3D at Mesh Standard = 24 credits; 3MF export colour slider is free to redo; Meshy can invent extra legs.
 
 ## Next
-1. Once credits + names known: screen helper makes a chibi per photo in Aimia, downloads 3MF
+1. Henry 3D -> 3MF
 2. Still open gifts: Max, succulent pot (options in research/cute-picks-b.md)
 3. Jaden's keyboard fidget needs 3 keyboard switches (Amazon B0FM88HSCL) + bases model 2305154
 4. Fill card.html CARDS with each person's message; buy NFC tags (B075CFXY8V fast / B087M9FLM4 cheap)
