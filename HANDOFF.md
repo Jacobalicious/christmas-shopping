@@ -9,8 +9,9 @@
   - makenna.3mf (girl.jpg): 8-colour export so skin != hair. Map light blue+berry->navy, cyan->cream, rose-brown->peach
   - henry.3mf (kid.jpg): 4 colours
   - jaden.3mf: image #4, 8 colours, looks fine from front (572 credits left)
-- base/: make_base.py -> nfc_base_60mm.stl (60x6mm, 25.6mm tag pocket underneath w/ thumb notch)
-  + nfc_fit_test.stl (1 dot pocket 25.3, 2 dots 25.6, 1.2mm deep). Jacob printing the test.
+- base/make_base.py: screw-cap NFC base. nfc_base_60mm.stl (60x9mm, threaded hole underneath),
+  nfc_cap.stl (40mm flange + M32ish plug, tag pocket on top, coin slot), nfc_test_ring.stl (quick thread test).
+  Thread pitch 3, depth 1.2, clearance 0.35 radial (tune CLEAR if tight/loose). Jacob printing test ring + cap.
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
 ## In progress
