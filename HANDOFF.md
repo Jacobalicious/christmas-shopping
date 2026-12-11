@@ -12,6 +12,8 @@
 - base/make_base.py: screw-cap NFC base. nfc_base_60mm.stl (60x9mm, threaded hole underneath),
   nfc_cap.stl (40mm flange + M32ish plug, tag pocket on top, coin slot), nfc_test_ring.stl (quick thread test).
   Thread pitch 3, depth 1.2, clearance 0.35 radial (tune CLEAR if tight/loose). Jacob printing test ring + cap.
+- base/make_drawer.py: slide-in drawer version (Jacob's pick over twist cap). nfc_drawer_base_60mm.stl (slot from side, 2mm plastic above tag)
+  + nfc_drawer.stl (print flat, 25.6mm tag pocket up, curved flush front, finger notch). CLR=0.2/side; untested.
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
 ## In progress
