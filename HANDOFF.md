@@ -8,14 +8,13 @@
     6 colours: in Bambu map dark red + slate + black to one black spool
   - makenna.3mf (girl.jpg): 8-colour export so skin != hair. Map light blue+berry->navy, cyan->cream, rose-brown->peach
   - henry.3mf (kid.jpg): 4 colours
+  - jaden.3mf: image #4, 8 colours, looks fine from front (572 credits left)
+- base/: make_base.py -> nfc_base_60mm.stl (60x6mm, 25.6mm tag pocket underneath w/ thumb notch)
+  + nfc_fit_test.stl (1 dot pocket 25.3, 2 dots 25.6, 1.2mm deep). Jacob printing the test.
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
 ## In progress
-- Jaden / Mom / Ben figures. Photos: private/jaden.jpg, mom.jpg, ben.jpg (ben.jpg = man holding a baby;
-  asked Jacob whether Ben is the man or the baby - figure includes both).
-  4 images each already made (order: 1 GPT Sunburst, 2 Nano Banana, 3 Seedream Pro, 4 Seedream Flash):
-  Jaden aimia/generate/194086, Mom 194113, Ben 194140 (Ben #2 has a yellow blob defect).
-  WAITING for Jacob's pick per person -> 3D -> export 3MF -> copy to private/<name>.3mf. 596 credits left.
+- Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
