@@ -28,6 +28,7 @@
 ## Must know
 - MAX 4 COLOURS per print (Jacob, 2026-12-11). Re-export 6/8-colour 3MFs (makenna, jaden, pink-shark) at 4.
 - Henry printing first: henry.3mf copied to laptop Desktop, opened in Bambu Studio there (A1, tree supports, 4 PLA colours).
+- Laptop: Bambu Studio 2.09.02.65 via winget; task BambuAutoUpdate runs winget upgrade Sun 4am. Open GUI apps there via schtasks /it (ssh alone is invisible).
 - Aimia workflow (screen helper in Jacob's Chrome, logged in): new project "+" -> Image mode, upload photo
   via file picker -> prompt -> Generate (26 credits) -> show Jacob zoom of 4 -> his pick ->
   "Use for 3D generation": Meshy, Textured, Mesh Standard, 4K, Adaptive (24 credits) -> 3MF export
