@@ -12,9 +12,11 @@
 - base/make_base.py: screw-cap NFC base. nfc_base_60mm.stl (60x9mm, threaded hole underneath),
   nfc_cap.stl (40mm flange + M32ish plug, tag pocket on top, coin slot), nfc_test_ring.stl (quick thread test).
   Thread pitch 3, depth 1.2, clearance 0.35 radial (tune CLEAR if tight/loose). Jacob printing test ring + cap.
-- base/make_drawer.py: slide-in drawer version (Jacob's pick over twist cap). nfc_drawer_base_60mm.stl (slot from side, tag ~1.4mm above BOTTOM: phone taps underneath)
-  + nfc_drawer.stl (print flat, pocket up, no tab: thumb scoop in base + nail groove on front, springy side arms with click bumps). base/nfc-drawer-test.3mf ready; untested.
-  If click too stiff/loose: change bump radius 0.6 or arm width in make_drawer.py.
+- base/make_drawer.py v2: dovetail drawer slides in UNDER the base (drawer bottom = base bottom, tag 0.6mm from table).
+  Base exported upside down (channel open on top, no bridges); tapered clearance 0.35->0.12 snugs at the end.
+  v1 (slot + springy arms) failed: wouldn't slide in (33mm bridge sagged), arms deformed. v2 untested.
+  Jacob's printer is "Puppy"; Studio defaulted to P1S preset -> make him pick Puppy's model before slicing.
+  Jacob doesn't want a pull tab sticking out.
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
 ## In progress

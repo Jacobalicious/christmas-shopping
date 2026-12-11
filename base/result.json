@@ -1,24 +1,24 @@
 {
     "error_string": "Success.",
     "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 104.578125,
+    "peak_rss_mb": 103.53125,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
         {
             "feature_type_times": {
-                "Bottom surface": 163.54405212402344,
-                "Bridge": 231.5344696044922,
-                "Custom": 1.2045996189117432,
-                "Inner wall": 62.954647064208984,
-                "Internal solid infill": 262.2073974609375,
-                "Outer wall": 86.9483871459961,
-                "Overhang wall": 13.83714485168457,
-                "Skirt": 5.896714687347412,
-                "Sparse infill": 250.20445251464844,
-                "Top surface": 132.81979370117188,
-                "Travel": 63.46495819091797,
-                "Undefined": 63.147117614746094
+                "Bottom surface": 153.95419311523438,
+                "Bridge": 184.1197967529297,
+                "Custom": 1.2149477005004883,
+                "Inner wall": 52.56771469116211,
+                "Internal solid infill": 236.28817749023438,
+                "Outer wall": 143.71517944335938,
+                "Overhang wall": 1.9311213493347168,
+                "Skirt": 5.743189811706543,
+                "Sparse infill": 262.44146728515625,
+                "Top surface": 129.35792541503906,
+                "Travel": 53.45101547241211,
+                "Undefined": 53.12862777709961
             },
             "filament_change_times": 0,
             "filaments": [
@@ -31,76 +31,76 @@
             ],
             "id": 1,
             "layer_filament_change": 0,
-            "main_predication": 1273.41259765625,
+            "main_predication": 1223.5701904296875,
             "obj_cached_cnt": 0,
             "objects": [
                 {
                     "bbox": {
-                        "depth": 71.6882095336914,
+                        "depth": 61.45405960083008,
                         "height": 9.0,
-                        "width": 71.6882095336914,
-                        "x": 78.23466491699219,
-                        "y": 80.66769409179688,
+                        "width": 61.45405960083008,
+                        "x": 84.73670959472656,
+                        "y": 84.73670959472656,
                         "z": 0.0
                     },
                     "id": 38,
                     "name": "nfc_drawer_base_60mm.stl",
-                    "triangle_count": 4418
+                    "triangle_count": 3614
                 },
                 {
                     "bbox": {
-                        "depth": 57.558494567871094,
-                        "height": 3.4000000953674316,
-                        "width": 57.55849075317383,
-                        "x": 54.175567626953125,
-                        "y": 48.83073806762695,
+                        "depth": 55.93214416503906,
+                        "height": 2.4000000953674316,
+                        "width": 55.93214416503906,
+                        "x": 50.600711822509766,
+                        "y": 54.54529571533203,
                         "z": 0.0
                     },
                     "id": 49,
                     "name": "nfc_drawer.stl",
-                    "triangle_count": 1278
+                    "triangle_count": 726
                 }
             ],
             "times": {
-                "conflict_check_time": 24,
+                "conflict_check_time": 46,
                 "detect_overhangs_time": 2,
-                "export_gcode_time": 859,
+                "export_gcode_time": 851,
                 "flush_plan_time": 0,
-                "generate_support_material_time": 15,
-                "infill_generate_time": 54,
-                "infill_time": 115,
+                "generate_support_material_time": 13,
+                "infill_generate_time": 73,
+                "infill_time": 145,
                 "ironing_time": 0,
-                "make_perimeters_time": 261,
+                "make_perimeters_time": 286,
                 "multifilament_segment_2d_time": 0,
-                "other_slice_time": 3,
-                "prepare_infill_time": 61,
+                "other_slice_time": 5,
+                "prepare_infill_time": 72,
                 "region_split_time": 0,
-                "skirt_brim_time": 2,
-                "slice_layers_time": 26,
-                "sliced_time": 1423,
-                "sliced_time_with_cache": 861,
+                "skirt_brim_time": 1,
+                "slice_layers_time": 17,
+                "sliced_time": 1642,
+                "sliced_time_with_cache": 852,
                 "support_detect_time": 0,
                 "support_interface_time": 0,
                 "support_normal_generate_time": 0,
                 "support_toolpath_time": 0,
                 "support_tree_generate_time": 0,
-                "toolpath_time": 137,
-                "wall_time": 235,
-                "wipe_tower_time": 3
+                "toolpath_time": 287,
+                "wall_time": 269,
+                "wipe_tower_time": 4
             },
-            "total_predication": 1274.29931640625,
-            "triangle_count": 5696,
-            "warning_message": "It seems object nfc_drawer_base_60mm.stl has floating cantilever. Please re-orient the object or enable support generation."
+            "total_predication": 1224.4627685546875,
+            "triangle_count": 4340,
+            "warning_message": ""
         }
     ],
     "sparse_infill_density": 20.0,
     "times": {
-        "export_3mf_time": 190,
+        "export_3mf_time": 170,
         "export_slicedata_time": 0,
-        "export_time": 596,
-        "import_time": 43,
+        "export_time": 544,
+        "import_time": 28,
         "load_slicedata_time": 0,
-        "prepare_time": 129
+        "prepare_time": 113
     },
     "wall_loops": 2
 }
