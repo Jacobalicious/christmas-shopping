@@ -27,7 +27,7 @@
 
 ## Must know
 - MAX 4 COLOURS per print (Jacob, 2026-12-11). Re-export 6/8-colour 3MFs (makenna, jaden, pink-shark) at 4.
-- Henry printing first: henry-70mm.3mf (scale 0.7 = 70mm, 0.28 layers) on laptop Desktop, ~179 colour changes. Full size 100mm/0.2 was 12h/357 changes. A1 colour change ~85s; changes scale with layer count. CLI slice on PC: bambu-studio.exe --slice 0 --outputdir d in.3mf -> result.json filament_change_times.
+- Printer is an X1 Carbon (not A1). Henry: henry-x1c-6cm.3mf / -7cm (0.28 Extra Draft, pre-sliced, ~154 / 179 colour changes) on laptop Desktop. CLI re-target: --load-settings "machine.json;process.json" --load-filaments "f;f;f;f" from Program Files/Bambu Studio/resources/profiles/BBL.
 - Laptop: Bambu Studio 2.09.02.65 via winget; task BambuAutoUpdate runs winget upgrade Sun 4am. Open GUI apps there via schtasks /it (ssh alone is invisible).
 - Aimia workflow (screen helper in Jacob's Chrome, logged in): new project "+" -> Image mode, upload photo
   via file picker -> prompt -> Generate (26 credits) -> show Jacob zoom of 4 -> his pick ->
