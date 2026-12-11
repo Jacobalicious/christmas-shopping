@@ -8,14 +8,14 @@
 - Blender MCP addon installed + connected, but no generator keys (not needed; using Aimia)
 
 ## In progress
-- Aimia figures DONE (in private/, 3MF): dad-moto (4 col), pink-shark (6 col, map darks to 1 black), makenna (5 col).
-  pink-shark recipient unknown (NOT Makenna); sketchtenou art, never publish.
+- Aimia figures DONE (in private/, 3MF): dad-moto (4 col), pink-shark (6 col, map darks to 1 black), makenna (8 col export so skin != hair; map light blue+berry->navy, cyan->cream, rose-brown->peach).
+  pink-shark + succulent pot are for Jacob himself; sketchtenou art, never publish.
 - Henry DONE: private/henry.3mf (image 2, 4 colours). 674 credits left.
 - Aimia tips: 3D at Mesh Standard = 24 credits; 3MF export colour slider is free to redo; Meshy can invent extra legs.
 
 ## Next
 1. All figures done. Jacob looking for a local printer (asked; needs his town for specifics)
-2. Still open gifts: Max, succulent pot (options in research/cute-picks-b.md)
+2. Still open gifts: Max (succulent pot is for Jacob) (options in research/cute-picks-b.md)
 3. Jaden's keyboard fidget needs 3 keyboard switches (Amazon B0FM88HSCL) + bases model 2305154
 4. Fill card.html CARDS with each person's message; buy NFC tags (B075CFXY8V fast / B087M9FLM4 cheap)
 
