@@ -1,24 +1,24 @@
 {
     "error_string": "Success.",
     "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 104.76953125,
+    "peak_rss_mb": 104.578125,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
         {
             "feature_type_times": {
-                "Bottom surface": 166.4676513671875,
-                "Bridge": 231.71888732910156,
+                "Bottom surface": 163.54405212402344,
+                "Bridge": 231.5344696044922,
                 "Custom": 1.2045996189117432,
-                "Inner wall": 64.57177734375,
-                "Internal solid infill": 263.4801025390625,
-                "Outer wall": 88.63264465332031,
-                "Overhang wall": 9.451016426086426,
-                "Skirt": 5.951786994934082,
-                "Sparse infill": 252.47183227539063,
-                "Top surface": 133.7882080078125,
-                "Travel": 62.64427947998047,
-                "Undefined": 62.326438903808594
+                "Inner wall": 62.954647064208984,
+                "Internal solid infill": 262.2073974609375,
+                "Outer wall": 86.9483871459961,
+                "Overhang wall": 13.83714485168457,
+                "Skirt": 5.896714687347412,
+                "Sparse infill": 250.20445251464844,
+                "Top surface": 132.81979370117188,
+                "Travel": 63.46495819091797,
+                "Undefined": 63.147117614746094
             },
             "filament_change_times": 0,
             "filaments": [
@@ -31,7 +31,7 @@
             ],
             "id": 1,
             "layer_filament_change": 0,
-            "main_predication": 1279.178466796875,
+            "main_predication": 1273.41259765625,
             "obj_cached_cnt": 0,
             "objects": [
                 {
@@ -45,62 +45,62 @@
                     },
                     "id": 38,
                     "name": "nfc_drawer_base_60mm.stl",
-                    "triangle_count": 4248
+                    "triangle_count": 4418
                 },
                 {
                     "bbox": {
-                        "depth": 59.679813385009766,
+                        "depth": 57.558494567871094,
                         "height": 3.4000000953674316,
-                        "width": 59.679813385009766,
+                        "width": 57.55849075317383,
                         "x": 54.175567626953125,
-                        "y": 46.70941925048828,
+                        "y": 48.83073806762695,
                         "z": 0.0
                     },
                     "id": 49,
                     "name": "nfc_drawer.stl",
-                    "triangle_count": 1228
+                    "triangle_count": 1278
                 }
             ],
             "times": {
-                "conflict_check_time": 25,
+                "conflict_check_time": 24,
                 "detect_overhangs_time": 2,
-                "export_gcode_time": 781,
+                "export_gcode_time": 859,
                 "flush_plan_time": 0,
-                "generate_support_material_time": 17,
-                "infill_generate_time": 77,
-                "infill_time": 160,
+                "generate_support_material_time": 15,
+                "infill_generate_time": 54,
+                "infill_time": 115,
                 "ironing_time": 0,
-                "make_perimeters_time": 355,
+                "make_perimeters_time": 261,
                 "multifilament_segment_2d_time": 0,
-                "other_slice_time": 5,
-                "prepare_infill_time": 83,
+                "other_slice_time": 3,
+                "prepare_infill_time": 61,
                 "region_split_time": 0,
                 "skirt_brim_time": 2,
-                "slice_layers_time": 29,
-                "sliced_time": 1527,
-                "sliced_time_with_cache": 783,
+                "slice_layers_time": 26,
+                "sliced_time": 1423,
+                "sliced_time_with_cache": 861,
                 "support_detect_time": 0,
                 "support_interface_time": 0,
                 "support_normal_generate_time": 0,
                 "support_toolpath_time": 0,
                 "support_tree_generate_time": 0,
-                "toolpath_time": 177,
-                "wall_time": 326,
-                "wipe_tower_time": 2
+                "toolpath_time": 137,
+                "wall_time": 235,
+                "wipe_tower_time": 3
             },
-            "total_predication": 1280.065185546875,
-            "triangle_count": 5476,
+            "total_predication": 1274.29931640625,
+            "triangle_count": 5696,
             "warning_message": "It seems object nfc_drawer_base_60mm.stl has floating cantilever. Please re-orient the object or enable support generation."
         }
     ],
     "sparse_infill_density": 20.0,
     "times": {
-        "export_3mf_time": 173,
+        "export_3mf_time": 190,
         "export_slicedata_time": 0,
-        "export_time": 527,
-        "import_time": 25,
+        "export_time": 596,
+        "import_time": 43,
         "load_slicedata_time": 0,
-        "prepare_time": 116
+        "prepare_time": 129
     },
     "wall_loops": 2
 }

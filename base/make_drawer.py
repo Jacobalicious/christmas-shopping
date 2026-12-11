@@ -21,7 +21,8 @@ slot = bx(-TAG/2 - 1.5, D, W, Z0, Z0 + SH)
 BX = 1.5                          # click detent: bump on each drawer arm drops into these notches
 notches = [cyl(0.8, SH, Z0).apply_translation([BX, s*W/2, 0]) for s in (1, -1)]
 face = bx(FX, D, FW, Z0, Z0 + FH)
-base = trimesh.boolean.difference([outer, slot, face] + notches)
+scoop = cyl(7, 1.8, Z0 + FH - 0.01).apply_translation([D/2 + 3.5, 0, 0])   # thumb scoop above the drawer front
+base = trimesh.boolean.difference([outer, slot, face, scoop] + notches)
 
 # drawer: tray + front face cut to the round outline so it sits flush
 tray = bx(-TAG/2 - 1.0, FX + 0.5, W - 2*CLR, 0, SH - 0.3)
@@ -29,9 +30,9 @@ front = trimesh.boolean.intersection([bx(FX + CLR, D, FW - 2*CLR, 0, FH - CLR),
                                       outer.copy().apply_translation([0, 0, -Z0])])
 drawer = trimesh.boolean.union([tray, front])
 TH = SH - 0.3; HW = W/2 - CLR    # tray thickness, half width
-tab = bx(D/2 - 2, D/2 + 3, 12, 0, FH - CLR)           # pull tab sticking out of the front
 bumps = [cyl(0.6, TH).apply_translation([BX, s*HW, 0]) for s in (1, -1)]
-drawer = trimesh.boolean.union([drawer, tab] + bumps)
+drawer = trimesh.boolean.union([drawer] + bumps)
+groove = bx(D/2 - 1.0, D + 5, 14, 1.0, 2.2)          # fingernail groove across the front
 pocket = cyl(TAG/2, 1.1, TH - 1.1)                    # 0.6 mm floor under the tag
 # springy side arms: slit 0.8 mm, arm 1.2 mm wide, free at the inner end
 slits = []
@@ -39,7 +40,7 @@ for s in (1, -1):
     a = bx(-0.8, 18, 0.8, -1, TH + 1); a.apply_translation([0, s*(HW - 1.6), 0])
     e = bx(-0.8, 0, 2.5, -1, TH + 1);  e.apply_translation([0, s*(HW - 0.4), 0])
     slits += [a, e]
-drawer = trimesh.boolean.difference([drawer, pocket] + slits)
+drawer = trimesh.boolean.difference([drawer, pocket, groove] + slits)
 
 for m, f in [(base, "nfc_drawer_base_60mm"), (drawer, "nfc_drawer")]:
     m.export(f + ".stl"); print(f, m.is_watertight, np.round(m.extents, 1))
