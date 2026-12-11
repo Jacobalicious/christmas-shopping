@@ -5,8 +5,8 @@ from trimesh.creation import cylinder, box
 S = 128
 D, H, CH = 60.0, 9.0, 1.2         # base size + top edge chamfer
 TAG = 25.6                        # 25 mm round NFC sticker pocket
-W, SH, Z0 = 27.6, 2.4, 4.6        # slot width / height / floor height (top 2 mm above the tag)
-FW, FH, FX = 32.0, 3.6, 26.0      # drawer front face: width, height, starts at x=FX
+W, SH, Z0 = 33.0, 2.0, 0.8        # slot width / height / floor height (tag ~1.4 mm above the bottom)
+FW, FH, FX = 38.0, 3.6, 22.0      # drawer front face: width, height, starts at x=FX
 CLR = 0.2                         # clearance each side
 
 def cyl(r, h, z0=0):
@@ -18,17 +18,28 @@ rings = [cyl(D/2 - CH*(i+1)/6, CH/6, H - CH + CH*i/6) for i in range(6)]
 outer = trimesh.boolean.union([cyl(D/2, H - CH)] + rings)
 
 slot = bx(-TAG/2 - 1.5, D, W, Z0, Z0 + SH)
+BX = 1.5                          # click detent: bump on each drawer arm drops into these notches
+notches = [cyl(0.8, SH, Z0).apply_translation([BX, s*W/2, 0]) for s in (1, -1)]
 face = bx(FX, D, FW, Z0, Z0 + FH)
-base = trimesh.boolean.difference([outer, slot, face])
+base = trimesh.boolean.difference([outer, slot, face] + notches)
 
 # drawer: tray + front face cut to the round outline so it sits flush
 tray = bx(-TAG/2 - 1.0, FX + 0.5, W - 2*CLR, 0, SH - 0.3)
 front = trimesh.boolean.intersection([bx(FX + CLR, D, FW - 2*CLR, 0, FH - CLR), 
                                       outer.copy().apply_translation([0, 0, -Z0])])
 drawer = trimesh.boolean.union([tray, front])
-pocket = cyl(TAG/2, 1.0, SH - 0.3 - 0.8)
-grip = bx(D/2 - 1.2, D, 12, FH - CLR - 0.8, FH)       # finger notch on the face top
-drawer = trimesh.boolean.difference([drawer, pocket, grip])
+TH = SH - 0.3; HW = W/2 - CLR    # tray thickness, half width
+tab = bx(D/2 - 2, D/2 + 3, 12, 0, FH - CLR)           # pull tab sticking out of the front
+bumps = [cyl(0.6, TH).apply_translation([BX, s*HW, 0]) for s in (1, -1)]
+drawer = trimesh.boolean.union([drawer, tab] + bumps)
+pocket = cyl(TAG/2, 1.1, TH - 1.1)                    # 0.6 mm floor under the tag
+# springy side arms: slit 0.8 mm, arm 1.2 mm wide, free at the inner end
+slits = []
+for s in (1, -1):
+    a = bx(-0.8, 18, 0.8, -1, TH + 1); a.apply_translation([0, s*(HW - 1.6), 0])
+    e = bx(-0.8, 0, 2.5, -1, TH + 1);  e.apply_translation([0, s*(HW - 0.4), 0])
+    slits += [a, e]
+drawer = trimesh.boolean.difference([drawer, pocket] + slits)
 
 for m, f in [(base, "nfc_drawer_base_60mm"), (drawer, "nfc_drawer")]:
     m.export(f + ".stl"); print(f, m.is_watertight, np.round(m.extents, 1))
@@ -42,5 +53,5 @@ for m, c in [(base, "#9ec5e8"), (d2, "#f2a65a")]:
     import matplotlib.colors as mc; base_c = np.array(mc.to_rgb(c))
     li = np.clip(m.face_normals @ np.array([0.4, -0.5, 0.75]), 0, 1)[:, None]*0.6 + 0.4
     ax.add_collection3d(Poly3DCollection(m.triangles, facecolors=base_c*li, edgecolors="none"))
-ax.set_xlim(-32, 50); ax.set_ylim(-41, 41); ax.set_zlim(-20, 30); ax.view_init(28, -55); ax.set_axis_off()
+ax.set_xlim(-32, 50); ax.set_ylim(-41, 41); ax.set_zlim(-20, 30); ax.view_init(55, -70); ax.set_axis_off()
 plt.savefig("drawer_preview.png", dpi=110, bbox_inches="tight")
