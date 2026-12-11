@@ -13,6 +13,9 @@
 - Henry DONE: private/henry.3mf (image 2, 4 colours). 674 credits left.
 - Aimia tips: 3D at Mesh Standard = 24 credits; 3MF export colour slider is free to redo; Meshy can invent extra legs.
 
+- Jaden/Mom/Ben (private/jaden.jpg, mom.jpg, ben.jpg = man holding baby): images made at aimia/generate/194086,
+  194113, 194140. 596 credits. Waiting for Jacob's picks -> 3D -> 3MF (skin != hair colour check).
+
 ## Next
 1. All figures done. Jacob looking for a local printer (asked; needs his town for specifics)
 2. Still open gifts: Max (succulent pot is for Jacob) (options in research/cute-picks-b.md)
