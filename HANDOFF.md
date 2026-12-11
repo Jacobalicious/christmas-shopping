@@ -27,7 +27,7 @@
 
 ## Must know
 - MAX 4 COLOURS per print (Jacob, 2026-12-11). Re-export 6/8-colour 3MFs (makenna, jaden, pink-shark) at 4.
-- Printer is an X1 Carbon (not A1). Henry: henry-x1c-6cm.3mf / -7cm (0.28 Extra Draft, pre-sliced, ~154 / 179 colour changes) on laptop Desktop. CLI re-target: --load-settings "machine.json;process.json" --load-filaments "f;f;f;f" from Program Files/Bambu Studio/resources/profiles/BBL.
+- Printer is an X1 Carbon (not A1). Henry: henry-x1c-6cm-thin.3mf = stand trimmed to ~1.5mm (current pick, ~4h45). Also henry-x1c-6cm.3mf / -7cm (0.28 Extra Draft, pre-sliced, ~154 / 179 colour changes) on laptop Desktop. CLI re-target: --load-settings "machine.json;process.json" --load-filaments "f;f;f;f" from Program Files/Bambu Studio/resources/profiles/BBL.
 - Laptop: Bambu Studio 2.09.02.65 via winget; task BambuAutoUpdate runs winget upgrade Sun 4am. Open GUI apps there via schtasks /it (ssh alone is invisible).
 - Aimia workflow (screen helper in Jacob's Chrome, logged in): new project "+" -> Image mode, upload photo
   via file picker -> prompt -> Generate (26 credits) -> show Jacob zoom of 4 -> his pick ->
