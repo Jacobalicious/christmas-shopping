@@ -4,7 +4,7 @@
 - PICKS.md: store/MakerWorld gifts chosen per person
 - Photo figurines made in Aimia, 3MF copies in private/ (originals in ~/Downloads):
   - dad-moto.3mf: Dad on red motorcycle, 4 colours. X1C files on laptop Desktop: dad-x1c-6cm.3mf (3h31) /
-    -7cm (4h15), 0.28 Extra Draft, tree supports + 5mm brim (only tyres touch the bed). Untested.
+    -7cm (4h15), 0.28 Extra Draft, tree supports + 5mm brim (only tyres touch the bed). PRINTING on ECE Capstone X1C since 2026-12-11 20:51, ETA ~06:25 (A1-A4 PLA black/grey/red/beige).
   - pink-shark.3mf: pink anime girl hugging shark, FOR JACOB HIMSELF (sketchtenou art, never publish).
     6 colours: in Bambu map dark red + slate + black to one black spool
   - makenna.3mf (girl.jpg): 8-colour export so skin != hair. Map light blue+berry->navy, cyan->cream, rose-brown->peach
@@ -33,7 +33,8 @@
 
 ## Must know
 - PC Bambu Studio sees printer "Puppy" = P1S, NO AMS (only Ext spool), 2026-12-11. X1C = "ECE Capstone..." in Device dropdown
-  (idle, Henry finished on bed). Its AMS: A1 black PLA, A2 grey ABS, A3 red ABS, A4 beige PLA. GUI slice of dad 6cm on X1C = 9h35, 113g purge / 315 changes (CLI estimate 3h31 was wrong).
+  (idle, Henry finished on bed). Jacob swapped A2/A3 to PLA grey/red.
+  Studio blocks PLA prints from ABS slots. Full name "ECE Capstone Bambu 1". GUI slice of dad 6cm on X1C = 9h35, 113g purge / 315 changes (CLI estimate 3h31 was wrong).
 - MAX 4 COLOURS per print (Jacob, 2026-12-11). Re-export 6/8-colour 3MFs (makenna, jaden, pink-shark) at 4.
 - Slicing recipe: tools/scale_3mf.py scales (sets transform) + layer height; then bambu-studio.exe CLI with
   X1C machine json + process json (add enable_support/support_type/brim keys) + 4x PLA Basic X1C, --slice 0 --export-3mf.
