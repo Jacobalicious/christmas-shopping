@@ -4,7 +4,7 @@
 - PICKS.md: store/MakerWorld gifts chosen per person
 - Photo figurines made in Aimia, 3MF copies in private/ (originals in ~/Downloads):
   - dad-moto.3mf: Dad on red motorcycle, 4 colours. X1C files on laptop Desktop: dad-x1c-6cm.3mf (3h31) /
-    -7cm (4h15), 0.28 Extra Draft, tree supports + 5mm brim (only tyres touch the bed). PRINTING on ECE Capstone X1C since 2026-12-11 20:51, ETA ~06:25 (A1-A4 PLA black/grey/red/beige).
+    -7cm (4h15), 0.28 Extra Draft, tree supports + 5mm brim (only tyres touch the bed). PRINTING on ECE Capstone X1C (resent ~21:10, ETA ~06:45; black=B4 matte, A1 feed jams so empty; A2 grey A3 red A4 beige).
   - pink-shark.3mf: pink anime girl hugging shark, FOR JACOB HIMSELF (sketchtenou art, never publish).
     6 colours: in Bambu map dark red + slate + black to one black spool
   - makenna.3mf (girl.jpg): 8-colour export so skin != hair. Map light blue+berry->navy, cyan->cream, rose-brown->peach
