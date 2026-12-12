@@ -32,8 +32,8 @@
 6. Backup idea (not started): custom PCB gift (light-up figure base or PCB ornament); order by ~Dec 14 for Xmas
 
 ## Must know
-- PC Bambu Studio sees printer "Puppy" = P1S, NO AMS (only Ext spool), 2026-12-11. X1C is a different printer?
-  Ask Jacob. GUI slice of dad 6cm on X1C = 9h35, 113g purge / 315 changes (CLI estimate 3h31 was wrong).
+- PC Bambu Studio sees printer "Puppy" = P1S, NO AMS (only Ext spool), 2026-12-11. X1C = "ECE Capstone..." in Device dropdown
+  (idle, Henry finished on bed). Its AMS: A1 black PLA, A2 grey ABS, A3 red ABS, A4 beige PLA. GUI slice of dad 6cm on X1C = 9h35, 113g purge / 315 changes (CLI estimate 3h31 was wrong).
 - MAX 4 COLOURS per print (Jacob, 2026-12-11). Re-export 6/8-colour 3MFs (makenna, jaden, pink-shark) at 4.
 - Slicing recipe: tools/scale_3mf.py scales (sets transform) + layer height; then bambu-studio.exe CLI with
   X1C machine json + process json (add enable_support/support_type/brim keys) + 4x PLA Basic X1C, --slice 0 --export-3mf.
