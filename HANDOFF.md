@@ -3,8 +3,8 @@
 - card.html: NFC tap-to-open card; messages in CARDS object, tag holds card.html#key
 - PICKS.md: store/MakerWorld gifts chosen per person
 - Photo figurines made in Aimia, 3MF copies in private/ (originals in ~/Downloads):
-  - dad-moto.3mf: Dad on red motorcycle, 4 colours. X1C files on laptop Desktop: dad-x1c-6cm.3mf (3h31) /
-    -7cm (4h15), 0.28 Extra Draft, tree supports + 5mm brim (only tyres touch the bed). PRINTING on ECE Capstone X1C (resent ~21:10, ETA ~06:45; black=B4 matte, A1 feed jams so empty; A2 grey A3 red A4 beige).
+  - dad-moto.3mf: Dad on red motorcycle, 4 colours. X1C files: private/dad-x1c-6cm.3mf / -7cm
+    (also laptop Desktop), 0.28 Extra Draft, tree supports + 5mm brim (only tyres touch bed). Real time 9h35. NOT printed yet.
   - pink-shark.3mf: pink anime girl hugging shark, FOR JACOB HIMSELF (sketchtenou art, never publish).
     6 colours: in Bambu map dark red + slate + black to one black spool
   - makenna.3mf (girl.jpg): 8-colour export so skin != hair. Map light blue+berry->navy, cyan->cream, rose-brown->peach
@@ -21,6 +21,11 @@
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
 ## In progress
+- Sending Dad (dad-x1c-6cm, open + sliced in Bambu Studio on PC) to printer "Bambu Lab Right" (3rd printer, now bound).
+  Its AMS per Jacob: A2 silver PLA, A3 red PLA, A4 tan PLA, B3 black matte PLA (Studio shows A2 as red ABS, others "?").
+  Stopped at A2 Materials Setting dialog (pencil icon) set to PLA Basic Silver, Confirm click was PERMISSION-DENIED.
+  Asked Jacob: allow clicks, or set slots on printer screen himself then say "send". Still need: confirm model is X1C,
+  map 1 black->B3, 2 grey->A2, 3 red->A3, 4 peach->A4 (dialog defaults wrong), bed leveling on, Send.
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
@@ -32,9 +37,11 @@
 6. Backup idea (not started): custom PCB gift (light-up figure base or PCB ornament); order by ~Dec 14 for Xmas
 
 ## Must know
-- PC Bambu Studio sees printer "Puppy" = P1S, NO AMS (only Ext spool), 2026-12-11. X1C = "ECE Capstone..." in Device dropdown
-  (idle, Henry finished on bed). Jacob swapped A2/A3 to PLA grey/red.
-  Studio blocks PLA prints from ABS slots. Full name "ECE Capstone Bambu 1". GUI slice of dad 6cm on X1C = 9h35, 113g purge / 315 changes (CLI estimate 3h31 was wrong).
+- Printers (Bambu Studio on PC, Device tab dropdown): "Puppy" = P1S, no AMS (don't use for colour). "ECE Capstone Bambu 1" = X1C:
+  Dad job there hit "Unable to feed filament into extruder" (A1 and B4 both) -> likely jam in toolhead; job left paused, may need Stop.
+  "Bambu Lab Right" = newest, 3 AMS units. Studio blocks PLA prints from slots labelled ABS: relabel slot first.
+- In Studio Device tab, clicking a slot tile STARTS A FILAMENT LOAD; use the small pencil icon to edit the slot.
+- CLI time estimates are wrong; trust GUI slice (Dad 6cm = 9h35, 113g purge, 315 colour changes).
 - MAX 4 COLOURS per print (Jacob, 2026-12-11). Re-export 6/8-colour 3MFs (makenna, jaden, pink-shark) at 4.
 - Slicing recipe: tools/scale_3mf.py scales (sets transform) + layer height; then bambu-studio.exe CLI with
   X1C machine json + process json (add enable_support/support_type/brim keys) + 4x PLA Basic X1C, --slice 0 --export-3mf.
