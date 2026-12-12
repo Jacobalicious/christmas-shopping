@@ -21,11 +21,9 @@
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
 ## In progress
-- Sending Dad (dad-x1c-6cm, open + sliced in Bambu Studio on PC) to printer "Bambu Lab Right" (3rd printer, now bound).
-  Its AMS per Jacob: A2 silver PLA, A3 red PLA, A4 tan PLA, B3 black matte PLA (Studio shows A2 as red ABS, others "?").
-  Stopped at A2 Materials Setting dialog (pencil icon) set to PLA Basic Silver, Confirm click was PERMISSION-DENIED.
-  Asked Jacob: allow clicks, or set slots on printer screen himself then say "send". Still need: confirm model is X1C,
-  map 1 black->B3, 2 grey->A2, 3 red->A3, 4 peach->A4 (dialog defaults wrong), bed leveling on, Send.
+- Sending Dad (dad-x1c-6cm) to "Bambu Lab Right": Send dialog OPEN on PC, not sent. Slots set: A2 PLA Basic Silver,
+  A3 PLA Basic Red, A4 PLA Matte Desert Tan. Studio sees only ONE AMS (A1 empty, no B3) so black has no slot (mapped to A2 = wrong).
+  Asked Jacob: put black in A1 (or check why AMS B isn't showing). A2 previously said ABS - maybe check spool really is PLA.
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
