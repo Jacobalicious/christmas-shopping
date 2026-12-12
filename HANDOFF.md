@@ -21,9 +21,8 @@
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
 ## In progress
-- Sending Dad (dad-x1c-6cm) to "Bambu Lab Right": mapped black->B3 (AMS 2, type "?"), grey->A2, red->A3, peach->A4,
-  bed leveling on. Pre-print check popup ("unknown filaments") open; "Continue printing" click was PERMISSION-DENIED.
-  Waiting on Jacob to click it himself or allow the click.
+- Dad (dad-x1c-6cm) SENT to "Bambu Lab Right" 2026-12-11 ~9:35pm, 9h35. Mapping black->B3, grey->A2, red->A3, peach->A4.
+  Jacob to check first layers (B3 black feeding OK).
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
