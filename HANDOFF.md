@@ -3,7 +3,8 @@
 - card.html: NFC tap-to-open card; messages in CARDS object, tag holds card.html#key
 - PICKS.md: store/MakerWorld gifts chosen per person
 - Photo figurines made in Aimia, 3MF copies in private/ (originals in ~/Downloads):
-  - dad-moto.3mf: Dad on red motorcycle, 4 colours
+  - dad-moto.3mf: Dad on red motorcycle, 4 colours. X1C files on laptop Desktop: dad-x1c-6cm.3mf (3h31) /
+    -7cm (4h15), 0.28 Extra Draft, tree supports + 5mm brim (only tyres touch the bed). Untested.
   - pink-shark.3mf: pink anime girl hugging shark, FOR JACOB HIMSELF (sketchtenou art, never publish).
     6 colours: in Bambu map dark red + slate + black to one black spool
   - makenna.3mf (girl.jpg): 8-colour export so skin != hair. Map light blue+berry->navy, cyan->cream, rose-brown->peach
@@ -32,6 +33,8 @@
 
 ## Must know
 - MAX 4 COLOURS per print (Jacob, 2026-12-11). Re-export 6/8-colour 3MFs (makenna, jaden, pink-shark) at 4.
+- Slicing recipe: tools/scale_3mf.py scales (sets transform) + layer height; then bambu-studio.exe CLI with
+  X1C machine json + process json (add enable_support/support_type/brim keys) + 4x PLA Basic X1C, --slice 0 --export-3mf.
 - Printer is an X1 Carbon (not A1). Henry: henry-x1c-6cm-thin.3mf = stand trimmed to ~1.5mm (current pick, ~4h45). Also henry-x1c-6cm.3mf / -7cm (0.28 Extra Draft, pre-sliced, ~154 / 179 colour changes) on laptop Desktop. CLI re-target: --load-settings "machine.json;process.json" --load-filaments "f;f;f;f" from Program Files/Bambu Studio/resources/profiles/BBL.
 - Laptop: Bambu Studio 2.09.02.65 via winget; task BambuAutoUpdate runs winget upgrade Sun 4am. Open GUI apps there via schtasks /it (ssh alone is invisible).
 - Aimia workflow (screen helper in Jacob's Chrome, logged in): new project "+" -> Image mode, upload photo
