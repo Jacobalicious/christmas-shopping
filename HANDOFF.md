@@ -21,9 +21,9 @@
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
 ## In progress
-- Sending Dad (dad-x1c-6cm) to "Bambu Lab Right": Send dialog OPEN on PC, not sent. Slots set: A2 PLA Basic Silver,
-  A3 PLA Basic Red, A4 PLA Matte Desert Tan. Studio sees only ONE AMS (A1 empty, no B3) so black has no slot (mapped to A2 = wrong).
-  Asked Jacob: put black in A1 (or check why AMS B isn't showing). A2 previously said ABS - maybe check spool really is PLA.
+- Sending Dad (dad-x1c-6cm) to "Bambu Lab Right": mapped black->B3 (AMS 2, type "?"), grey->A2, red->A3, peach->A4,
+  bed leveling on. Pre-print check popup ("unknown filaments") open; "Continue printing" click was PERMISSION-DENIED.
+  Waiting on Jacob to click it himself or allow the click.
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
