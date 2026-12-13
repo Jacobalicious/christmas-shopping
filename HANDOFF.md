@@ -13,11 +13,9 @@
 - base/make_base.py: screw-cap NFC base. nfc_base_60mm.stl (60x9mm, threaded hole underneath),
   nfc_cap.stl (40mm flange + M32ish plug, tag pocket on top, coin slot), nfc_test_ring.stl (quick thread test).
   Thread pitch 3, depth 1.2, clearance 0.35 radial (tune CLEAR if tight/loose). Jacob printing test ring + cap.
-- base/make_drawer.py v4: `python make_drawer.py <diameter>` -> nfc_drawer_base_<D>mm.stl + nfc_drawer.stl + nfc-drawer-test.3mf.
-  Base = same width as the figurine's stand (Jacob wants that), min ~39mm for a 25mm tag. 5mm thick, prints RIGHT SIDE UP,
-  no supports (straight-then-45deg drawer sides, round back end, bridge roof with 0.6mm sag gap). Clearance 0.45 / 0.30 back half.
-  v1 (bridge sag) and v2 (0.12 clearance) failed to slide. v4 40mm untested.
-  Jacob chose BIGGER FIGURES so stands reach ~40mm: Henry ~71mm tall, Makenna ~74mm, Jaden ~98mm (stand/height 0.56/0.54/0.41).
+- base/make_drawer.py v5 (drawer slides in under base): fit + thumb grooves worked, but its mid-air slot roof prints messy -> retired.
+  Base must match figurine stand width (~40mm, min ~39 for 25mm tag). Jacob chose BIGGER FIGURES to reach that.
+  base/render_preview.py = raytraced preview picture helper.
   Jacob's printer is "Puppy"; Studio defaulted to P1S preset -> make him pick Puppy's model before slicing.
   Jacob doesn't want a pull tab sticking out.
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
@@ -28,9 +26,11 @@
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
-0. NEW APPROACH (Jacob chose): base/make_embed.py -> nfc_embed_base_40mm.stl, 3mm thick, tag sealed in a pocket
-   (floor 0.6, pocket 0.6, 26mm). Add PAUSE in Studio at layer 1.4mm, drop tag in, resume. No bridges/supports.
-   Drawer (make_drawer.py v5) fit + thumb grooves worked, but its mid-air slot roof always prints messy -> dropped.
+0. NFC base (Jacob chose "pause and drop in"): base/make_embed.py [D] -> nfc_embed_base_40mm.stl, 3mm thick, tag sealed in
+   pocket (floor 0.6, pocket 0.6, 26mm). Pause at layer 1.4mm in Studio, drop tag, resume. NOT yet printed.
+   BLOCKED: Puppy shows filament-load prompt (07FF-8007, nozzle 250C) - Jacob must answer it at the printer, then
+   screen helper: New Project, import STL, P1S 0.4 / PLA Basic / 0.20 Standard, no support, slice, add pause at 1.40, send to Puppy.
+   Then: rescale figures so stand ~40mm (Henry ~71mm, Makenna ~74mm, Jaden ~98mm tall) and merge figure on top of base.
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
 2. Still open gift: Max. Succulent pot is for Jacob himself
 3. Jaden keyboard fidget needs 3 keyboard switches (Amazon B0FM88HSCL) + bases model 2305154
@@ -39,6 +39,8 @@
 6. Backup idea (not started): custom PCB gift (light-up figure base or PCB ornament); order by ~Dec 14 for Xmas
 
 ## Must know
+- Bambu Studio on PC sometimes sits minimized (screen helper can't see it): restore via user32 ShowWindow(handle,9) from PowerShell.
+- Mid-air (bridge/floating) features print messy for Jacob: avoid them in designs.
 - Printers (Bambu Studio on PC, Device tab dropdown): "Puppy" = P1S, no AMS (don't use for colour). "ECE Capstone Bambu 1" = X1C:
   Dad job there hit "Unable to feed filament into extruder" (A1 and B4 both) -> likely jam in toolhead; job left paused, may need Stop.
   "Bambu Lab Right" = newest, 3 AMS units. Studio blocks PLA prints from slots labelled ABS: relabel slot first.
