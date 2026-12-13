@@ -33,7 +33,7 @@
    Jacob wanted it on Puppy -> one-colour henry-nfc-40mm-1col.3mf (paint stripped) sent to Puppy, 55 min, pause 2.40mm.
    Fail 1 (pocket roofed): cause = TREE SUPPORTS GREW INSIDE THE POCKET. Fix: object setting support_on_build_plate_only=1.
    private/henry-nfc-p1s-sliced.3mf = CLI-sliced for P1S, pause (M400 U1) before layer 11 (prints to 2.0mm, pocket 0.6-2.0 open,
-   verified in gcode + private/henry-pause-check.png), 52 min. NOT SENT: Puppy still holds old failed job paused at layer 12 (pause DID fire; supports filled pocket). Waiting on Jacob OK to Stop it, then send.
+   verified in gcode + private/henry-pause-check.png), 52 min. SENT to Puppy 2026-12-13 (old job stopped). Overhang warning = pocket roof, expected. Waiting: did tag go in + read through?
    Right = X1C, was busy + "front cover fell off" warning.
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
 2. Still open gift: Max. Succulent pot is for Jacob himself
