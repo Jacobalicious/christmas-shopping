@@ -13,7 +13,7 @@ TAG = 25.6                         # 25 mm round sticker pocket
 DEP = 2.4                          # drawer thickness
 GAP = 0.6                          # air above drawer (bridge sag room)
 HW0, Z0 = TAG/2 + 1.0, 0.6         # drawer half width below Z0, then widens 45 deg
-C_OPEN, C_END = 0.45, 0.30         # horizontal side clearance: front half / back half (light friction)
+C_OPEN, C_END = 0.45, 0.40         # horizontal side clearance: front half / back half (light friction)
 FOOT = 0.4                         # extra mouth width on first layers (elephant foot)
 
 def cyl(r, h, z0=0):
@@ -44,8 +44,9 @@ base = trimesh.boolean.difference([outer, chan])
 
 drawer = trimesh.boolean.intersection([nosed(-D, 0, DEP), cyl(D/2 - 0.2, DEP)])
 pocket = cyl(TAG/2, 1.8, DEP - 1.8)                                    # 0.6 mm floor under the tag
-nail = bx(D/2 - 1.2, D, 12, 0.8, 1.6)                                   # fingernail groove on the front edge
-drawer = trimesh.boolean.difference([drawer, pocket, nail])
+grooves = [bx(x - 0.5, x + 0.5, 2*np.sqrt((D/2 - 1.2)**2 - (x + 0.5)**2), -0.01, 1.0)   # thumb grooves underneath
+           for x in np.arange(TAG/2 + 1.4, D/2 - 1.6, 1.8)]
+drawer = trimesh.boolean.difference([drawer, pocket] + grooves)
 wall = D/2 - (HW0 + TOP - Z0 + C_END); print("side wall mm", round(wall, 2))
 
 base_print = base.copy()
