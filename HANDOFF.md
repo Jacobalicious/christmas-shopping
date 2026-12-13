@@ -31,10 +31,9 @@
    v3 WORKED (tag stayed in). Now: tools/add_nfc_pocket.py adds pocket as negative part inside figure stand (no separate base).
    private/henry-nfc-40mm.3mf built (71mm tall, colours black/tan/cream/peach), pause at first layer above 2.2mm.
    Jacob wanted it on Puppy -> one-colour henry-nfc-40mm-1col.3mf (paint stripped) sent to Puppy, 55 min, pause 2.40mm.
-   FAILED: photo private/henry-nfc-fail.jpg shows pocket already roofed over (bridge lines) when Jacob got to it.
-   Mesh check: stand bottom is flat/solid at z=0, so the pocket negative part did cut. Likely pause came AFTER the roof layer
-   (or no pause). Ask Jacob: did it pause at all / when? Fix: put pause EARLIER (2.00-2.20mm, harmless: tag top ~<1.4mm),
-   check in preview that the pause layer still shows the open pocket, then resend. Jacob reads Studio preview badly: verify yourself.
+   Fail 1 (pocket roofed): cause = TREE SUPPORTS GREW INSIDE THE POCKET. Fix: object setting support_on_build_plate_only=1.
+   private/henry-nfc-p1s-sliced.3mf = CLI-sliced for P1S, pause (M400 U1) before layer 11 (prints to 2.0mm, pocket 0.6-2.0 open,
+   verified in gcode + private/henry-pause-check.png), 52 min. Next: open in Studio, send to Puppy, Jacob drops tag at pause.
    Right = X1C, was busy + "front cover fell off" warning.
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
 2. Still open gift: Max. Succulent pot is for Jacob himself
@@ -67,3 +66,5 @@
 - GitHub Pages NOT on; Jacob must run:
   gh api -X POST repos/Jacobalicious/christmas-shopping/pages -f "source[branch]=master" -f "source[path]=/"
 - MakerWorld blocks the hidden browser; use the screen helper. Never buy anything; Jacob pays himself.
+- CLI slicing: system profiles must be FLATTENED (tools/flatten_profile.py) or CLI silently uses generic defaults
+  (no pause gcode, generic start gcode). Pause = Metadata/custom_gcode_per_layer.xml, <layer top_z="2.2" type="1" .../> pauses BEFORE that layer.
