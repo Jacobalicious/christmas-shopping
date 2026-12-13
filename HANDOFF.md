@@ -28,7 +28,9 @@
 ## Next
 0. NFC embed base (base/make_embed.py -> nfc_embed_base_40mm.stl, 4mm, 26mm pocket 1.6 deep) v3 sent to Puppy 2026-12-13 (v1 0.6 and v2 1.0-deep pockets: nozzle knocked tag out; if v3 fails too, move pocket UNDERNEATH, no pause),
    11.5 min, pause at 2.40mm (layer 12), tag backing peeled + stuck down,: Jacob drops tag in, resumes. Waiting on: does tag read through the base?
-   Then: rescale figures so stand ~40mm (Henry ~71mm, Makenna ~74mm, Jaden ~98mm tall) and merge figure on top of base.
+   v3 WORKED (tag stayed in). Now: tools/add_nfc_pocket.py adds pocket as negative part inside figure stand (no separate base).
+   private/henry-nfc-40mm.3mf built (71mm tall, colours black/tan/cream/peach), pause at first layer above 2.2mm.
+   NOT sent: "Bambu Lab Right" was busy + "front cover fell off" warning, only 3 AMS slots seen. Waiting on Jacob: which printer.
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
 2. Still open gift: Max. Succulent pot is for Jacob himself
 3. Jaden keyboard fidget needs 3 keyboard switches (Amazon B0FM88HSCL) + bases model 2305154
