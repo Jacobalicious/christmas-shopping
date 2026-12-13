@@ -26,10 +26,8 @@
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
-0. NFC base (Jacob chose "pause and drop in"): base/make_embed.py [D] -> nfc_embed_base_40mm.stl, 3mm thick, tag sealed in
-   pocket (floor 0.6, pocket 0.6, 26mm). Pause at layer 1.4mm in Studio, drop tag, resume. NOT yet printed.
-   BLOCKED: Puppy shows filament-load prompt (07FF-8007, nozzle 250C) - Jacob must answer it at the printer, then
-   screen helper: New Project, import STL, P1S 0.4 / PLA Basic / 0.20 Standard, no support, slice, add pause at 1.40, send to Puppy.
+0. NFC embed base (base/make_embed.py -> nfc_embed_base_40mm.stl, 3mm, 26mm pocket) PRINTING on Puppy 2026-12-13 ~13:17,
+   11.5 min, pause at 1.40mm (layer 7): Jacob drops tag in, resumes. Waiting on: does tag read through the base?
    Then: rescale figures so stand ~40mm (Henry ~71mm, Makenna ~74mm, Jaden ~98mm tall) and merge figure on top of base.
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
 2. Still open gift: Max. Succulent pot is for Jacob himself
