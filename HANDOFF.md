@@ -13,9 +13,10 @@
 - base/make_base.py: screw-cap NFC base. nfc_base_60mm.stl (60x9mm, threaded hole underneath),
   nfc_cap.stl (40mm flange + M32ish plug, tag pocket on top, coin slot), nfc_test_ring.stl (quick thread test).
   Thread pitch 3, depth 1.2, clearance 0.35 radial (tune CLEAR if tight/loose). Jacob printing test ring + cap.
-- base/make_drawer.py v2: dovetail drawer slides in UNDER the base (drawer bottom = base bottom, tag 0.6mm from table).
-  Base exported upside down (channel open on top, no bridges); tapered clearance 0.35->0.12 snugs at the end.
-  v1 (slot + springy arms) failed: wouldn't slide in (33mm bridge sagged), arms deformed. v2 untested.
+- base/make_drawer.py v3: dovetail drawer slides in under the base. Base now 5mm thick (was 9), prints RIGHT SIDE UP
+  with no supports (45 deg walls + 33mm bridge ceiling with 0.6mm sag gap), so a figure can be merged on top later.
+  Clearance 0.45 horizontal, 0.30 in last 6mm; extra 0.4 mouth width on first layers (elephant foot).
+  v1 (bridge sag) and v2 (0.12 clearance, too tight) both failed to slide. v3 test print: base/nfc-drawer-test.3mf (both parts).
   Jacob's printer is "Puppy"; Studio defaulted to P1S preset -> make him pick Puppy's model before slicing.
   Jacob doesn't want a pull tab sticking out.
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
@@ -26,6 +27,7 @@
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
+0. Jacob test-prints v3 drawer+base. If fit OK: merge figure onto base in Studio (figure 3MF + Add part base STL), figure may still need its own supports.
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
 2. Still open gift: Max. Succulent pot is for Jacob himself
 3. Jaden keyboard fidget needs 3 keyboard switches (Amazon B0FM88HSCL) + bases model 2305154
