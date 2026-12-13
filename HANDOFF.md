@@ -28,7 +28,9 @@
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
-0. v4 40mm print: fit OK but hard to pull out, front nail slot printed messy. v5: back clearance 0.40, nail slot replaced by 3 thumb grooves under drawer front. SENT to Puppy 2026-12-13 ~12:45 (15 min). Await fit result.
+0. NEW APPROACH (Jacob chose): base/make_embed.py -> nfc_embed_base_40mm.stl, 3mm thick, tag sealed in a pocket
+   (floor 0.6, pocket 0.6, 26mm). Add PAUSE in Studio at layer 1.4mm, drop tag in, resume. No bridges/supports.
+   Drawer (make_drawer.py v5) fit + thumb grooves worked, but its mid-air slot roof always prints messy -> dropped.
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
 2. Still open gift: Max. Succulent pot is for Jacob himself
 3. Jaden keyboard fidget needs 3 keyboard switches (Amazon B0FM88HSCL) + bases model 2305154
