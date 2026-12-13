@@ -30,7 +30,8 @@
    11.5 min, pause at 2.40mm (layer 12), tag backing peeled + stuck down,: Jacob drops tag in, resumes. Waiting on: does tag read through the base?
    v3 WORKED (tag stayed in). Now: tools/add_nfc_pocket.py adds pocket as negative part inside figure stand (no separate base).
    private/henry-nfc-40mm.3mf built (71mm tall, colours black/tan/cream/peach), pause at first layer above 2.2mm.
-   NOT sent: "Bambu Lab Right" was busy + "front cover fell off" warning, only 3 AMS slots seen. Waiting on Jacob: which printer.
+   Jacob wanted it on Puppy -> one-colour henry-nfc-40mm-1col.3mf (paint stripped) sent to Puppy 2026-12-13, 55 min, pause 2.40mm.
+   Waiting: did tag stay in + read? Right = X1C, was busy + "front cover fell off" warning.
 1. 3D the picked images (see workflow below), show Jacob front screenshot, check limbs + skin/hair colours
 2. Still open gift: Max. Succulent pot is for Jacob himself
 3. Jaden keyboard fidget needs 3 keyboard switches (Amazon B0FM88HSCL) + bases model 2305154
