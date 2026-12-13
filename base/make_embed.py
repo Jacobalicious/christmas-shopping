@@ -6,7 +6,7 @@ S = 128
 D = float(sys.argv[1]) if len(sys.argv) > 1 else 40.0
 H, CH = 3.0, 0.6            # base height, top edge chamfer
 TAG = 26.0                  # pocket for a 25 mm round sticker (a little slack for dropping it in)
-FLOOR, DEPTH = 0.6, 0.6     # plastic under the tag, pocket depth (sticker sits on the floor)
+FLOOR, DEPTH = 0.6, 1.0     # plastic under the tag, pocket depth. 0.6 let the nozzle knock the tag out; peel backing + stick it down
 LAYER = 0.2
 
 def cyl(r, h, z0=0):
