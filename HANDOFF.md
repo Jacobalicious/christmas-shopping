@@ -28,7 +28,7 @@
 ## Next
 - DAD NFC (one colour, light gray, Puppy): tools/add_nfc_plinth.py puts bike on 70x34x3.6mm stadium base w/ hidden pocket
   + support blocker. private/dad-nfc-60mm-1col.3mf -> private/dad-nfc-p1s-sliced.3mf (CLI, ~1h15 est, 20g, pause before z2.2 = layer 11,
-  checked: no support in pocket, private/dad-nfc-check.png). NOT sent yet. Jacob paints it after (light gray chosen as paint base).
+  checked: no support in pocket, private/dad-nfc-check.png). SENT to Puppy 2026-12-14 ~12:45 (GUI slice 1h27, 24.66g, walls 4, support top z 0.3 / xy 0.5 vs Henry's neck+arm snapping). Jacob paints it after (light gray = paint base).
 0. NFC embed base (base/make_embed.py -> nfc_embed_base_40mm.stl, 4mm, 26mm pocket 1.6 deep) v3 sent to Puppy 2026-12-13 (v1 0.6 and v2 1.0-deep pockets: nozzle knocked tag out; if v3 fails too, move pocket UNDERNEATH, no pause),
    11.5 min, pause at 2.40mm (layer 12), tag backing peeled + stuck down,: Jacob drops tag in, resumes. Waiting on: does tag read through the base?
    v3 WORKED (tag stayed in). Now: tools/add_nfc_pocket.py adds pocket as negative part inside figure stand (no separate base).
@@ -46,6 +46,7 @@
 6. Backup idea (not started): custom PCB gift (light-up figure base or PCB ornament); order by ~Dec 14 for Xmas
 
 ## Must know
+- Studio GUI IGNORES CLI-sliced 3MF: drops embedded gcode, process changes (unless in different_settings_to_system) AND the pause. Set values + Add Pause (Preview slider, layer 11 / 2.20mm) in GUI, then slice+send.
 - Bambu Studio on PC sometimes sits minimized (screen helper can't see it): restore via user32 ShowWindow(handle,9) from PowerShell.
 - Mid-air (bridge/floating) features print messy for Jacob: avoid them in designs.
 - Printers (Bambu Studio on PC, Device tab dropdown): "Puppy" = P1S, no AMS (don't use for colour). "ECE Capstone Bambu 1" = X1C:
