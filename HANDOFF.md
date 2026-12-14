@@ -26,6 +26,9 @@
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
+- DAD NFC (one colour, light gray, Puppy): tools/add_nfc_plinth.py puts bike on 70x34x3.6mm stadium base w/ hidden pocket
+  + support blocker. private/dad-nfc-60mm-1col.3mf -> private/dad-nfc-p1s-sliced.3mf (CLI, ~1h15 est, 20g, pause before z2.2 = layer 11,
+  checked: no support in pocket, private/dad-nfc-check.png). NOT sent yet. Jacob paints it after (light gray chosen as paint base).
 0. NFC embed base (base/make_embed.py -> nfc_embed_base_40mm.stl, 4mm, 26mm pocket 1.6 deep) v3 sent to Puppy 2026-12-13 (v1 0.6 and v2 1.0-deep pockets: nozzle knocked tag out; if v3 fails too, move pocket UNDERNEATH, no pause),
    11.5 min, pause at 2.40mm (layer 12), tag backing peeled + stuck down,: Jacob drops tag in, resumes. Waiting on: does tag read through the base?
    v3 WORKED (tag stayed in). Now: tools/add_nfc_pocket.py adds pocket as negative part inside figure stand (no separate base).
