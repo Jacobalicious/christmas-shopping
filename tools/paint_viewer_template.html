@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ paint guide</title>
+<style>
+html,body{margin:0;height:100%;background:#20232a;color:#eee;font:15px system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;touch-action:none}
+#ui{position:fixed;left:10px;top:10px;background:#000a;padding:10px;border-radius:12px;max-width:260px}
+h1{font-size:17px;margin:0 0 6px}
+.sw{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:3px 0;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.sw.on{border-color:#fff;background:#fff2}
+.sw i{width:26px;height:26px;border-radius:6px;border:1px solid #fff6;flex:none}
+.sw small{opacity:.6;margin-left:auto}
+button{background:#fff2;color:#eee;border:1px solid #fff4;border-radius:8px;padding:6px 10px;margin:4px 4px 0 0;font:inherit}
+@media(max-width:600px){#ui{top:auto;bottom:8px;left:8px;right:8px;max-width:none;padding:6px}h1,#tip{display:none}*{box-sizing:border-box}.sw small{display:none}#legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6px}.sw{padding:3px 6px}button{padding:4px 8px;margin-top:2px}}
+#tip{opacity:.6;font-size:12px;margin-top:6px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="ui"><h1>__TITLE__: what to paint</h1><div id="legend"></div>
+<button id="all">Show all</button><button id="spin">Spin: on</button><button id="grey">Unpainted look</button>
+<div id="tip">Drag to turn, pinch/scroll to zoom. Tap a colour to see only where it goes.</div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const dec=(b,T)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new T(u.buffer)};
+const pos=dec('__POS__',Float32Array), idx=dec('__IDX__',Uint32Array), fc=dec('__COL__',Uint8Array);
+const PAL=__PALETTE__, COUNTS=__COUNTS__;
+const name=h=>{const c=new THREE.Color(h),hsl={};c.getHSL(hsl,THREE.SRGBColorSpace);
+  if(hsl.l<.2)return'Black';if(hsl.s<.12)return hsl.l>.85?'White':'Grey';
+  const d=hsl.h*360;if(hsl.l>.7&&(d<40||d>340))return'Skin';
+  if(d<15||d>340)return'Red';if(d<45)return'Orange/brown';if(d<70)return'Yellow';if(d<170)return'Green';if(d<260)return'Blue';return'Purple'};
+let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));
+g.computeVertexNormals();g=g.toNonIndexed();
+const col=new Float32Array(g.attributes.position.count*3);g.setAttribute('color',new THREE.BufferAttribute(col,3));
+let only=null,greyMode=false;
+function paint(){const tmp=new THREE.Color(),dim=new THREE.Color('#e6e6e6'),base=new THREE.Color('#c8c8c8');
+  for(let f=0;f<fc.length;f++){const k=fc[f];
+    if(greyMode)tmp.copy(base);else if(only===null||only===k)tmp.set(PAL[k]);else tmp.copy(dim);
+    for(let j=0;j<3;j++){const o=(f*3+j)*3;col[o]=tmp.r;col[o+1]=tmp.g;col[o+2]=tmp.b}}
+  g.attributes.color.needsUpdate=true;
+  document.querySelectorAll('.sw').forEach(e=>e.classList.toggle('on',+e.dataset.k===only))}
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+r.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene();sc.background=new THREE.Color('#20232a');
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7}));
+m.rotation.x=-Math.PI/2;sc.add(m);
+g.computeBoundingBox();const ctr=new THREE.Vector3();g.boundingBox.getCenter(ctr);g.translate(-ctr.x,-ctr.y,-ctr.z);
+g.computeBoundingSphere();const R=g.boundingSphere.radius;
+const cam=new THREE.PerspectiveCamera(35,1,R/50,R*20);let dist=R*3;cam.position.set(R*.6,R*.6,R*2.6);
+sc.add(new THREE.HemisphereLight('#fff','#556',1.6));const dl=new THREE.DirectionalLight('#fff',1.6);cam.add(dl);dl.position.set(1,1,1);sc.add(cam);
+const oc=new OrbitControls(cam,c);oc.enableDamping=true;oc.autoRotate=true;oc.autoRotateSpeed=1.5;
+const lg=document.getElementById('legend'),tot=fc.length;
+Object.keys(COUNTS).forEach(k=>{k=+k;const d=document.createElement('div');d.className='sw';d.dataset.k=k;
+  d.innerHTML=`<i style="background:${PAL[k]}"></i><b>${name(PAL[k])}</b><small>${Math.round(COUNTS[k]/tot*100)}%</small>`;
+  d.onclick=()=>{greyMode=false;only=only===k?null:k;paint()};lg.appendChild(d)});
+all.onclick=()=>{only=null;greyMode=false;paint()};
+grey.onclick=()=>{greyMode=!greyMode;paint()};
+spin.onclick=()=>{oc.autoRotate=!oc.autoRotate;spin.textContent='Spin: '+(oc.autoRotate?'on':'off')};
+c.addEventListener('pointerdown',()=>{oc.autoRotate=false;spin.textContent='Spin: off'});
+const sh=new URLSearchParams(location.search);if(sh.has('only'))only=+sh.get('only');if(sh.has('nospin'))oc.autoRotate=false;
+paint();
+function size(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+  const t=Math.tan(THREE.MathUtils.degToRad(17.5))*Math.min(1,cam.aspect);dist=R*(cam.aspect<1?1.1:1.05)/t;
+  const off=innerWidth<600?R*0.25:0;oc.target.set(0,-off,0);cam.position.setLength(dist);cam.position.y-=off;}
+addEventListener('resize',size);size();
+r.setAnimationLoop(()=>{oc.update();r.render(sc,cam)});
+</script></body></html>

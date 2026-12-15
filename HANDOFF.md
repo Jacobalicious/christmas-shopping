@@ -20,6 +20,9 @@
   Jacob doesn't want a pull tab sticking out.
 - Advised Jacob: no snap-together colour parts (AI mesh is one blob, parts too tiny); use 4-colour AMS
 
+- Paint guide viewer: tools/make_paint_viewer.py <painted.3mf> private/<name>-paint.html "Name" -> one HTML (three.js CDN, model embedded),
+  spin/zoom, tap a colour to see only where it goes. private/dad-paint.html made from dad-moto.3mf.
+
 ## In progress
 - Dad (dad-x1c-6cm) SENT to "Bambu Lab Right" 2026-12-11 ~9:35pm, 9h35. Mapping black->B3, grey->A2, red->A3, peach->A4.
   Jacob to check first layers (B3 black feeding OK).
