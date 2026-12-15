@@ -29,6 +29,9 @@
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
+- MAKENNA NFC (one colour, white PLA, Puppy): private/makenna-nfc-40mm-1col.3mf (add_nfc_pocket 40mm stand, 66mm tall, paint stripped,
+  support_on_build_plate_only). Sliced in Studio GUI (P1S, walls 4, tree support top z 0.3/xy 0.5, pause 2.20mm) 1h29, 25g; pocket floor visible
+  at layer 10. NOT sent; Studio left open unsaved. Paint guide: private/makenna-paint.html. Waiting on Jacob OK to send.
 - DAD NFC (one colour, light gray, Puppy): tools/add_nfc_plinth.py puts bike on 70x34x3.6mm stadium base w/ hidden pocket
   + support blocker. private/dad-nfc-60mm-1col.3mf -> private/dad-nfc-p1s-sliced.3mf (CLI, ~1h15 est, 20g, pause before z2.2 = layer 11,
   checked: no support in pocket, private/dad-nfc-check.png). SENT to Puppy 2026-12-14 ~12:45 (GUI slice 1h27, 24.66g, walls 4, support top z 0.3 / xy 0.5 vs Henry's neck+arm snapping). Jacob paints it after (light gray = paint base).
