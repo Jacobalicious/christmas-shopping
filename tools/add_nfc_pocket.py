@@ -9,11 +9,15 @@ objpath = [n for n in zi.namelist() if n.startswith('3D/Objects/')][-1]
 obj = zi.read(objpath).decode()
 xs = [float(x) for x in re.findall(r'<vertex x="([^"]+)"', obj)]
 s = stand / (max(xs) - min(xs))            # scale so the stand footprint = stand mm
+import re as _r
+_v = [tuple(map(float, m)) for m in _r.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', obj)]
+_z0 = min(p[2] for p in _v); _low = [p for p in _v if p[2] < _z0 + 0.5]
+cx = (min(p[0] for p in _low) + max(p[0] for p in _low)) / 2; cy = (min(p[1] for p in _low) + max(p[1] for p in _low)) / 2  # stand centre
 pid = max(int(i) for i in re.findall(r'<object id="(\d+)"', obj)) + 1
 
 # cylinder in UNSCALED object coords (item transform scales it with the figure)
 N, r, z0, z1 = 96, TAG / 2 / s, FLOOR / s, (FLOOR + DEPTH) / s
-vs = [(0, 0, z0), (0, 0, z1)] + [(r*math.cos(2*math.pi*i/N), r*math.sin(2*math.pi*i/N), z) for z in (z0, z1) for i in range(N)]
+vs = [(cx, cy, z0), (cx, cy, z1)] + [(cx + r*math.cos(2*math.pi*i/N), cy + r*math.sin(2*math.pi*i/N), z) for z in (z0, z1) for i in range(N)]
 ts = []
 for i in range(N):
     j = (i + 1) % N
