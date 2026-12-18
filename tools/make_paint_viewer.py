@@ -1,6 +1,6 @@
 """Make a self-contained 3D paint-guide viewer (HTML) from a Bambu/Aimia painted 3MF.
 
-python tools/make_paint_viewer.py private/dad-moto.3mf private/dad-paint.html "Dad" [grid_mm]
+python tools/make_paint_viewer.py private/dad-moto.3mf private/dad-paint.html "Dad" [grid_mm] ["Hair,Skin,..."]
 Output goes in private/ (git-ignored) because it embeds the family model.
 """
 import base64, re, sys, zipfile, json
@@ -8,6 +8,7 @@ import numpy as np
 
 src, out, title = sys.argv[1], sys.argv[2], sys.argv[3]
 grid = float(sys.argv[4]) if len(sys.argv) > 4 else 0.25
+names = sys.argv[5].split(',') if len(sys.argv) > 5 else []  # optional colour names, filament order
 
 z = zipfile.ZipFile(src)
 obj = [n for n in z.namelist() if n.startswith('3D/Objects/') and n.endswith('.model')]
@@ -47,6 +48,7 @@ html = (html.replace('__TITLE__', title)
         .replace('__IDX__', b64(F2.astype(np.uint32)))
         .replace('__COL__', b64(C2))
         .replace('__PALETTE__', json.dumps([cols[i] if i < len(cols) else '#ff00ff' for i in range(max(used) + 1)]))
-        .replace('__COUNTS__', json.dumps(area)))
+        .replace('__COUNTS__', json.dumps(area))
+        .replace('__NAMES__', json.dumps(names)))
 open(out, 'w', encoding='utf8').write(html)
 print('wrote', out, len(html) // 1024, 'KB')

@@ -24,7 +24,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const dec=(b,T)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new T(u.buffer)};
 const pos=dec('__POS__',Float32Array), idx=dec('__IDX__',Uint32Array), fc=dec('__COL__',Uint8Array);
-const PAL=__PALETTE__, COUNTS=__COUNTS__;
+const PAL=__PALETTE__, COUNTS=__COUNTS__, NAMES=__NAMES__;
 const name=h=>{const c=new THREE.Color(h),hsl={};c.getHSL(hsl,THREE.SRGBColorSpace);
   if(hsl.l<.2)return'Black';if(hsl.s<.12)return hsl.l>.85?'White':'Grey';
   const d=hsl.h*360;if(hsl.l>.7&&(d<40||d>340))return'Skin';
@@ -51,7 +51,7 @@ sc.add(new THREE.HemisphereLight('#fff','#556',1.6));const dl=new THREE.Directio
 const oc=new OrbitControls(cam,c);oc.enableDamping=true;oc.autoRotate=true;oc.autoRotateSpeed=1.5;
 const lg=document.getElementById('legend'),tot=fc.length;
 Object.keys(COUNTS).forEach(k=>{k=+k;const d=document.createElement('div');d.className='sw';d.dataset.k=k;
-  d.innerHTML=`<i style="background:${PAL[k]}"></i><b>${name(PAL[k])}</b><small>${Math.round(COUNTS[k]/tot*100)}%</small>`;
+  d.innerHTML=`<i style="background:${PAL[k]}"></i><b>${NAMES[k]||name(PAL[k])}</b><small>${COUNTS[k]/tot<.01?'&lt;1':Math.round(COUNTS[k]/tot*100)}%</small>`;
   d.onclick=()=>{greyMode=false;only=only===k?null:k;paint()};lg.appendChild(d)});
 all.onclick=()=>{only=null;greyMode=false;paint()};
 grey.onclick=()=>{greyMode=!greyMode;paint()};
