@@ -29,6 +29,9 @@
 - Mom / Ben: Jacob finding better photos (Jaden done). Waiting on fit-test result for base pocket size.
 
 ## Next
+- JADEN NFC: private/jaden-nfc-40mm-1col.3mf ready (40mm stand -> 92mm tall, pocket now centred on stand). Paint guide private/jaden-paint.html.
+  NOT sliced yet: Studio has Jacob's unsaved "mini-kit" project open and Puppy printing it (73% on 12-18). Ask before closing it.
+  Makenna send: screen click on Send was permission-denied; Jacob had to click Send himself.
 - MAKENNA NFC (one colour, white PLA, Puppy): private/makenna-nfc-40mm-1col.3mf (add_nfc_pocket 40mm stand, 66mm tall, paint stripped,
   support_on_build_plate_only). Sliced in Studio GUI (P1S, walls 4, tree support top z 0.3/xy 0.5, pause 2.20mm) 1h29, 25g; pocket floor visible
   at layer 10. NOT sent; Studio left open unsaved. Paint guide: private/makenna-paint.html. Waiting on Jacob OK to send.
