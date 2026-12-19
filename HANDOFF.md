@@ -9,11 +9,13 @@
 - Dad NFC (one colour) sent to Puppy 12-14. Makenna NFC sliced (1h29, 25g); Jacob clicked Send himself (screen-helper Send click was permission-denied).
 
 ## In progress
+- BEN + ORIANA (couple, one figurine each, NFC like Henry): photos in private/ben-oriana/ (13 jpgs; ben-crop.jpg = 03, oriana-crop.jpg = 05).
+  Man = Ben (blond), woman with glasses = Oriana. Next: Aimia image gen for each, show Jacob the 4, then 3D.
 - JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
 
 ## Next
-1. Mom / Ben: Jacob finding better photos -> Aimia -> NFC version like above.
+1. Mom: Jacob finding better photos -> Aimia -> NFC version like above.
 2. Open gift: Max. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 3. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
