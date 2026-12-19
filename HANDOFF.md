@@ -9,11 +9,8 @@
 - Dad NFC (one colour) sent to Puppy 12-14. Makenna NFC sliced (1h29, 25g); Jacob clicked Send himself (screen-helper Send click was permission-denied).
 
 ## In progress
-- JADEN NFC: private/jaden-nfc-40mm-1col.3mf built (92mm tall, 40mm stand), NOT sliced yet.
-  Blocked: Bambu Studio has Jacob's unsaved "mini-kit" project open and Puppy was printing it (73% on 12-18).
-  Asked Jacob: save mini-kit or discard? Wait for his answer, then screen helper: Open Project jaden file -> Adapt Settings ->
-  P1S 0.4, one filament (PLA Basic white), walls 4, tree(auto) support, build plate only, top Z 0.3, XY 0.5 -> Slice ->
-  right-click slider at layer 11 (2.20mm) "Add Pause" (shows as Pause M400 U1 at layer 10 / 2.00mm = correct) -> report time/grams. Jacob clicks Send.
+- JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
+  1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
 
 ## Next
 1. Mom / Ben: Jacob finding better photos -> Aimia -> NFC version like above.
