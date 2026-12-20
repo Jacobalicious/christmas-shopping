@@ -13,6 +13,7 @@
   ORIANA DONE: private/oriana.3mf (Aimia generate/308207, 3rd history entry) -> private/oriana-nfc-40mm-1col.3mf (stand+pocket, paint stripped,
   build-plate-only supports). Next: slice in Studio like Jaden, paint viewer.
   BEN: no glasses. Round 2 #3 (generate/308137) -> 'Use this image' no-teeth cartoonier batch (latest on 308137, 366 credits left).
+  That batch: better but not Ben. Next try: 3 photo refs (ben2-crop, ben-01-crop, ben-03-crop) + feature prompt = generate/308391 (340cr).
   Waiting on Jacob to pick 1-4, then Use for 3D generation (Meshy Textured 4K Adaptive, 24cr) -> 3MF lands in Downloads (move+rename).
 - JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
