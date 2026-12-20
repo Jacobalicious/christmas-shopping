@@ -4,6 +4,7 @@
 # Print with a PAUSE before the layer with top_z 2.2 (pocket z 0.6-2.2), drop tag in, resume.
 import zipfile, sys, re, math
 src, dst, H = sys.argv[1], sys.argv[2], float(sys.argv[3])
+SLOT = 'slot' in sys.argv; sys.argv = [a for a in sys.argv if a != 'slot']  # slot: tag slides in from the back after printing, no pause
 L, W, T = [float(a) for a in (sys.argv[4:] + ['70', '34', '3.6'][len(sys.argv[4:]):])]
 FLOOR, DEPTH, TAG, SINK = 0.6, 1.6, 26.0, 0.4
 
@@ -45,6 +46,11 @@ z = lambda mm: bot + mm / s                # mm above bed -> object z
 parts = [('nfc_base', 'normal_part', prism(stadium(L/s, W/s), bot, top, pid)),
          ('nfc_pocket', 'negative_part', prism(circle(TAG/2/s), z(FLOOR), z(FLOOR+DEPTH), pid+1)),
          ('nfc_no_support', 'support_blocker', prism(circle((TAG/2+1)/s), z(FLOOR-0.2), z(FLOOR+DEPTH+0.4), pid+2))]
+if SLOT:  # open channel from the pocket out through the back (+y) edge, same width/height as the pocket
+    hw, y1 = TAG/2/s, cy + (max(L, W)/2 + 2)/s
+    rect = [(cx-hw, cy-2/s), (cx+hw, cy-2/s), (cx+hw, y1), (cx-hw, y1)]
+    parts.append(('nfc_slot', 'negative_part', prism(rect, z(FLOOR), z(FLOOR+DEPTH), pid+3)))
+    parts.append(('nfc_slot_no_support', 'support_blocker', prism([(cx-hw-1/s, cy-2/s), (cx+hw+1/s, cy-2/s), (cx+hw+1/s, y1), (cx-hw-1/s, y1)], z(FLOOR-0.2), z(FLOOR+DEPTH+0.4), pid+4)))
 obj = obj.replace('</resources>', ''.join(p[2] for p in parts) + '</resources>')
 
 zo = zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED)
@@ -54,7 +60,7 @@ for it in zi.infolist():
         b = obj.encode()
     elif it.filename == '3D/3dmodel.model':
         t = b.decode()
-        comps = ''.join(f'<component p:path="/{objpath}" objectid="{pid+k}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>' for k in range(3))
+        comps = ''.join(f'<component p:path="/{objpath}" objectid="{pid+k}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>' for k in range(len(parts)))
         t = re.sub(r'(<component [^>]*/>)', lambda m: m.group(1) + comps, t, count=1)
         t = re.sub(r'(<item [^>]*transform=")[^"]*"',
                    rf'\g<1>{s:.5f} 0 0 0 {s:.5f} 0 0 0 {s:.5f} {128 - s*cx:.3f} {128 - s*cy:.3f} {-s*bot:.4f}"', t)
@@ -67,4 +73,4 @@ for it in zi.infolist():
     zo.writestr(it, b)
 zo.close()
 print(f'scale {s:.4f}: figure {H} mm tall + base {T} mm; base {L}x{W} mm; pocket z {FLOOR}-{FLOOR+DEPTH} mm. '
-      f'Footprint centre ({cx:.1f},{cy:.1f}). PAUSE before top_z {FLOOR+DEPTH:.1f}.')
+      f'Footprint centre ({cx:.1f},{cy:.1f}). ' + ('SLOT at back: no pause, slide tag in after.' if SLOT else f'PAUSE before top_z {FLOOR+DEPTH:.1f}.'))

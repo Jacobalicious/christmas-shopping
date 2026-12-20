@@ -10,9 +10,11 @@
 
 ## In progress
 - ALL FIGURES SAME SIZE ~70mm (Jacob). Henry printed 71, Makenna 66. Made: private/ben-nfc-70mm-1col.3mf (stand 37.8),
-  oriana-nfc-70mm-1col.3mf (stand 36.4), jaden-nfc-70mm-plinth.3mf (67mm fig + 3.6 base on 42mm round). Old 40mm/92mm Jaden files deleted.
+  oriana-nfc-70mm-1col.3mf (stand 36.4), jaden-nfc-70mm-slot.3mf (67mm fig + 3.6 base 42mm round, BACK SLOT:
+  tag slides in after print, NO pause; Jacob had trouble inserting tags at the pause). add_nfc_plinth.py now takes 'slot' arg. Old 40mm/92mm Jaden files deleted.
   Ben/Oriana: ben.3mf/oriana.3mf + paint viewers (ben-/oriana-paint.html). 212 Aimia credits left.
-  Next: slice each in Studio (P1S, pause 2.20mm) and Jacob sends. Jacob hates teeth in smiles + too-realistic faces.
+  Next: slice Jaden slot version in Studio (Studio was closed, Jacob gaming); check slot opens BEHIND the figure (+y assumed).
+  Then maybe slot versions of Ben/Oriana too. Slice each in Studio (P1S, pause 2.20mm) and Jacob sends. Jacob hates teeth in smiles + too-realistic faces.
 - JADEN NFC (OLD, 92mm): sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
 
