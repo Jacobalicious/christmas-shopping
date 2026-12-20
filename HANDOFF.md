@@ -11,6 +11,7 @@
 ## In progress
 - BEN + ORIANA (couple, one figurine each, NFC like Henry): photos in private/ben-oriana/ (13 jpgs; ben-crop.jpg = 03, oriana-crop.jpg = 05).
   Man = Ben (blond, NO glasses usually), woman with glasses = Oriana. Round 1 rejected (not like Ben, Oriana scary).
+  Oriana: Jacob liked round3 #1 but less hair -> less-hair batch is 2nd history entry on generate/308207 (416 credits). Use this image = in-page img2img.
   Round 3 Oriana (cartoonier, 442 credits left) = generate/308207. Ben round 2 no.3 was closest but not there.
   Round 2: Ben from ben2-crop.jpg (02.jpg grin) = generate/308137; Oriana from oriana2-crop.jpg (09.jpg) with
   'sweet, never scary' prompt = generate/308154. Waiting on Jacob to pick 1-4 each, then 'Use for 3D generation' -> 3MF -> NFC stand.
