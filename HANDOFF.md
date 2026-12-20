@@ -12,7 +12,9 @@
 - BEN + ORIANA 3D DONE (212 credits left): private/ben.3mf + oriana.3mf -> ben-/oriana-nfc-40mm-1col.3mf (40mm stand, pocket,
   paint stripped, build-plate-only supports). Paint viewers private/ben-paint.html, oriana-paint.html (+ -front.png).
   Next: slice each in Studio like Jaden (P1S, pause at 2.20mm) and send. Jacob hates teeth in smiles + too-realistic faces.
-- JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
+- JADEN SIZE: old jaden-nfc-40mm-1col = 92mm tall (narrow stand -> pocket script scaled up). Others ~66-77mm.
+  Made private/jaden-nfc-72mm-plinth.3mf (72mm + 42mm round NFC base, add_nfc_plinth.py). Waiting: did old one print? re-slice new one.
+- JADEN NFC (OLD, 92mm): sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
 
 ## Next
