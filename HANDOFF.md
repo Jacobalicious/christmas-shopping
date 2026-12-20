@@ -9,12 +9,11 @@
 - Dad NFC (one colour) sent to Puppy 12-14. Makenna NFC sliced (1h29, 25g); Jacob clicked Send himself (screen-helper Send click was permission-denied).
 
 ## In progress
-- BEN + ORIANA (couple, one figurine each, NFC like Henry): photos in private/ben-oriana/ (13 jpgs; ben-crop.jpg = 03, oriana-crop.jpg = 05).
-  Man = Ben (blond, NO glasses usually), woman with glasses = Oriana. Round 1 rejected (not like Ben, Oriana scary).
-  Oriana: Jacob liked round3 #1 but less hair -> less-hair batch is 2nd history entry on generate/308207 (416 credits). Use this image = in-page img2img.
-  Round 3 Oriana (cartoonier, 442 credits left) = generate/308207. Ben round 2 no.3 was closest but not there.
-  Round 2: Ben from ben2-crop.jpg (02.jpg grin) = generate/308137; Oriana from oriana2-crop.jpg (09.jpg) with
-  'sweet, never scary' prompt = generate/308154. Waiting on Jacob to pick 1-4 each, then 'Use for 3D generation' -> 3MF -> NFC stand.
+- BEN + ORIANA (couple, one figurine each, NFC like Henry): photos in private/ben-oriana/. Jacob hates TEETH in smiles (scary) and too-realistic.
+  ORIANA DONE: private/oriana.3mf (Aimia generate/308207, 3rd history entry) -> private/oriana-nfc-40mm-1col.3mf (stand+pocket, paint stripped,
+  build-plate-only supports). Next: slice in Studio like Jaden, paint viewer.
+  BEN: no glasses. Round 2 #3 (generate/308137) -> 'Use this image' no-teeth cartoonier batch (latest on 308137, 366 credits left).
+  Waiting on Jacob to pick 1-4, then Use for 3D generation (Meshy Textured 4K Adaptive, 24cr) -> 3MF lands in Downloads (move+rename).
 - JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
 
