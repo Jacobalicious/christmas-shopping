@@ -12,7 +12,9 @@
   version), jaden-nfc-70mm-slot.3mf (67mm + 3.6mm 42mm round base with back slot). Old 92mm Jaden file deleted.
 
 ## In progress
-- Slice Jaden slot version in Bambu Studio for Puppy: 1 white PLA, walls 4, tree supports build-plate-only, NO pause. Studio was closed and Jacob
+- Jacob: tag must not fall out, no glue -> tools/make_slot_plug.py makes a press-fit plug (curved flush to 42mm base).
+  private/jaden-plug-tight.stl (26.0w) + jaden-plug-loose.stl (25.7w), 1.4 thick: add BOTH to the Jaden plate, Jacob keeps whichever holds.
+- Slice Jaden slot version + both plugs in Bambu Studio for Puppy: 1 white PLA, walls 4, tree supports build-plate-only, NO pause. Studio was closed and Jacob
   was playing Silksong, so not started. Check in Preview (~1-2mm) that the channel opens BEHIND the figure (+y assumed back) and has no supports.
   The old 92mm Jaden sliced in Studio earlier must NOT be sent.
 
