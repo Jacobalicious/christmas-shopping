@@ -14,9 +14,9 @@
 ## In progress
 - Jacob rejected slot+plug (tag could fall out, no glue). His idea = pause when the hole is ~1/4 roofed: add_nfc_plinth.py ... lip
   -> private/jaden-nfc-70mm-lip.3mf (hole z0.6-2.8 at front, pocket runs 6mm back under 0.6mm lip). Diagram private/jaden-lip-diagram.png.
-- Slice Jaden LIP version in Bambu Studio for Puppy, Add Pause before top_z 3.0 (NOT 2.2): 1 white PLA, walls 4, tree supports build-plate-only, Studio was closed and Jacob
-  was playing Silksong, so not started. Check in Preview (~1-2mm) that the channel opens BEHIND the figure (+y assumed back) and has no supports.
-  The old 92mm Jaden sliced in Studio earlier must NOT be sent.
+- Jaden LIP sliced in Studio (window 'jaden-nfc-70mm-lip'), P1S, white PLA, walls 4, tree build-plate-only, pause layer 15 (3.00mm).
+  1h6m, 21.4g. Lip bridge crescent seen at 2.40mm, behind figure, no supports in hole. Waiting on Jacob to Send to Puppy.
+  Other Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent. Puppy is a device, not a preset (pick it at Send).
 
 ## Next
 1. After Jacob sees Jaden's slot: if he likes it, remake Ben/Oriana as slot versions (add_nfc_plinth.py ben.3mf ... 67 42 42 slot, or add slot to pocket tool).
