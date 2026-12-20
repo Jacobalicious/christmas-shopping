@@ -14,6 +14,8 @@
   build-plate-only supports). Next: slice in Studio like Jaden, paint viewer.
   BEN: no glasses. Round 2 #3 (generate/308137) -> 'Use this image' no-teeth cartoonier batch (latest on 308137, 366 credits left).
   That batch: better but not Ben. Next try: 3 photo refs (ben2-crop, ben-01-crop, ben-03-crop) + feature prompt = generate/308391 (340cr).
+  308391 was WORSE. Ben is: programmer, nerdy, likes game Big Walk (hiking). Nerdy-hiker batch (laptop, </> shirt, backpack, boots)
+  from no-teeth #3 = latest batch on 308137 (314cr).
   Waiting on Jacob to pick 1-4, then Use for 3D generation (Meshy Textured 4K Adaptive, 24cr) -> 3MF lands in Downloads (move+rename).
 - JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
