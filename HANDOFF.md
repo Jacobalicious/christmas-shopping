@@ -10,7 +10,8 @@
 
 ## In progress
 - BEN + ORIANA (couple, one figurine each, NFC like Henry): photos in private/ben-oriana/ (13 jpgs; ben-crop.jpg = 03, oriana-crop.jpg = 05).
-  Man = Ben (blond), woman with glasses = Oriana. Next: Aimia image gen for each, show Jacob the 4, then 3D.
+  Man = Ben (blond), woman with glasses = Oriana. Aimia images DONE (520 credits left): Ben = generate/308052, Oriana = generate/308075 (open tabs).
+  Waiting on Jacob to pick 1-4 for each, then 'Use for 3D generation' -> 3MF -> NFC stand.
 - JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
 
