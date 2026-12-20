@@ -21,6 +21,8 @@
 3. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
+- base/nfc_embed_base_40mm.3mf is untracked and was there before this session; origin unknown, left uncommitted.
+- Ben/Oriana crops are made with PIL from 03.jpg/05.jpg; screen helper must type only the file name in the upload dialog (full paths drop chars).
 - Printers: "Puppy" = P1S, no AMS (one-colour prints). "Bambu Lab Right" = X1C with 3 AMS. "ECE Capstone Bambu 1" = X1C (had feed jam).
 - Studio GUI ignores CLI-sliced 3MF settings and pause: always set values + Add Pause in the GUI, then slice + send.
 - Pocket check in Preview: at layer 10 (2.00mm) the stand centre shows red "Top surface" = the pocket floor seen through the open pocket (good).
