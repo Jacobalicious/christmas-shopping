@@ -19,6 +19,8 @@
   Nerdy-hiker = WAY WORSE (no props!). Ben has a specific face structure. Caricature-style try (keep real face, from ben-03-crop)
   = generate/308453 (288cr).
   Jacob: caricature #1 LOOKS LIKE HIM (but style meh). Cuter-toy redo of it = latest batch on 308453 (262cr). If none, 3D caricature #1 itself.
+  Jacob liked toy batch #4 -> asked cuter smile + proper chibi head: newest batch on 308453 (236cr). Generate click is permission-blocked
+  for screen helper: Jacob clicks it.
   Waiting on Jacob to pick 1-4, then Use for 3D generation (Meshy Textured 4K Adaptive, 24cr) -> 3MF lands in Downloads (move+rename).
 - JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
