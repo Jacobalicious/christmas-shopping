@@ -9,19 +9,9 @@
 - Dad NFC (one colour) sent to Puppy 12-14. Makenna NFC sliced (1h29, 25g); Jacob clicked Send himself (screen-helper Send click was permission-denied).
 
 ## In progress
-- BEN + ORIANA (couple, one figurine each, NFC like Henry): photos in private/ben-oriana/. Jacob hates TEETH in smiles (scary) and too-realistic.
-  ORIANA DONE: private/oriana.3mf (Aimia generate/308207, 3rd history entry) -> private/oriana-nfc-40mm-1col.3mf (stand+pocket, paint stripped,
-  build-plate-only supports). Next: slice in Studio like Jaden, paint viewer.
-  BEN: no glasses. Round 2 #3 (generate/308137) -> 'Use this image' no-teeth cartoonier batch (latest on 308137, 366 credits left).
-  That batch: better but not Ben. Next try: 3 photo refs (ben2-crop, ben-01-crop, ben-03-crop) + feature prompt = generate/308391 (340cr).
-  308391 was WORSE. Ben is: programmer, nerdy, likes game Big Walk (hiking). Nerdy-hiker batch (laptop, </> shirt, backpack, boots)
-  from no-teeth #3 = latest batch on 308137 (314cr).
-  Nerdy-hiker = WAY WORSE (no props!). Ben has a specific face structure. Caricature-style try (keep real face, from ben-03-crop)
-  = generate/308453 (288cr).
-  Jacob: caricature #1 LOOKS LIKE HIM (but style meh). Cuter-toy redo of it = latest batch on 308453 (262cr). If none, 3D caricature #1 itself.
-  Jacob liked toy batch #4 -> asked cuter smile + proper chibi head: newest batch on 308453 (236cr). Generate click is permission-blocked
-  for screen helper: Jacob clicks it.
-  Waiting on Jacob to pick 1-4, then Use for 3D generation (Meshy Textured 4K Adaptive, 24cr) -> 3MF lands in Downloads (move+rename).
+- BEN + ORIANA 3D DONE (212 credits left): private/ben.3mf + oriana.3mf -> ben-/oriana-nfc-40mm-1col.3mf (40mm stand, pocket,
+  paint stripped, build-plate-only supports). Paint viewers private/ben-paint.html, oriana-paint.html (+ -front.png).
+  Next: slice each in Studio like Jaden (P1S, pause at 2.20mm) and send. Jacob hates teeth in smiles + too-realistic faces.
 - JADEN NFC: sliced in Studio 12-19 (P1S, 1 white PLA, walls 4, tree support build-plate-only, pause layer 11/2.20mm):
   1h32, 34.8g. Waiting on Jacob to clear Puppy's 07FF-8007 filament prompt and click Send. Project not saved.
 
