@@ -14,7 +14,7 @@
 ## In progress
 - Jacob rejected slot+plug (tag could fall out, no glue). His idea = pause when the hole is ~1/4 roofed: add_nfc_plinth.py ... lip
   -> private/jaden-nfc-70mm-lip.3mf (hole z0.6-2.8 at front, pocket runs 6mm back under 0.6mm lip). Diagram private/jaden-lip-diagram.png.
-- Ben LIP: private/ben-nfc-70mm-lip.3mf (67+3.6, 42mm base) sliced+saved in Studio, same settings, pause 3.00mm, 1h7m 22g. Waiting on Send.
+- Ben LIP: private/ben-nfc-70mm-lip.3mf (67+3.6, 42mm base) sliced+saved in Studio, same settings, pause 3.00mm, 1h7m 22g. SENT to Puppy 2026-12-21.
 - Jaden LIP sliced in Studio (window 'jaden-nfc-70mm-lip'), P1S, white PLA, walls 4, tree build-plate-only, pause layer 15 (3.00mm).
   1h6m, 21.4g. Lip bridge crescent seen at 2.40mm, behind figure, no supports in hole. Waiting on Jacob to Send to Puppy.
   Other Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent. Puppy is a device, not a preset (pick it at Send).
