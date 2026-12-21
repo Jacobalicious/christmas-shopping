@@ -26,7 +26,8 @@
    Then slice Ben + Oriana; Jacob clicks Send.
 2. Mom: Jacob finding better photos -> Aimia -> NFC version.
 3. Open gift: Max. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
-4. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
+4. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
+5. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
 - Jacob's taste for figurines: NO teeth in smiles (scary), not too realistic, no props/backpacks, big head chunky simple chibi. Likeness matters:
