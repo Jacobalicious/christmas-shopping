@@ -234,6 +234,6 @@ $('bundo').onclick=undo;$('hturn').onpointerdown=e=>{e.stopPropagation();turn()}
 $('btest').onclick=()=>{leaveBuild();foe=me;start('raid')};
 $('bdone').onclick=()=>{leaveBuild();const first=!save.built;save.built=1;keep();sfx.win();first?menu('foe'):home()};
 $('go').onclick=()=>{wake();if(picking!=='me')return start('raid');if(swapper)return swapTo(pickMe);me=pickMe;localStorage.snowme=me;enter()};
-$('swap').onclick=()=>{wake();menu('me')};
+$('swap').onclick=()=>{wake();menu('me')};$('mytag').onclick=()=>{wake();editTag(me)};
 $('back').onclick=()=>home();$('quit').onclick=()=>foe===me&&mode==='raid'?build():home();
 $('look').onclick=()=>{look=look===null||look<FX-300?FX-40:null;lookUI()};

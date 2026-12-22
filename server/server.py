@@ -1,5 +1,6 @@
 """Snowball Clash family server: saves, forts and attack recordings. Plain Python, one SQLite file.
-GET /state?me=ben  POST /save {me, save}  POST /raid {me, to, stars, left, replay}  GET /replay?id=1"""
+GET /state?me=ben  POST /save {me, save}  POST /raid {me, to, stars, left, replay}  GET /replay?id=1
+GET /tag?me=ben  POST /tag {me, url or null}: the own link of somebody's NFC tag"""
 import json, os, sqlite3, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -11,6 +12,9 @@ db = sqlite3.connect(os.environ.get('DB', 'snow.db'), check_same_thread=False)
 db.executescript('''PRAGMA journal_mode=WAL;
 create table if not exists saves(name text primary key, v integer, save text, at integer);
 create table if not exists raids(id integer primary key autoincrement, by_ text, to_ text, stars integer, left_ integer, at integer, replay text);''')
+# in its own file, so a game reset does not wipe people's links
+tags = sqlite3.connect(os.path.join(os.path.dirname(os.environ.get('DB', 'snow.db')), 'tags.db'), check_same_thread=False)
+tags.execute('create table if not exists tags(name text primary key, url text)')
 lock, seen = threading.Lock(), {}
 
 class Bad(Exception): pass
@@ -57,6 +61,20 @@ def replay(q):
     if not r: raise Bad
     return json.loads(r[0])
 
+def tag(q):
+    r = tags.execute('select url from tags where name=?', (name(q.get('me', [''])[0]),)).fetchone()
+    return {'url': r[0] if r else None}
+
+def settag(b):
+    me, u = name(b.get('me')), b.get('url')
+    if u is None: tags.execute('delete from tags where name=?', (me,))
+    else:
+        if not isinstance(u, str) or len(u) > 600 or not u.isascii() or any(c <= ' ' for c in u): raise Bad
+        p = urlparse(u)
+        if p.scheme not in ('http', 'https') or '.' not in (p.hostname or '') or '@' in p.netloc: raise Bad
+        tags.execute('insert or replace into tags values(?,?)', (me, u))
+    tags.commit(); return {'ok': 1}
+
 class H(BaseHTTPRequestHandler):
     timeout = 20
     def out(self, code, obj=None):
@@ -74,10 +92,10 @@ class H(BaseHTTPRequestHandler):
             self.out(200, r)
         except (Bad, ValueError, TypeError, KeyError): self.out(400)
     def do_GET(self):
-        u = urlparse(self.path); f = {'/state': state, '/replay': replay}.get(u.path)
+        u = urlparse(self.path); f = {'/state': state, '/replay': replay, '/tag': tag}.get(u.path)
         self.run(f, parse_qs(u.query)) if f else self.out(404)
     def do_POST(self):
-        f = {'/save': save, '/raid': raid}.get(urlparse(self.path).path); n = self.headers.get('Content-Length', '')
+        f = {'/save': save, '/raid': raid, '/tag': settag}.get(urlparse(self.path).path); n = self.headers.get('Content-Length', '')
         if not f: return self.out(404)
         if not n.isdigit() or int(n) > MAX_BODY: self.close_connection = True; return self.out(413)
         try: b = json.loads(self.rfile.read(int(n)))

@@ -32,6 +32,9 @@
   12-22: everyone starts with 5 plain snowballs; presents 1, 3, 5 (at the latest) unlock Triplets, Big One, Boom Gift (save.got). Saves with a leveled special keep it.
   Bot that taps mid-air (private/shots/n5.py start,ice "[1,0,0,0]" port): ice fort buried 46% plain, 58% +Triplets, 96% all.
   'Swap player' button on home, only where Jacob is/was the player (swapper in game.js, swapTo in fort.js; test private/shots/swap.py). Swapped-in play saves for real.
+  12-22 'My tag' (game/tag.js, Jacob asked): button on home; person sets their own link (or @insta). The NFC tag is NEVER rewritten: it always holds game/#name,
+  the page shows 'Opening in 3...' and forwards. 'Put the game back' undoes it. Server GET/POST /tag, in data/tags.db (own file: survives game resets). Test: private/shots/tag.py.
+  If tags get locked/written, they must hold game/#name for this to work.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.
 
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files

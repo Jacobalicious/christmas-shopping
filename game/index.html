@@ -41,7 +41,7 @@ h1,h2{font-weight:400}
 @keyframes hop{0%,100%{transform:scale(1.12,1.04)}45%{transform:translateY(-.9rem) scale(1.07,1.1)}}
 #pick .btn{position:relative;z-index:1;margin-top:1.4rem}
 /* home */
-#home{align-items:flex-start;padding-left:calc(var(--l) + 1.4rem);gap:.9rem}#home .btn{min-width:22rem;text-align:center}#home #swap{position:absolute;right:var(--r);bottom:calc(var(--b) + .4rem);min-width:0}
+#home{align-items:flex-start;padding-left:calc(var(--l) + 1.4rem);gap:.9rem}#home .btn{min-width:22rem;text-align:center}#home #corner{position:absolute;right:var(--r);bottom:calc(var(--b) + .4rem);display:flex;gap:.8rem}#home #corner .btn{min-width:0}
 #prog{font-size:1.7rem;padding:.2rem 0 .3rem}#prog img{width:1.9rem;height:1.9rem;vertical-align:-.3rem}
 #log{position:absolute;right:var(--r);top:1.2rem;width:27rem;padding:1.8rem 1.6rem 1.4rem;text-align:left}#log h2{font-size:1.6rem;text-align:center}#log p{display:flex;align-items:center;gap:.8rem;margin-top:.9rem;font-size:1.7rem}#log img{width:3.4rem;height:3.4rem}#log span{flex:1}#log small{display:block;font-size:1.25rem;color:#f3d9b0;margin-top:.2rem}#log .buy{font-size:1.5rem;padding:.8rem 1rem .5rem}#grid em.own{color:#c23a45}
 #story .board,#end .card{padding:2.4rem 3.4rem 2rem;display:flex;flex-direction:column;align-items:center}
@@ -70,17 +70,24 @@ h1,h2{font-weight:400}
 .stars:empty{display:none}.stars{height:6.6rem;display:flex;align-items:center;gap:.4rem}.stars img{width:5.8rem;height:5.8rem;display:block}.stars i{opacity:.28;filter:grayscale(1) brightness(.6)}
 .stars i.y{opacity:1;filter:none;animation:star .5s cubic-bezier(.2,2,.4,1)}@keyframes star{from{transform:scale(0) rotate(-120deg)}}
 .goals{font-size:1.6rem;line-height:1.6;text-align:left}.goals img{width:2rem;height:2rem;vertical-align:-.35rem}.rowb{display:flex;gap:1.2rem}
+/* the NFC tag's own link (tag.js): always upright, so you can read and type */
+#tagbox{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:12px;background:#a0cdf2;overflow:auto;touch-action:auto;font:400 19px/1.15 Lucky,"Arial Rounded MT Bold",system-ui,sans-serif}
+#tagbox .board{width:min(400px,100%);margin:auto;padding:34px 30px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#tagbox h2{font-size:30px}#tagbox .url{color:#ffd23e;overflow-wrap:anywhere}#tagbox p:empty{display:none}
+#tagbox .btn{font-size:20px;padding:15px 22px 10px;text-decoration:none}#tagbox .btn.main{font-size:25px;padding:18px 34px 12px}#tagbox .btn.sm{font-size:16px;padding:12px 18px 8px}
+#tagbox input{width:100%;border:0;border-radius:10px;padding:13px 14px 10px;font:inherit;font-size:18px;background:#fff3dc;color:#5b3a1c;outline:none;touch-action:auto;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+@media(max-height:430px){#tagbox .board{width:min(560px,100%);padding:20px 30px 16px;gap:7px}#tagbox h2{font-size:24px}#tagbox .btn,#tagbox .btn.main{font-size:18px;padding:11px 20px 7px}}
 </style></head><body><div id="app">
 <canvas id="c"></canvas>
 <div class="top" id="hud"><button class="pill rnd" id="quit">X</button><div class="pill" id="goalbar"></div><div class="pill" id="jar"></div></div>
 <div id="hint"></div><div id="ammo"></div><button class="btn sm" id="look"></button><div id="sign"></div>
 <div class="scr" id="pick"><h1 id="ttl">Snowball Clash</h1><h2 id="ask"></h2><div id="grid"></div><div class="rowb"><button class="btn" id="back">Back</button><button class="btn" id="go"></button></div></div>
-<div class="scr" id="home"><h1 class="ttl">Snowball Clash</h1><div id="prog"></div><button class="btn main" id="hraid">Attack!</button><button class="btn" id="hfort">My fort</button><button class="btn" id="hgift"></button><div class="board" id="log"></div><button class="btn sm" id="swap">Swap player</button></div>
+<div class="scr" id="home"><h1 class="ttl">Snowball Clash</h1><div id="prog"></div><button class="btn main" id="hraid">Attack!</button><button class="btn" id="hfort">My fort</button><button class="btn" id="hgift"></button><div class="board" id="log"></div><div id="corner"><button class="btn sm" id="mytag">My tag</button><button class="btn sm" id="swap">Swap player</button></div></div>
 <div class="scr" id="story"><div class="board" id="tale"></div><button class="btn main" id="sgo">Build my fort</button></div>
 <div class="scr" id="gift"><button id="gbox"><img alt="Present"></button><div id="gask"></div><div id="gwin"><div class="board"><div id="grare"></div><img id="gimg" alt=""><div id="gname"></div><div id="gsub"></div></div><div class="rowb"><button class="btn" id="guse">To my fort</button><button class="btn" id="gnext"></button></div></div></div>
 <div class="scr" id="build"><div id="tray"></div><div id="hand"><button class="btn" id="hturn">Turn</button><button class="btn sm" id="hdrop">Let go</button><button class="btn sm" id="haway">Put away</button></div></div>
 <div class="top" id="bar"><button class="btn sm" id="bback">Back</button><button class="btn sm" id="bauto"></button><button class="btn sm" id="bundo">Undo</button><button class="btn sm" id="btest">Test it!</button><button class="btn sm" id="bdone">Done!</button></div>
 <div class="scr" id="end"><div class="card board"><h2 id="etitle"></h2><div class="stars" id="stars"></div><div class="goals" id="goals"></div><h2 id="loot"></h2><div id="xbar"></div></div><div class="rowb"><button class="btn" id="third"></button><button class="btn" id="again"></button><button class="btn" id="next"></button></div></div>
 </div>
-<script src="matter.min.js"></script><script src="art.js"></script><script src="chibi.js"></script><script src="game.js"></script><script src="fort.js"></script><script>const SERVER="https://cat.tail50ab6c.ts.net:10000";</script><script src="net.js"></script>
+<script>const SERVER="https://cat.tail50ab6c.ts.net:10000";</script><script src="tag.js"></script><script src="matter.min.js"></script><script src="art.js"></script><script src="chibi.js"></script><script src="game.js"></script><script src="fort.js"></script><script src="net.js"></script>
 </body></html>

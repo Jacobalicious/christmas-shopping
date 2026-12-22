@@ -1,5 +1,4 @@
 // The family server (server/server.py): everybody's save and fort, and recordings of every attack.
-const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`http://127.0.0.1:${+location.port+1}`:SERVER;
 let world_={forts:{},raids:[]},online=false,pushT=0,syncing=null,wantPush=false;
 async function call(path,body){
   const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);
