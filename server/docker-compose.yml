@@ -12,4 +12,4 @@ services:
     environment: {HOST: 0.0.0.0, PORT: "8791", DB: /data/snow.db, PYTHONDONTWRITEBYTECODE: "1"}
     volumes: ["./server.py:/app/server.py:ro", "./data:/data"]
     command: python -u /app/server.py
-    ports: ["127.0.0.1:8791:8791"]
+    ports: ["127.0.0.1:8797:8791"]

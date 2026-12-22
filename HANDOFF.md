@@ -18,8 +18,8 @@
   Attacks hit people's real forts; whoever has not joined has a starter fort (FORTS). Every attack is recorded; owner watches it on home. Fort held while away = +40 XP.
 
 ## In progress
-- Snowball Clash rewrite is committed but NOT PUSHED: server runs on Tower (~/snowball, docker, 127.0.0.1:8791) but is not public yet.
-  Waiting for Jacob's OK to run `tailscale funnel --bg --https=10000 http://127.0.0.1:8791` on Tower (443/8443 are teddycloud's). Then check the
+- Snowball Clash rewrite is committed but NOT PUSHED: server runs on Tower (~/snowball, docker, 127.0.0.1:8797) but is not public yet.
+  Waiting for Jacob's OK to run `tailscale funnel --bg --https=10000 http://127.0.0.1:8797` on Tower (443/8443 are teddycloud's). Then check the
   https address from outside, push master, test live. Pushing before that = game says "No connection to the server".
   No passwords: anyone with the link can play as anyone (Jacob told). Balance (bot, 24 games): ice fort buried 2 in 3, wood ~1 in 5, starter ~3 in 4. BOSSHP in game.js.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: yellow oval under picked person, point-blank shots, box-grid builder, Defend.
