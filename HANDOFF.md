@@ -17,7 +17,8 @@
   Files: game.js = throwing, forts, camera, HUD; fort.js = home, builder, upgrades, rival aim. `python tools/build_game.py` packs private/snowball-clash.html.
 
 ## In progress
-- Snowball Clash full loop waiting on Jacob's phone test (12-22). Unanswered: throw feel, difficulty, sound, what Jacob should look like (pink beanie + purple hoodie = guess).
+- Snowball Clash full loop waiting on Jacob's phone test (12-22). Link + test list sent to Jacob; no half-finished code.
+  Asked Jacob: do the real family attacks (online) next? No answer yet. Unanswered: throw feel, difficulty, sound, what Jacob should look like (pink beanie + purple hoodie = guess).
   Computer test: decent aim beats almost every rival; ready-made ice fort nearly always loses, wood/brick mostly holds (hard rivals beat wood).
   Tuning: DX (distance), POWER, bossHp in load(), MAT (block strength), MCOST/TCOST/FCOST prices and plan() rival aim in fort.js.
   Art = game/art.js from tools/make_art.py (sources private/assets-research/x-*). Never hand-draw art, no gradients/glow. Disliked: yellow oval under picked person, point-blank shots.
@@ -30,7 +31,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00. Polish the art from Jacob's notes. Then:
+00. Fix whatever Jacob reports from the phone test (dragging pieces, distance, difficulty, sound, art polish). Then:
 0. Snowball Clash, agreed order: (3) real family raids + revenge/replay via small online
    database (Supabase like car-tracker; NFC link = secret key per person, no login), gift box opening -> message -> game, then (4) monthly
    gifts, seasonal themes, family trophy. Aim: 1-3 + gift box by Christmas.
