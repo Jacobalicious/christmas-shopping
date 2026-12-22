@@ -17,7 +17,8 @@
   Files: game.js = throwing, forts, camera, HUD; fort.js = home, builder, upgrades, rival aim. `python tools/build_game.py` packs private/snowball-clash.html.
 
 ## In progress
-- XP + presents BUILT and pushed 12-22 (cookies and shop are gone, don't bring back). Waiting for Jacob's test.
+- XP + presents BUILT and pushed 12-22 (cookies and shop are gone, don't bring back). LIVE, all tests passed, no half-finished code. Waiting for Jacob's test;
+  asked him: is opening a present exciting enough, are ice forts too weak in Defend.
   XP every game -> bar -> present (first after game 1, then 150 XP, ~2 games) -> tap 3x -> random upgrade. All in fort.js "XP and presents":
   need() = XP per present, RARE = odds 60/30/10, prizes() = what can be inside (never a dud; ~25 presents until everything is maxed).
   save.mats = wood/brick to put on a box (comes back when taken away), save.extra = extra rooms/walls/snowmen. oldSave() converts old saves.
@@ -38,11 +39,11 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00. Fix whatever Jacob reports from retesting the new tap-to-build fort (feel of dragging, distance, difficulty, sound). Then:
+00. Fix whatever Jacob reports from retesting the new tap-to-build fort and XP/presents (feel of dragging, distance, difficulty, sound). Then:
 0. Snowball Clash, agreed order: (3) real family raids + revenge/replay via small online
    database (Supabase like car-tracker; NFC link = secret key per person, no login), gift box opening -> message -> game, then (4) monthly
    gifts, seasonal themes, family trophy. Aim: 1-3 + gift box by Christmas.
-1. Max: check the print came out.
+1. Max: Jacob puts the NFC tag in at the layer 15 pause and resumes; then check the print came out. Mom's 3D viewer was sent to him 12-22.
 2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 3. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
 4. Gift messages (card.html CARDS, to be merged into the game's gift box opening); NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
