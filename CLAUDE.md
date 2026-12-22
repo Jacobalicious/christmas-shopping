@@ -11,7 +11,7 @@ Jacob's 2026 Christmas gift planner + custom 3D-printed gifts. A sketch: plain H
 
 ## Run / test
 - Open index.html or card.html straight in a browser. No server, no tests.
-- GitHub Pages is not enabled yet; Jacob must run the `gh api ... /pages` command himself.
+- GitHub Pages is on (serves master): https://jacobalicious.github.io/christmas-shopping/game/
 
 ## Chibi figurine workflow
 - MakerWorld MakerLab "Aimia" in Jacob's Chrome (logged in): Image mode (upload photo + chibi prompt

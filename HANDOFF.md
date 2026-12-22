@@ -30,10 +30,11 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
+- LIVE: https://jacobalicious.github.io/christmas-shopping/game/ (Pages is ON, serves master; push = update). Link sent to Jacob 12-22 for a phone test.
 00. Polish the art from Jacob's notes. Then:
 0. Snowball Clash, agreed order: (2) build + upgrade your own fort with cookies, (3) real family raids + revenge/replay via small online
    database (Supabase like car-tracker; NFC link = secret key per person, no login), gift box opening -> message -> game, then (4) monthly
-   gifts, seasonal themes, family trophy. Aim: 1-3 + gift box by Christmas. Needs GitHub Pages on.
+   gifts, seasonal themes, family trophy. Aim: 1-3 + gift box by Christmas.
 1. Mom/Max: Jacob sends each to Puppy. If Studio was closed, redo the slice in the GUI (settings above; pause isn't saved in the files).
 2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 3. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
@@ -58,5 +59,5 @@
 - Viewer screenshots: headless Chrome --enable-unsafe-swiftshader --use-angle=swiftshader --window-size=600,800 ?nospin.
 - Mid-air (bridge) features print messy for Jacob; avoid on visible parts.
 - private/ is git-ignored: NEVER commit or push (repo is public). Never buy anything; give Amazon links (amz.py).
-- MakerWorld blocks the hidden browser; use the screen helper. GitHub Pages not on (Jacob must run the gh api pages command).
+- MakerWorld blocks the hidden browser; use the screen helper.
 - CLI slicing (if needed): profiles must be FLATTENED (tools/flatten_profile.py); pause = Metadata/custom_gcode_per_layer.xml top_z="2.2" type="1".
