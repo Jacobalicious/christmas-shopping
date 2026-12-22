@@ -1,4 +1,4 @@
-// Snowball Clash: throwing and physics (home, building and upgrades are in fort.js). World units: ground is y=0, up is negative.
+// Snowball Clash: throwing, physics and replays (home, building and presents: fort.js; the server: net.js). World units: ground is y=0, up is negative.
 const {Engine,Bodies,Body,Composite,Events}=Matter;
 let c;const cv=document.getElementById('c'),$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
@@ -14,8 +14,10 @@ const DX=820,FX=610+DX,BASE=430; // how far the fort is moved away, its middle, 
 // ---------- save ----------
 let save,me='jacob';
 // every person has their own save on the phone
-function fetchSave(){save={xp:0,won:0,gifts:0,opened:0,stars:{},ammo:[0,0,0,0],extra:{room:0,wall:0,guard:0},mats:{wood:0,brick:0},fort:START(),built:0,revenge:null,thrown:0};try{Object.assign(save,JSON.parse(localStorage['snowclash-'+me]||'{}'))}catch{}oldSave()}
-const keep=()=>{try{localStorage['snowclash-'+me]=JSON.stringify(save)}catch{}};
+const FRESH=()=>({v:0,xp:0,won:0,gifts:0,opened:0,stars:{},ammo:[0,0,0,0],fort:START(),built:0,thrown:0,seen:0});
+function takeSave(o){save=FRESH();if(o&&typeof o==='object')Object.assign(save,o);oldSave();try{localStorage['snowclash-'+me]=JSON.stringify(save)}catch{}}
+function fetchSave(){let o=null;try{o=JSON.parse(localStorage['snowclash-'+me]||'null')}catch{}takeSave(o)}
+const keep=()=>{save.v=(save.v||0)+1;try{localStorage['snowclash-'+me]=JSON.stringify(save)}catch{}push()};
 
 // ---------- sound (all made in code) ----------
 let ac,master;
@@ -59,7 +61,7 @@ function block(x,y,w,h,m){const b=Bodies.rectangle(x,y,w,h,{density:MAT[m].d,fri
 const P=(x,b,h,m)=>block(x,b-h/2,26,h,m), B=(x,b,w,m)=>block(x,b-12,w,24,m);
 function guard(x,b){return add(Object.assign(Bodies.rectangle(x,b-34,48,68,{density:.0011,friction:.8,chamfer:{radius:16}}),{kind:'guard',hp:11,max:11,hit:0,ph:Math.random()*9}))}
 function boss(x,b){return add(Object.assign(Bodies.rectangle(x,b-60,66,120,{density:.0009,friction:.9,chamfer:{radius:20}}),{kind:'boss',hp:bossHp,max:bossHp,hit:0,face:0}))}
-let bossHp=17,spare=0; // spare = throws left at the moment they were buried
+const BOSSHP=28;let bossHp=BOSSHP,spare=0; // spare = throws left at the moment they were buried
 const FORTS=[
   ()=>{ // tall tower
     P(480,0,120,'wood');P(610,0,120,'brick');P(740,0,120,'wood');B(538,-120,142,'wood');B(682,-120,142,'wood');guard(545,0);
@@ -91,45 +93,96 @@ let totals={},top0=300;
 // zoom that keeps the whole fort below the signs at the top
 const fortZ=(m,bar)=>Math.min(m,(G*H-bar*parseFloat(document.documentElement.style.fontSize))/(S*(top0+20)));
 const count=k=>objs.filter(o=>o.kind===k&&!o.dead).length;
+const isTest=()=>mode==='raid'&&foe===me; // throwing at your own fort, to see if it holds
 function load(){
-  eng=Engine.create({positionIterations:10,velocityIterations:8});objs=[];shots=[];parts=[];pops=[];fly=[];trail=[];
-  Composite.add(eng.world,Object.assign(Bodies.rectangle(600,60,5000,120,{isStatic:true,friction:1}),{kind:'ground'}));
-  hero=mode==='raid'?me:foe;own=mode==='raid'?foe:me;const lv=level(foe);look=null;ai=null;tiers=mode==='raid'?save.ammo:Array(4).fill(lv>1?1:0);bossHp=mode==='raid'?[18,26,34][lv]:36;
-  if(mode==='raid')FORTS[rivals().indexOf(foe)]();else spawnFort();
-  for(const o of objs)Body.translate(o,{x:DX,y:0});
-  armed=false;Events.on(eng,'collisionStart',hits);for(let i=0;i<150;i++)Engine.update(eng,1000/120);
-  armed=true;used=[];sel=0;loot=shown=0;combo=0;pull={x:0,y:0};drag=null;bubble=null;ending=0;slow=1;state='intro';intro=0;calm=0;
-  top0=Math.max(...objs.map(o=>-o.bounds.min.y+(o.kind==='boss'?50:0)));spare=0;totals={guard:count('guard'),block:count('block')};$('sign').textContent=mode==='raid'?`Bury ${FAMILY[foe].name} in snow!`:`${FAMILY[foe].name} wants to bury you!`;$('sign').classList.add('on');$('hint').textContent='';ui();
+  const R=mode==='replay'?rp.d:null,mine=R?null:foe===me?save.fort:world_.forts[foe];
+  world(mine||[]);if(!mine&&!R){FORTS[Object.keys(FAMILY).indexOf(foe)%FORTS.length]();for(const o of objs)Body.translate(o,{x:DX,y:0})}
+  if(R)for(const p of R.fort)spawn(p);
+  shots=[];parts=[];pops=[];fly=[];trail=[];cur=null;
+  hero=R?rp.r.by:me;own=R?rp.r.to:foe;look=null;tiers=R?R.lv:save.ammo;
+  for(const o of objs)if(o.kind==='boss')o.hp=o.max=BOSSHP;
+  armed=false;Events.off(eng,'collisionStart');Events.on(eng,'collisionStart',hits);if(!R)for(let i=0;i<(mine?40:150);i++)Engine.update(eng,1000/120);
+  objs.forEach((o,i)=>{o.no=i});sid=100;
+  if(!R)rec={lv:save.ammo.slice(),fort:objs.map(o=>({k:o.kind,m:o.m,w:o.w,h:o.h,x:Math.round(o.position.x-FX),y:Math.round(o.position.y),a:+o.angle.toFixed(2)})),t:[]};
+  armed=true;used=[];sel=0;loot=shown=0;combo=0;pull={x:0,y:0};drag=null;bubble=null;ending=0;slow=1;state='intro';intro=0;calm=0;acc=0;
+  top0=Math.max(...objs.map(o=>-o.bounds.min.y+(o.kind==='boss'?50:0)));spare=0;totals={guard:count('guard'),block:count('block')};
+  $('sign').textContent=R?`${FAMILY[hero].name} attacks ${own===me?'your fort':FAMILY[own].name}!`:isTest()?'Can your fort take it?':`Bury ${FAMILY[foe].name} in snow!`;$('sign').classList.add('on');$('hint').textContent='';ui();
 }
-function hits(ev){
+// ---------- recording and replays ----------
+// rec = the attack being recorded: {lv, fort, t: one per throw {s: which snowball, p: pull, f: frames, e: events}}. A frame (every 6th step)
+// lists only what moved: id, x, y, angle*100. Pictures are recorded, not worked out again, because phones do not all calculate exactly the same.
+let late=[]; // places for things that only appear a moment later (the buried one)
+let rec=null,cur=null,rp=null,stepN=0,sid=100,seenAt=new Map();
+const ev=(...a)=>{if(cur)cur.e.push([stepN,...a.map(v=>typeof v==='number'?Math.round(v*10)/10:v)])};
+const spots=o=>[Math.round(o.position.x-FX),Math.round(o.position.y),Math.round(o.angle*100)];
+function record(){const f=[];for(const o of[...objs,...shots]){const p=spots(o),k=p.join(),was=seenAt.get(o.no);if(was!==k){seenAt.set(o.no,k);f.push(o.no,...p)}}cur.f.push(f)}
+function spawn(p){
+  const x=FX+p.x;if(![p.x,p.y,p.a].every(Number.isFinite))return;
+  const b=p.k==='boss'?boss(x,p.y+60):p.k==='guard'?guard(x,p.y+34):block(x,p.y,clamp(+p.w||60,10,400),clamp(+p.h||60,10,400),MAT[p.m]?p.m:'ice');Body.setAngle(b,p.a);
+}
+function playback(r,d){away('intro');rp={r,d,i:-1};foe=r.by;mode='replay';show('');load()}
+function rpStep(){
+  stepN++;const T=rp.d.t[rp.i];
+  if(stepN%6===1){for(const o of[...objs,...shots])if(o.to){Body.setPosition(o,{x:o.to[0],y:o.to[1]});Body.setAngle(o,o.to[2]);o.to=null}
+    const f=T.f[(stepN-1)/6]||[];for(let i=0;i<f.length;i+=4){const o=objs.find(o=>o.no===f[i])||shots.find(o=>o.no===f[i]);if(!o){late.push(f.slice(i,i+4));continue}
+      o.from=[o.position.x,o.position.y,o.angle];o.to=[FX+f[i+1],f[i+2],f[i+3]/100];Body.setVelocity(o,{x:(o.to[0]-o.from[0])/6,y:(o.to[1]-o.from[1])/6})}}
+  late=late.filter(([id,x,y,a])=>{const o=objs.find(o=>o.no===id)||shots.find(o=>o.no===id);if(!o)return stepN%6!==0;o.from=[o.position.x,o.position.y,o.angle];o.to=[FX+x,y,a/100];return false});
+  const k=((stepN-1)%6+1)/6;for(const o of[...objs,...shots])if(o.to){const l=j=>o.from[j]+(o.to[j]-o.from[j])*k,v={...o.velocity};Body.setPosition(o,{x:l(0),y:l(1)});Body.setAngle(o,l(2));Body.setVelocity(o,v)}
+  while(rp.e<T.e.length&&T.e[rp.e][0]<=stepN){const[,k,...a]=T.e[rp.e++],o=objs.find(o=>o.no===a[0]),s=shots.find(o=>o.no===a[0]);
+    if(k==='d'&&o)o.dead=true;
+    if(k==='s'){const A=AMMO.find(q=>q.k===a[1]);if(A){sid=a[0];shot(A.k,clamp(a[2],5,40),A.d,FX+a[3],a[4],0,0)}}
+    if(k==='l'&&s){s.landed=true;s.landT=time;puff(s.position.x,s.position.y,10,'#fff',5);shake=8;sfx.thud(.7)}
+    if(k==='b'&&s)boom(s);
+    if(k==='x'){puff(FX+a[0],a[1],18,'#fff',6);sfx.throw()}
+    if(k==='h'&&o)bonk(o,o.position)}
+}
+function rpTick(){
+  if(state==='intro'&&intro>3){state='aim';armT=0;$('sign').classList.remove('on');nextThrow()}
+  else if(state==='aim'){const T=rp.d.t[rp.i],k=clamp((armT-.5)/.6,0,1);drag=k>0?{ai:1}:null;pull={x:T.p[0]*k,y:T.p[1]*k};
+    if(armT>1.35){state='fly';drag=null;used[sel]=1;pull={x:0,y:0};heroJump=1;trail=[];sfx.throw();stepN=0;rp.e=0;ending=0;ui()}}
+  else if(state==='fly'){calm=0;if(stepN>rp.d.t[rp.i].f.length*6+20&&slowT<=0)nextThrow()}
+}
+function nextThrow(){
+  rp.i++;const T=rp.d.t[rp.i];if(T&&THROWS[T.s]!==undefined){sel=T.s;state='aim';armT=0;ui();return}
+  state='end';const down=!objs.some(o=>o.kind==='boss'),r=rp.r,mine=r.to===me;
+  $('etitle').textContent=down?`${FAMILY[r.by].name} buried ${mine?'you':FAMILY[r.to].name}!`:mine?'Your fort held!':`${FAMILY[r.to].name} survived!`;
+  $('stars').innerHTML=$('loot').innerHTML=$('xbar').innerHTML='';$('goals').textContent=mine?down?'Rebuild it stronger, or get them back!':'Nice building!':'';
+  const d=rp.d;$('third').style.display='';$('third').textContent='Watch again';$('third').onclick=()=>playback(r,d);
+  $('again').textContent=mine?'Fix my fort':'Attack';$('again').onclick=()=>mine?build():(foe=r.to,start('raid'));
+  $('next').textContent=mine?`Attack ${FAMILY[r.by].name}!`:'Carry on';$('next').onclick=()=>mine?(foe=r.by,start('raid')):home();
+  $('end').classList.add('on');ui();
+}
+function hits(e){
   if(!armed)return;
-  for(const p of ev.pairs){
+  for(const p of e.pairs){
     const a=p.bodyA,b=p.bodyB,n=p.collision.normal,v=Math.abs((a.velocity.x-b.velocity.x)*n.x+(a.velocity.y-b.velocity.y)*n.y);
     if(v<2.2)continue;
     const m=a.isStatic?b.mass:b.isStatic?a.mass:a.mass*b.mass/(a.mass+b.mass),at=p.collision.supports[0]||a.position;
     const f=v*Math.min(m,5);
     if(f>7)sfx.thud(clamp(f/45,.12,1));
     for(const[o,q]of[[a,b],[b,a]]){
-      if(o.kind==='shot'){if(!o.landed){o.landed=true;o.landT=time;puff(at.x,at.y,10,'#fff',5);shake=Math.max(shake,Math.min(12,f*.3));buzz(15)}if(o.k==='gift'&&v>5)o.fuse=o.fuse||.25}
+      if(o.kind==='shot'){if(!o.landed){o.landed=true;ev('l',o.no);o.landT=time;puff(at.x,at.y,10,'#fff',5);shake=Math.max(shake,Math.min(12,f*.3));buzz(15)}if(o.k==='gift'&&v>5)o.fuse=o.fuse||.25}
       if(o.hp>0)harm(o,q.kind==='shot'?f*1.35*q.pow:f*(o.kind==='block'?.62:1.05),q,at)
     }
   }
 }
+function bonk(o,at){ev('h',o.no);o.last=time;o.hit++;o.face=1;if(o.hp>0){sfx.yelp();say(FAMILY[own].say);txt(o.position.x,o.position.y-80,'BONK!','#ffd45e',30)}puff(at.x,at.y,12,'#fff',5)}
 function harm(o,d,by,at){
   if(o.dead||d<1.5)return;
   if(o.kind==='boss'&&by&&by.kind==='shot')d=Math.max(d,10*by.pow);
   o.hp-=d;
-  if(o.kind==='boss'&&time-(o.last||-9)>.25){o.last=time;o.hit++;o.face=1;if(o.hp>0){sfx.yelp();say(FAMILY[own].say);txt(o.position.x,o.position.y-80,'BONK!','#ffd45e',30)}puff(at.x,at.y,12,'#fff',5)}
+  if(o.kind==='boss'&&time-(o.last||-9)>.25)bonk(o,at)
   if(o.kind==='guard')o.face=.6;
   if(o.hp<=0){o.dead=true;if(by&&by.kind==='shot'&&o.kind==='block')by.keep={x:by.velocity.x*.72,y:by.velocity.y*.72}}
 }
 function gain(n,x,y){
-  if(mode==='defend'){txt(x,y-30,'Oh no!','#fff',26);return}
+  if(mode==='replay'){if(own===me)txt(x,y-30,'Oh no!','#fff',26);return}
   loot+=n;combo=time-comboT<1.4?combo+1:1;comboT=time;
   for(let i=0;i<Math.min(12,n/4);i++)fly.push({x:x+rnd(-20,20),y:y+rnd(-20,20),vx:rnd(-5,5),vy:rnd(-11,-4),t:-i*.05,v:n/Math.min(12,Math.ceil(n/4)),r:rnd(0,6)});
   txt(x,y-30,`+${n}`,'#ffd45e',26);if(combo>1)txt(x,y-70,`${combo}x COMBO!`,'#fff',24+combo*3);
 }
 function die(o){
+  ev('d',o.no);
   const {x,y}=o.position;
   if(o.kind==='block'){
     for(let i=0;i<13;i++)parts.push({x:x+rnd(-.5,.5)*o.w,y:y+rnd(-.5,.5)*o.h,vx:o.velocity.x*.5+rnd(-4,4),vy:o.velocity.y*.4+rnd(-6,1),r:rnd(6,14),a:rnd(0,6),s:rnd(-.3,.3),l:1,d:rnd(.9,1.7),sq:o.m+'-bit'+(1+i%3)});
@@ -138,7 +191,7 @@ function die(o){
   else if(o.kind==='boss'){
     spare=THROWS.length-used.filter(Boolean).length;sfx.boom();sfx.yelp();buzz([60,40,140]);slow=.18;slowT=.85;shake=22;puff(x,y,60,'#fff',11);gain(50,x,y);txt(x,y-110,'SNOWED!','#fff',54);
     // buried in a snowball
-    const q=add(Object.assign(Bodies.circle(x,y+8,44,{density:.0008,friction:.9,frictionAir:.01}),{kind:'buried'}));Body.setVelocity(q,o.velocity);camGoal={x,y,t:1.1};
+    const q=add(Object.assign(Bodies.circle(x,y+8,44,{density:.0008,friction:.9,frictionAir:.01}),{kind:'buried',no:99}));Body.setVelocity(q,o.velocity);if(cur)seenAt.delete(99);camGoal={x,y,t:1.1};
   }
   Composite.remove(eng.world,o);goalUI();
 }
@@ -146,51 +199,52 @@ const puff=(x,y,n,col,s)=>{for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(.2,1)*s
 const txt=(x,y,s,col,z)=>pops.push({x,y,s,col,z,t:0});
 const say=l=>{bubble={s:l[Math.floor(Math.random()*l.length)],t:2.2}};
 
-function shot(k,r,d,x,y,vx,vy){const b=Bodies.circle(x,y,r,{density:d,friction:.6,frictionAir:0,restitution:.18});Object.assign(b,{kind:'shot',k,r,born:time,lv:tiers[AMMO.findIndex(a=>a.k===k)]});b.pow=1+.3*b.lv;Composite.add(eng.world,b);shots.push(b);Body.setVelocity(b,{x:vx,y:vy});return b}
+function shot(k,r,d,x,y,vx,vy){const b=Bodies.circle(x,y,r,{density:d,friction:.6,frictionAir:0,restitution:.18});Object.assign(b,{kind:'shot',k,r,born:time,lv:tiers[AMMO.findIndex(a=>a.k===k)]});b.pow=1+.3*b.lv;b.no=sid++;ev('s',b.no,k,r,x-FX,y);Composite.add(eng.world,b);shots.push(b);Body.setVelocity(b,{x:vx,y:vy});return b}
 function fire(){
-  const a=AMMO[THROWS[sel]];shot(a.k,a.r,a.d,SLING.x+pull.x,SLING.y+pull.y,-pull.x*POWER,-pull.y*POWER);
+  const a=AMMO[THROWS[sel]];stepN=0;seenAt=new Map(objs.map(o=>[o.no,spots(o).join()]));cur={s:sel,p:[Math.round(pull.x),Math.round(pull.y)],f:[],e:[]};if(rec)rec.t.push(cur);
+  shot(a.k,a.r,a.d,SLING.x+pull.x,SLING.y+pull.y,-pull.x*POWER,-pull.y*POWER);
   used[sel]=1;state='fly';flightT=0;calm=0;heroJump=1;trail=[];sfx.throw();buzz(25);pull={x:0,y:0};
-  $('hint').textContent=mode==='raid'?a.tip:'';look=null;if(mode==='raid'&&!save.thrown){save.thrown=1;keep()}ui();
+  $('hint').textContent=a.tip;look=null;if(!save.thrown){save.thrown=1;keep()}ui();
 }
 function special(){
   const b=shots.find(s=>!s.used&&!s.landed&&time-s.born>.06);if(!b){const g=shots.find(s=>s.k==='gift'&&!s.gone);if(g)boom(g);return}
-  b.used=true;const v=b.velocity,p=b.position;$('hint').textContent='';buzz(20);
+  b.used=true;const v=b.velocity,p=b.position;if(b.k!=='gift')ev('x',p.x-FX,p.y);$('hint').textContent='';buzz(20);
   if(b.k==='ball'){const l=Math.hypot(v.x,v.y)||1,k=Math.max(30,l*1.5)/l;Body.setVelocity(b,{x:v.x*k,y:v.y*k});puff(p.x,p.y,16,'#fff',5);sfx.throw()}
   if(b.k==='trio'){for(const s of[-1,1]){const n=shot('trio',13,.0042,p.x,p.y+s*30,v.x*1.05,v.y+s*2.8);n.used=true}puff(p.x,p.y,16,'#fff',5);sfx.snow()}
   if(b.k==='big'){Body.setVelocity(b,{x:v.x*.35,y:27});puff(p.x,p.y,20,'#fff',6);tone(700,.3,{to:120,v:.3})}
   if(b.k==='gift')boom(b);
 }
 function boom(b){
-  if(b.gone)return;b.gone=true;const{x,y}=b.position;sfx.boom();shake=20;buzz(90);slow=.35;slowT=.25;
+  if(b.gone)return;b.gone=true;ev('b',b.no);const{x,y}=b.position;sfx.boom();shake=20;buzz(90);slow=.35;slowT=.25;
   puff(x,y,34,'#ffd45e',12);puff(x,y,26,'#e8503f',10);puff(x,y,26,'#fff',9);pops.push({ring:1,x,y,t:0});
+  if(mode==='replay')return;
   for(const o of objs){if(o.dead||o.isStatic)continue;const dx=o.position.x-x,dy=o.position.y-y,d=Math.hypot(dx,dy)||1;if(d>200)continue;const k=1-d/200;
     Body.setVelocity(o,{x:o.velocity.x+dx/d*k*17,y:o.velocity.y+dy/d*k*17-k*5});if(o.hp>0)harm(o,k*42*b.pow,null,o.position)}
 }
+// between throws a fort that lies still is left alone, so nothing creeps
+const frozen=()=>(state==='intro'||state==='aim')&&!objs.some(o=>o.speed>.25);
 function step(){
-  Engine.update(eng,1000/120);
+  if(mode==='replay'){if(state==='fly')rpStep()}
+  else if(!frozen()){Engine.update(eng,1000/120);if(cur){stepN++;if(stepN%6===0&&cur.f.length<260)record()}}
   for(const s of shots){if(s.keep){Body.setVelocity(s,s.keep);s.keep=null}}
   let dead=objs.filter(o=>o.dead);if(dead.length){objs=objs.filter(o=>!o.dead);dead.forEach(die)}
 }
 const tick=(ok,s)=>`<img src="${ART[ok?'star':'nostar'].s}"> ${s}`;
 function finish(){
   if(state==='end')return;state='end';
-  const down=!objs.some(o=>o.kind==='boss');if(mode==='defend')return defended(down);
+  cur=null;$('third').style.display='none';const down=!objs.some(o=>o.kind==='boss');
+  if(isTest()){$('etitle').textContent=down?'Your fort gave in!':'Your fort held!';$('stars').innerHTML=$('loot').innerHTML=$('xbar').innerHTML='';$('goals').textContent='That was only a test. Nobody saw it.';
+    $('again').textContent='Back to building';$('again').onclick=build;$('next').textContent='Try again';$('next').onclick=()=>start('raid');$('end').classList.add('on');ui();return}
   const g=!count('guard'),st=down?1+g+(spare>0):0;loot+=PLAYED+(down?spare*10:0);
-  const had=rivals().every(k=>save.stars[k]);save.stars[foe]=Math.max(save.stars[foe]||0,st);if(down)save.revenge=foe;const champ=!had&&rivals().every(k=>save.stars[k]);
+  const had=rivals().every(k=>save.stars[k]);save.stars[foe]=Math.max(save.stars[foe]||0,st);sendRaid({me,to:foe,stars:st,left:spare,replay:rec});const champ=!had&&rivals().every(k=>save.stars[k]);
   $('etitle').textContent=champ?'You buried everyone! CHAMPION!':down?['','Got \'em!','Great attack!','PERFECT!'][st]:`${FAMILY[foe].name} survived!`;
   $('goals').innerHTML=[tick(down,`Bury ${FAMILY[foe].name} in snow`),tick(g,'Smash every snowman'),tick(down&&spare>0,'Bury them with a throw left')].join('<br>');
   $('again').textContent=st===3?'Attack again':down?'Go for 3 stars':'Try again';$('again').onclick=()=>start('raid');
   reward(st,down);
 }
-function defended(lost){
-  const b=objs.find(o=>o.kind==='boss'),clean=!!b&&!b.hit,half=count('block')>=totals.block/2;loot=lost?PLAYED:80;save.revenge=null;
-  $('etitle').textContent=lost?`${FAMILY[foe].name} buried you!`:'Your fort held!';
-  $('goals').innerHTML=lost?'Move things around, or make<br>the boxes that broke stronger.':[tick(1,'You are safe'),tick(clean,'Not one hit on you'),tick(half,'Half your fort still stands')].join('<br>');
-  $('again').textContent='Fix my fort';$('again').onclick=build;reward(lost?0:1+clean+half,!lost);
-}
 function reward(st,good){
   const x0=save.xp,w0=save.won,n=Math.round(loot),got=addXp(n);keep();
-  $('stars').innerHTML=mode==='defend'&&!good?'':`<i><img src="${ART.star.s}"></i>`.repeat(3);$('next').textContent=save.gifts?'Open present!':'Carry on';$('next').onclick=save.gifts?gift:home;
+  $('stars').innerHTML=`<i><img src="${ART.star.s}"></i>`.repeat(3);$('next').textContent=save.gifts?'Open present!':'Carry on';$('next').onclick=save.gifts?gift:home;
   $('loot').innerHTML='&nbsp;';$('xbar').innerHTML=barHTML(x0,w0);$('end').classList.add('on');$('sign').classList.remove('on');ui();good?sfx.win():sfx.lose();
   [...$('stars').children].forEach((e,i)=>{if(i<st)setTimeout(()=>{e.className='y';sfx.star(i);buzz(30)},450+i*380)});
   const t0=performance.now()+500;let seen=w0;(function up(){if(state!=='end')return;const k=clamp((performance.now()-t0)/1100,0,1);let x=x0+n*k,w=w0;while(got&&x>=need(w)&&w<w0+got){x-=need(w);w++}
@@ -205,21 +259,20 @@ function update(dt){
   const ds=dt*slow*60;
   for(const p of parts){p.x+=p.vx*ds;p.y+=p.vy*ds;p.vy+=(p.sq?.3:.06)*ds;p.vx*=Math.pow(.97,ds);p.l-=dt*slow*p.d;if(p.sq){p.a+=p.s*ds;if(p.y>-3){p.y=-3;p.vy*=-.35;p.vx*=.7}}}
   parts=parts.filter(p=>p.l>0);
-  if(['menu','home','gift','build'].includes(state)){shakeT-=dt;if(state==='build'&&noteT&&time>noteT){noteT=0;guide()}const z=state==='build'?buildZ():1,x=state==='build'?FX:state==='home'?(save.revenge?FX-60:FX-210):BASE,k=1-Math.pow(.01,dt);cam.x+=(x-cam.x)*k;cam.z+=(z-cam.z)*k;cam.y+=(restY(z)-cam.y)*k;return}
-  if(mode==='defend')aiStep();
+  if(['menu','home','gift','build'].includes(state)){if(state==='build')buildTick(dt);const z=state==='build'?buildZ():1,x=state==='build'?FX:state==='home'?FX-60:BASE,k=1-Math.pow(.01,dt);cam.x+=(x-cam.x)*k;cam.z+=(z-cam.z)*k;cam.y+=(restY(z)-cam.y)*k;if(state!=='build')return;for(const p of pops)p.t+=dt;return}
   acc+=dt*slow;let n=0;while(acc>1/120&&n++<8){step();acc-=1/120}if(n>8)acc=0;
   for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<(p.ring?.4:1.1));
   for(const o of objs)if(o.face>0)o.face-=dt;
   for(const f of fly){f.t+=dt;if(f.t<0)continue;if(f.t<.35){f.x+=f.vx*dt*60;f.y+=f.vy*dt*60;f.vy+=.5*dt*60}else{const j=toWorld(W-60,34),k=Math.min(1,(f.t-.35)*3.2*dt*8+dt*4);f.x+=(j.x-f.x)*k;f.y+=(j.y-f.y)*k;if(f.t>.95){f.done=1;shown+=f.v;sfx.coin(shown/6);const e=$('jar');e.innerHTML=XP(Math.min(shown,loot));e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}}
   fly=fly.filter(f=>!f.done);
-  if(state==='intro'){intro+=dt;if(intro>3)begin()}
+  if(state==='intro'){intro+=dt;if(intro>3&&mode!=='replay')begin()}if(mode==='replay')rpTick();
   for(const s of shots){if(s.fuse&&(s.fuse-=dt*slow)<=0)boom(s);if(!s.landed&&lim('tr',22))trail.push({x:s.position.x,y:s.position.y,r:s.r*.32});
     if(s.gone||(s.landed&&time-s.landT>2.6)||s.position.x>FX+800||s.position.x<-300){s.rm=1;if(!s.gone)puff(s.position.x,s.position.y,14,'#fff',4);Composite.remove(eng.world,s)}}
   shots=shots.filter(s=>!s.rm);
-  if(state==='fly'){
+  if(state==='fly'&&mode!=='replay'){
     flightT+=dt;const moving=objs.some(o=>o.speed>.9&&o.position.x<FX+700);calm=moving||shots.some(s=>!s.landed)||slowT>0?0:calm+dt;
-    if(calm>.8||flightT>9){const b=objs.some(o=>o.kind==='boss'),rest=objs.some(o=>o.kind==='guard'),left=THROWS.findIndex((_,i)=>!used[i]);
-      if(left<0||(!b&&(!rest||mode==='defend'))){ending+=dt;if(ending>.55)finish()}else{sel=left;state='aim';armT=0;hint();ui();if(!b)$('hint').textContent='Buried! Now smash the snowmen for another star.'}}
+    if(calm>.8||flightT>9){cur=null;const b=objs.some(o=>o.kind==='boss'),rest=objs.some(o=>o.kind==='guard'),left=THROWS.findIndex((_,i)=>!used[i]);
+      if(left<0||(!b&&!rest)){ending+=dt;if(ending>.55)finish()}else{sel=left;state='aim';armT=0;hint();ui();if(!b)$('hint').textContent='Buried! Now smash the snowmen for another star.'}}
   }
   armT+=dt;
   // camera
@@ -236,7 +289,7 @@ function update(dt){
 const restY=(z=1)=>-(G-.5)*H/(S*z);
 function begin(){state='aim';armT=0;$('sign').classList.remove('on');hint();ui()}
 const toWorld=(x,y)=>({x:(x-W/2)/(S*cam.z)+cam.x,y:(y-H/2)/(S*cam.z)+cam.y});
-function hint(){$('hint').textContent=mode==='defend'?'Hold on!':used.some(Boolean)?'':'Grab the snowball, pull back, let go! Swipe to look around.'}
+function hint(){$('hint').textContent=used.some(Boolean)?'':'Grab the snowball, pull back, let go! Swipe to look around.'}
 
 // ---------- drawing (flat pictures only: no gradients, no glow) ----------
 const GIFT=`<img src="${ART.gift.s}"> `,XP=n=>`${GIFT}${Math.round(n)} XP`,INK='#5b3a1c',CREAM='#fff3dc';
@@ -270,7 +323,7 @@ function snowball(x,y,r,k,a=0,lv=0){
 function target(){
   const o=objs.find(o=>o.kind==='boss');if(!o||state==='end')return;const x=o.position.x,y=o.position.y-92+Math.sin(time*4)*4,w=74;
   c.fillStyle=INK;rr(c,x-w/2-3,y-3,w+6,15,7);c.fill();c.fillStyle='#e8503f';rr(c,x-w/2,y,Math.max(9,w*clamp(o.hp/o.max,0,1)),9,4);c.fill();
-  c.save();c.translate(x,y-12);label(mode==='defend'?'You':FAMILY[own].name,24,'#ffd23e');c.restore();
+  c.save();c.translate(x,y-12);label(own===me?'You':FAMILY[own].name,24,'#ffd23e');c.restore();
 }
 function label(s,z,col){c.font=`${z}px Lucky`;c.textAlign='center';c.lineJoin='round';c.lineWidth=z*.28;c.strokeStyle=INK;c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0)}
 function flag(id){
@@ -288,7 +341,7 @@ function draw(){
   world(.8);bank(-24,9,150,2,'#d3e8f6');for(const o of[0,1660])for(const[n,x,h]of FAR)stand(c,n,x+o,-12,h);
   world(1);bank(0,1.6,60,0,'#f7fcff');bank(74,14,170,1,'#e6f3fb');bank(205,20,210,3,'#d6eaf6');
   for(const o of[0,1330])for(const[n,x,y,h]of NEAR)if(!o||h<50||Math.abs(x+o-FX)>330)stand(c,n,x+o,y,h);
-  if(state==='home'||state==='build'){flag(me);drawFort()}
+  if(state==='home'||state==='build'){flag(me);state==='build'?drawBuild():drawFort()}
   else if(state!=='menu'&&state!=='gift'){
     flag(own);
     c.fillStyle='#d3e6f3';for(const o of objs){if(o.isStatic)continue;const h=clamp(1+o.position.y/420,0,1);if(h>.55){c.beginPath();c.ellipse(o.position.x,3,(o.w||50)*.5*h+8,5,0,0,TAU);c.fill()}}
@@ -324,7 +377,7 @@ function drawSling(){
 }
 
 // ---------- input ----------
-cv.addEventListener('pointerdown',e=>{wake();if(state==='build')return buildDown(e);if(state==='intro'){if(intro>.4)begin();return}if(mode==='defend')return;if(state==='fly')return special();if(state!=='aim'||drag)return;
+cv.addEventListener('pointerdown',e=>{wake();if(state==='build')return buildDown(e);if(state==='intro'){if(intro>.4)mode==='replay'?intro=9:begin();return}if(mode==='replay')return;if(state==='fly')return special();if(state!=='aim'||drag)return;
   const q=pt(e),w=toWorld(q.x,q.y);drag={x:q.x,y:q.y,id:e.pointerId,pan:Math.hypot(w.x-SLING.x+45,w.y+70)>190,from:cam.x};pull={x:0,y:0};try{cv.setPointerCapture(e.pointerId)}catch{}});
 cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const q=pt(e);
   if(drag.pan){look=clamp(drag.from-(q.x-drag.x)/(S*cam.z),BASE,FX+40);lookUI();return}
@@ -353,7 +406,7 @@ function ui(){
 const faces={};
 function goalUI(){
     const row=(img,done,s)=>`<b class="${done?'ok':''}"><img src="${img}">${done?'Done':s}</b>`,g=count('guard');faces[own]=faces[own]||portrait(own);
-  if(mode==='defend'){$('goalbar').innerHTML=`<b><img src="${faces[own]}">${count('boss')?'Safe':'Buried!'}</b><b><img src="${icons[0]}">${THROWS.length-used.filter(Boolean).length} to go</b>`;return}
+  if(mode==='replay'){$('goalbar').innerHTML=`<b><img src="${faces[own]}">${count('boss')?own===me?'You':FAMILY[own].name:'Buried!'}</b><b><img src="${icons[0]}">${THROWS.length-used.filter(Boolean).length} to go</b>`;return}
   $('goalbar').innerHTML=row(faces[own],!count('boss'),'Bury')+row(ART.snowman.s,!g,`${totals.guard-g}/${totals.guard}`);
 }
 let picking='me';
@@ -362,7 +415,7 @@ function menu(m){
   const list=mine?Object.keys(FAMILY):rivals();if(!mine)foe=list.find(k=>!save.stars[k])||(list.includes(foe)?foe:list[0]);
   $('grid').innerHTML='';for(const id of list){
     const b=document.createElement('button'),v=document.createElement('canvas'),l=document.createElement('span');v.width=v.height=260;const x=v.getContext('2d');x.translate(130,254);x.scale(1.95,1.95);drawChibi(x,id);l.textContent=FAMILY[id].name;b.append(v,l);
-    if(!mine){const s=document.createElement('small');s.innerHTML=`<img src="${ART.star.s}">`.repeat(save.stars[id]||0);const d=document.createElement('em');d.textContent=['Easy','Medium','Hard'][level(id)];b.append(s,d)}
+    if(!mine){const s=document.createElement('small');s.innerHTML=`<img src="${ART.star.s}">`.repeat(save.stars[id]||0);const d=document.createElement('em');d.textContent=world_.forts[id]?'Own fort':'Starter fort';if(world_.forts[id])d.className='own';b.append(s,d)}
     b.className=(mine?me:foe)===id?'on':'';b.onclick=()=>{wake();tone(560,.08,{type:'triangle',v:.2});mine?me=id:foe=id;$('grid').querySelectorAll('button').forEach(e=>e.className='');b.className='on'};$('grid').append(b)}
 }
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -370,5 +423,8 @@ document.addEventListener('gesturestart',e=>e.preventDefault());document.addEven
 // The NFC tag's link says who you are: game/#ben. Without a name in the link, you pick.
 const tag=()=>{const k=decodeURIComponent(location.hash.slice(1)).toLowerCase();return FAMILY[k]?k:null};
 addEventListener('hashchange',()=>location.reload());
-let last=0;artReady.then(()=>{size();try{if(FAMILY[localStorage.snowme])me=localStorage.snowme}catch{}const k=tag();if(k)me=k;fetchSave();ui0();k?home():menu('me');cam={x:k?FX-210:BASE,y:restY(),z:1};
+// after picking who you are: get the newest save from the server first
+async function enter(){fetchSave();makeIcons();const t=setTimeout(()=>{$('sign').textContent='Connecting...';$('sign').classList.add('on')},500);state='menu';await Promise.race([sync(),new Promise(r=>setTimeout(r,5000))]);clearTimeout(t);$('sign').classList.remove('on');home()}
+// everything must be loaded first: the pictures and the other scripts
+let last=0;Promise.all([artReady,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r))]).then(()=>{size();try{if(FAMILY[localStorage.snowme])me=localStorage.snowme}catch{}const k=tag();if(k)me=k;fetchSave();ui0();k?enter():menu('me');cam={x:k?FX-60:BASE,y:restY(),z:1};
   last=performance.now();(function loop(n){const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;update(dt);draw();requestAnimationFrame(loop)})(last);});

@@ -1,0 +1,15 @@
+# Runs on Jacob's Tower in ~/snowball. Only reachable from the Tower itself; Tailscale Funnel (port 10000) makes it public.
+services:
+  snowball:
+    image: python:3.12-slim
+    container_name: snowball
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    environment: {HOST: 0.0.0.0, PORT: "8791", DB: /data/snow.db, PYTHONDONTWRITEBYTECODE: "1"}
+    volumes: ["./server.py:/app/server.py:ro", "./data:/data"]
+    command: python -u /app/server.py
+    ports: ["127.0.0.1:8791:8791"]
