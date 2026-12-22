@@ -4,6 +4,7 @@ Jacob's 2026 Christmas gift planner + custom 3D-printed gifts. A sketch: plain H
 
 ## Layout
 - index.html: gift planner (ideas, people, budget, NFC tickbox). Data in browser localStorage only.
+- game/: Snowball Clash, the family game (see HANDOFF.md). NFC tags hold `game/#<name>`.
 - card.html: NFC tap-to-open card. Messages live in the CARDS object; each NFC tag holds `card.html#<key>`.
 - PICKS.md: gifts chosen per person (MakerWorld links). research/: option lists.
 - private/: family photos for chibi figurines. Git-ignored. NEVER commit or push (repo is public).

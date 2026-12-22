@@ -2,59 +2,78 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Snowball Clash</title>
 <style>
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{height:100%;overflow:hidden;background:#a0cdf2;color:#5b3a1c;font-family:Lucky,"Arial Rounded MT Bold",system-ui,sans-serif;touch-action:none}
-canvas#c{position:fixed;inset:0;width:100%;height:100%}
-button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}
-.top{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.pill{height:44px;padding:5px 16px 0;display:flex;align-items:center;gap:6px;font-size:20px;color:#fff3dc;background:var(--wood) 0 0/100% 100%;white-space:pre}
-.pill img{width:24px;height:24px;margin-top:-5px}.rnd{background-image:var(--box);width:44px;justify-content:center;padding:4px 0 0}
-.pill.pop{animation:pop .22s}@keyframes pop{50%{transform:scale(1.15)}}
-.rnd{pointer-events:auto}
-#ammo{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:7px}
-#ammo button{width:84px;height:88px;background:var(--box) 0 0/100% 100%;color:#fff3dc;font-size:13px;transition:transform .15s,opacity .2s}
-#ammo button img{display:block;width:44px;height:44px;margin:3px auto 5px;pointer-events:none}
-#ammo button.on{transform:translateY(-12px) scale(1.08);box-shadow:0 0 0 4px #ffd23e;border-radius:14px}
-#ammo button.used{opacity:.35;pointer-events:none}
-#hint{position:fixed;left:0;right:0;bottom:calc(132px + env(safe-area-inset-bottom));text-align:center;font-size:19px;pointer-events:none}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.scr.on{display:flex}
-#ttl{width:min(300px,78vw);padding:28px 0 18px;font-size:min(52px,13.5vw);line-height:.92;font-weight:400;color:#fff3dc;background:var(--sign) 0 0/100% 100%}
-h2{font-size:24px;font-weight:400}#ask{margin:14px 0 16px}
-#pick.foe #ttl{display:none}#pick.foe #ask{font-size:30px;padding:19px 34px 13px;color:#fff3dc;background:var(--wood) 0 0/100% 100%;margin-bottom:18px}
-#grid{width:100%;max-width:430px}
-.row{position:relative;display:flex;justify-content:center;padding-bottom:12px}
-/* each row of people stands on its own bank of snow */
-.row::before{content:"";position:absolute;z-index:-1;left:50%;top:74px;width:max(130vw,620px);height:100vh;transform:translateX(-50%);border-radius:50% 50% 0 0/34px 34px 0 0;background:#cfe5f4}
-.row:nth-child(2)::before{background:#e2f0f9;border-radius:42% 58% 0 0/40px 26px 0 0}.row:nth-child(3)::before{background:#f7fcff;border-radius:58% 42% 0 0/26px 40px 0 0}
-.row{z-index:0}
-.row button{width:33.3%;font-size:17px;position:relative}
-.row canvas{width:104px;height:104px;display:block;margin:0 auto 1px;transform-origin:50% 100%;transition:transform .15s}
-.row span{display:inline-block;padding:6px 12px 2px;min-width:74px}
-.row button.on canvas{animation:hop .62s infinite}
-.row button.on span{color:#fff3dc;background:var(--wood) 0 0/100% 100%}
-@keyframes hop{0%,100%{transform:scale(1.14,1.05)}45%{transform:translateY(-11px) scale(1.09,1.13)}}
-.row button:disabled{opacity:.3}
-.row small{position:absolute;left:0;right:0;top:-6px}.row small img{width:19px;height:19px}
-.go{position:relative;z-index:1;font-size:27px;color:#fff3dc;background:var(--wood) 0 0/100% 100%;min-width:180px;padding:19px 30px 13px;margin-top:12px}
-.go:active{transform:translateY(3px)}
-.go.alt{font-size:18px;padding:15px 24px 10px;margin-top:8px}
-#end{background:rgba(160,205,242,.55)}
-.card{width:min(340px,90vw);padding:34px 22px 26px;background:var(--board) 0 0/100% 100%;color:#fff3dc;display:flex;flex-direction:column;align-items:center}
-#etitle{font-size:30px}#loot{font-size:34px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px}#loot img{width:36px;height:36px;margin-top:-8px}
-.stars{height:84px;display:flex;align-items:center;gap:4px}.stars img{width:74px;height:74px;display:block}.stars i{opacity:.28;filter:grayscale(1) brightness(.6)}
+/* The game is always sideways. 1rem = 10px on a phone, bigger on a desktop (set in size()). */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;background:#a0cdf2;color:#5b3a1c;touch-action:none;overscroll-behavior:none}
+#app{position:fixed;left:0;top:0;overflow:hidden;transform-origin:0 0;font:400 1.6rem/1.1 Lucky,"Arial Rounded MT Bold",system-ui,sans-serif;touch-action:none;
+  --l:calc(1.2rem + env(safe-area-inset-left));--r:calc(1.2rem + env(safe-area-inset-right));--b:calc(.6rem + env(safe-area-inset-bottom))}
+/* phone held upright: the whole game is turned, so you just turn the phone */
+#app.rot{--l:calc(1.2rem + env(safe-area-inset-top));--r:calc(1.2rem + env(safe-area-inset-bottom));--b:.6rem}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;touch-action:none}
+h1,h2{font-weight:400}
+.pill{height:4.2rem;padding:.5rem 1.5rem 0;display:flex;align-items:center;gap:.6rem;font-size:1.8rem;color:#fff3dc;background:var(--wood) 0 0/100% 100%;white-space:pre}
+.pill img{width:2.4rem;height:2.4rem;margin-top:-.5rem}.pill.pop{animation:pop .22s}@keyframes pop{50%{transform:scale(1.15)}}
+.rnd{background-image:var(--box);width:4.2rem;justify-content:center;padding:.4rem 0 0}
+.btn{color:#fff3dc;background:var(--wood) 0 0/100% 100%;font-size:2rem;padding:1.5rem 2.2rem 1rem;white-space:nowrap}
+.btn:active{transform:translateY(.2rem)}.btn img{width:2rem;height:2rem;vertical-align:-.3rem}.btn.sm{font-size:1.5rem;padding:1.2rem 1.5rem .8rem}
+.btn.main{font-size:2.6rem;padding:1.8rem 3rem 1.2rem}.btn:disabled{opacity:.45}
+.top{position:absolute;top:1rem;left:var(--l);right:var(--r);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:1rem}.top>*{pointer-events:auto}
+#goalbar b{font-weight:400;display:flex;align-items:center;gap:.3rem;margin-right:.7rem}#goalbar b:last-child{margin:0}#goalbar .ok{color:#ffd23e}#goalbar{pointer-events:none}
+#ammo{position:absolute;bottom:var(--b);left:var(--l);display:flex;gap:.6rem}
+#ammo button{width:6.4rem;height:6.6rem;background:var(--box) 0 0/100% 100%;color:#fff3dc;font-size:1rem;transition:transform .15s,opacity .2s}
+#ammo button img{display:block;width:3.4rem;height:3.4rem;margin:.2rem auto .4rem;pointer-events:none}
+#ammo button.on{transform:translateY(-.7rem) scale(1.06);box-shadow:0 0 0 .3rem #ffd23e;border-radius:1rem}#ammo button.used{opacity:.35;pointer-events:none}
+#look{position:absolute;right:var(--r);bottom:calc(var(--b) + .4rem)}
+#hint{position:absolute;left:0;right:0;top:6.4rem;text-align:center;font-size:1.9rem;pointer-events:none}
+#sign{position:absolute;left:50%;top:6.2rem;transform:translate(-50%,-14rem);transition:transform .35s cubic-bezier(.3,1.4,.5,1);padding:1.7rem 3rem 1.1rem;font-size:2.8rem;color:#fff3dc;background:var(--wood) 0 0/100% 100%;pointer-events:none;white-space:nowrap}
+#sign.on{transform:translate(-50%,0)}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center}.scr.on{display:flex}
+.board{background:var(--board) 0 0/100% 100%;color:#fff3dc}
+#ttl,.ttl{padding:1.7rem 3rem 1rem;font-size:3.6rem;line-height:.95;color:#fff3dc;background:var(--sign) 0 0/100% 100%}
+/* people */
+#ask{font-size:2.4rem;margin:1.2rem 0 2.2rem}#pick.foe #ask{font-size:2.6rem;padding:1.6rem 3rem 1rem;color:#fff3dc;background:var(--wood) 0 0/100% 100%;margin:0 0 3.4rem}#pick.foe #ttl{display:none}
+#grid{position:relative;z-index:0;display:flex;justify-content:center;width:100%;padding:0 var(--r) 0 var(--l)}
+#grid::before{content:"";position:absolute;z-index:-1;left:50%;top:6.2rem;width:130%;height:60rem;transform:translateX(-50%);border-radius:50% 50% 0 0/2.4rem 2.4rem 0 0;background:#f7fcff}
+#grid button{position:relative;flex:0 1 9.4rem;min-width:0;font-size:1.5rem}#grid canvas{width:8.2rem;height:8.2rem;display:block;margin:0 auto .2rem;transform-origin:50% 100%;transition:transform .15s}
+#grid span{display:inline-block;padding:.7rem .9rem .3rem}#grid button.on canvas{animation:hop .62s infinite}#grid button.on span{color:#fff3dc;background:var(--wood) 0 0/100% 100%}
+#grid em{display:block;font-style:normal;font-size:1.2rem;margin-top:.2rem;color:#8a6a4a}#grid small{position:absolute;left:0;right:0;top:-1.7rem}#grid small img{width:1.7rem;height:1.7rem}
+@keyframes hop{0%,100%{transform:scale(1.12,1.04)}45%{transform:translateY(-.9rem) scale(1.07,1.1)}}
+#pick .btn{position:relative;z-index:1;margin-top:1.4rem}
+/* home */
+#home{align-items:flex-start;padding-left:calc(var(--l) + 1.4rem);gap:.9rem}#home .btn{min-width:22rem;text-align:center}
+#prog{font-size:1.7rem;padding:.2rem 0 .3rem}#prog img{width:1.9rem;height:1.9rem;vertical-align:-.3rem}
+#rev{display:none;position:absolute;right:var(--r);bottom:calc(var(--b) + 1rem);padding:1.9rem 2.2rem 1.6rem;font-size:1.8rem}#rev.on{display:block}#rev .btn{min-width:0;margin-top:1rem}
+#story .board,#end .card{padding:2.4rem 3.4rem 2rem;display:flex;flex-direction:column;align-items:center}
+#story p{display:flex;align-items:center;gap:1.2rem;font-size:1.9rem;text-align:left;width:100%;margin-top:1rem}#story p img{width:4rem;height:4rem;object-fit:contain}#story h2{font-size:2.6rem}
+#story,#end{background:rgba(160,205,242,.55);gap:1.2rem}
+/* upgrades */
+#shop h2{font-size:2.6rem;margin-bottom:1.6rem}#cards{display:flex;gap:1rem;padding:0 var(--r) 0 var(--l)}
+#cards div{width:13.6rem;padding:1.6rem 1rem 1.3rem;display:flex;flex-direction:column;align-items:center;font-size:1.7rem}#cards div>img{width:5.4rem;height:5.4rem;object-fit:contain;margin-bottom:.8rem}
+#cards small{font-size:1.25rem;height:3rem;margin-top:.5rem;color:#f3d9b0}#cards i{display:flex;gap:.4rem;margin:.2rem 0 1rem}#cards i u{width:1.7rem;height:.8rem;border-radius:.3rem;background:#6d4524}#cards i u.y{background:#ffd23e}
+.buy{background:#fff3dc;color:#5b3a1c;border-radius:1rem;padding:.9rem 1.2rem .6rem;font-size:1.7rem;white-space:nowrap}.buy img{width:1.8rem;height:1.8rem;vertical-align:-.3rem}.buy:disabled{opacity:.45}.buy:active{transform:translateY(.2rem)}
+/* builder */
+#build{display:none}#build.on{display:block;pointer-events:none}#build button{pointer-events:auto}
+#tray{position:absolute;left:0;right:0;bottom:var(--b);display:flex;justify-content:center;gap:.7rem}
+#tray button{position:relative;width:8.6rem;height:7.4rem;background:var(--box) 0 0/100% 100%;color:#fff3dc;font-size:1.15rem}#tray canvas{display:block;width:6.4rem;height:4.4rem;margin:.3rem auto .2rem;pointer-events:none}
+#tray b{position:absolute;right:-.3rem;top:-.5rem;min-width:2.3rem;height:2.3rem;border-radius:1.2rem;background:#fff3dc;color:#5b3a1c;font-weight:400;font-size:1.5rem;padding:.5rem .5rem 0}#tray button.none{opacity:.35}
+#sel{display:none;position:absolute;right:var(--r);top:7rem;width:21rem;padding:1.6rem 1.4rem 1.4rem;flex-direction:column;align-items:center;gap:.9rem;font-size:1.7rem;text-align:center}#sel.on{display:flex}#sel .buy{width:100%}
+/* end */
+#etitle{font-size:2.6rem}#loot{font-size:2.6rem;min-height:3rem;margin-top:.6rem}#loot img{width:2.8rem;height:2.8rem;vertical-align:-.5rem}
+.stars:empty{display:none}.stars{height:6.6rem;display:flex;align-items:center;gap:.4rem}.stars img{width:5.8rem;height:5.8rem;display:block}.stars i{opacity:.28;filter:grayscale(1) brightness(.6)}
 .stars i.y{opacity:1;filter:none;animation:star .5s cubic-bezier(.2,2,.4,1)}@keyframes star{from{transform:scale(0) rotate(-120deg)}}
-.goals{font-size:16px;line-height:1.75;text-align:left}.goals img{width:22px;height:22px;vertical-align:-4px}
-@media(min-aspect-ratio:1/1){#hint{bottom:auto;top:calc(68px + env(safe-area-inset-top))}}
-@media(max-height:520px){#grid{display:flex;max-width:860px}.row{flex:1}.row canvas{width:72px;height:72px}.row span{min-width:0;padding:5px 7px 1px}.row button{font-size:14px}.row::before{display:none}#grid{position:relative;z-index:0}#grid::before{content:"";position:absolute;z-index:-1;left:50%;top:52px;width:130vw;height:100vh;transform:translateX(-50%);border-radius:50% 50% 0 0/24px 24px 0 0;background:#f7fcff}
-#ttl{font-size:34px;padding:16px 26px 10px;width:auto}#ttl br{display:none}#ask{margin:8px 0}.go{margin-top:8px;padding:14px 26px 9px;font-size:22px}
-#ammo{justify-content:flex-start;left:14px;bottom:10px}#ammo button{width:60px;height:62px;font-size:9px}#ammo button img{width:28px;height:28px}#hint{bottom:auto;top:62px}
-.card{width:auto;padding:16px 34px}.stars{height:50px}.stars img{width:44px;height:44px}#etitle{font-size:22px}.goals{font-size:13px;line-height:1.5}#loot{font-size:22px;min-height:26px;margin:0}#loot img{width:24px;height:24px;margin-top:-4px}#end{flex-direction:row;gap:14px;flex-wrap:wrap}}
-</style></head><body>
+.goals{font-size:1.6rem;line-height:1.6;text-align:left}.goals img{width:2rem;height:2rem;vertical-align:-.35rem}.rowb{display:flex;gap:1.2rem}
+</style></head><body><div id="app">
 <canvas id="c"></canvas>
-<div class="top" id="hud"><button class="pill rnd" id="quit">X</button><div class="pill" id="who"></div><div class="pill" id="jar"></div></div>
-<div id="hint"></div><div id="ammo"></div>
-<div class="scr" id="pick"><h1 id="ttl">Snowball <br>Clash</h1><h2 id="ask"></h2><div class="grid" id="grid"></div><button class="go" id="go"></button></div>
-<div class="scr" id="end"><div class="card"><h2 id="etitle"></h2><div class="stars" id="stars"></div><div class="goals" id="goals"></div><h2 id="loot"></h2></div><button class="go" id="again"></button><button class="go alt" id="next">Raid someone else</button></div>
-<script src="matter.min.js"></script><script src="art.js"></script><script src="chibi.js"></script><script src="game.js"></script>
+<div class="top" id="hud"><button class="pill rnd" id="quit">X</button><div class="pill" id="goalbar"></div><div class="pill" id="jar"></div></div>
+<div id="hint"></div><div id="ammo"></div><button class="btn sm" id="look"></button><div id="sign"></div>
+<div class="scr" id="pick"><h1 id="ttl">Snowball Clash</h1><h2 id="ask"></h2><div id="grid"></div><div class="rowb"><button class="btn" id="back">Back</button><button class="btn" id="go"></button></div></div>
+<div class="scr" id="home"><h1 class="ttl">Snowball Clash</h1><div id="prog"></div><button class="btn main" id="hraid">Attack!</button><button class="btn" id="hfort">My fort</button><button class="btn" id="hshop">Upgrades</button><div class="board" id="rev"></div></div>
+<div class="scr" id="story"><div class="board" id="tale"></div><button class="btn main" id="sgo">Build my fort</button></div>
+<div class="scr" id="shop"><h2>Upgrades</h2><div id="cards"></div></div>
+<div class="scr" id="build"><div id="tray"></div><div class="board" id="sel"></div></div>
+<div class="top" id="bar"><button class="btn sm" id="bback">Back</button><button class="btn sm" id="bauto"></button><div class="pill" id="purse"></div><button class="btn sm" id="bdone">Done!</button></div>
+<div class="scr" id="end"><div class="card board"><h2 id="etitle"></h2><div class="stars" id="stars"></div><div class="goals" id="goals"></div><h2 id="loot"></h2></div><div class="rowb"><button class="btn" id="again"></button><button class="btn" id="next"></button></div></div>
+</div>
+<script src="matter.min.js"></script><script src="art.js"></script><script src="chibi.js"></script><script src="game.js"></script><script src="fort.js"></script>
 </body></html>
