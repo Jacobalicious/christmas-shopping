@@ -18,9 +18,12 @@
   Attacks hit people's real forts; whoever has not joined has a starter fort (FORTS). Every attack is recorded; owner watches it on home. Fort held while away = +40 XP.
 
 ## In progress
-- Snowball Clash is LIVE and pushed (12-22), no half-finished code. Waiting for Jacob's testing after the reset.
+- Snowball Clash is LIVE and pushed (12-22), no half-finished code. The family is playing it (Makenna buried Jacob 12-22).
+  Asked Jacob, not answered: remove the limit of 6 per wood/brick piece (MOST in fort.js)? He wants no "you need X" restrictions.
+  Jacob still to test: Swap player, first present = Triplets, Makenna's attack showing with Watch, Done with a tiny fort.
+  Home checks for attacks every 6s and on focus (net.js; server allows 120 calls/min per wifi, so don't go much faster).
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
-  Real family data is in it: don't test with writes. Live check: private/shots/live.py (blocks saving; has the funnel's public IP hardcoded).
+  Real family data is in it: don't test with writes. Live check: private/shots/live.py (ben) / live2.py (jacob) (block saving; funnel's public IP hardcoded).
   Links: game/#jacob mom dad max henry makenna jaden ben oriana (these go on the NFC tags). Plain link = "Who are you?" picker.
   Offered Jacob another reset right before Christmas (not answered).
   RESET 12-22 (Jacob asked): everyone from scratch = season 2. To reset again: raise SEASON in game.js AND server/server.py, stop container, move data/snow.db* away,
@@ -48,7 +51,7 @@
 
 ## Must know
 - itch.io free downloads work by curl (csrf_token POST to <page>/file/<upload_id>?source=game_download); kenney.nl pages gave no zip link, OpenGameArt has the same packs.
-- Game tests (git-ignored), run from project root: private/shots/fresh.py (first join, reset), inc.py (builder pictures), lab.py (picker on a phone), private/shots/n1.py a (builder) / b (attack, server, replay), n2.py ice,wood,mix,start (balance), n4.py (forts stand still). Never set body.id (Matter uses it; ours is .no).
+- Game tests (git-ignored), run from project root: private/shots/fresh.py (first join, reset; its 'empty Done' step is outdated, empty forts are allowed now), small.py (tiny fort, attack shows up), swap.py (swap, presents), inc.py (builder pictures), lab.py (picker on a phone), private/shots/n1.py a (builder) / b (attack, server, replay), n2.py ice,wood,mix,start (balance), n4.py (forts stand still). Never set body.id (Matter uses it; ours is .no).
 - Jacob wants an Angry Birds feel (NOT top-down), as addictive and good-looking as possible. Never use Jacob's pink-shark figure in the game. No real photos online.
 - Jacob's taste for figurines: NO teeth in smiles (scary), not too realistic, no props/backpacks, big head chunky simple chibi. Likeness matters:
   Ben's winner came from a "3D caricature keeping real face structure" prompt, then img2img "cuter, fix smile, chibi head ~40%".
