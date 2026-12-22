@@ -21,6 +21,8 @@
 - Snowball Clash rewrite is LIVE since 12-22 (Jacob said yes): pushed, server public at https://cat.tail50ab6c.ts.net:10000
   (Tower ~/snowball, docker, 127.0.0.1:8797, via `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
   Live check: private/shots/live.py (blocks saving). Real family data is in that server now: don't test with writes. Waiting for Jacob's testing.
+  RESET 12-22 (Jacob asked): everyone from scratch = season 2. To reset again: raise SEASON in game.js AND server/server.py, stop container, move data/snow.db* away,
+  copy server.py to Tower, start, push. Old data: Tower ~/snowball/backup-season1. First fort is forced (Done needs 5+ pieces). No starter/custom label in the picker.
   No passwords: anyone with the link can play as anyone (Jacob told). Balance (bot, 24 games): ice fort buried 2 in 3, wood ~1 in 5, starter ~3 in 4. BOSSHP in game.js.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.
 

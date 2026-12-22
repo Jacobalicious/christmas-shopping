@@ -223,7 +223,7 @@ $('bback').onclick=()=>{leaveBuild();save.built?home():story()};
 $('bauto').onclick=()=>{if(save.fort.length>1&&!sure){sure=1;$('bauto').textContent='Sure?';return}fl=press=twist=null;remember();world(save.fort.length>1?START():AUTO());noteT=0;wakeUp();sfx.wood();fresh()};
 $('bundo').onclick=undo;$('hturn').onpointerdown=e=>{e.stopPropagation();turn()};$('hdrop').onclick=letFall;$('haway').onclick=putAway;
 $('btest').onclick=()=>{leaveBuild();foe=me;start('raid')};
-$('bdone').onclick=()=>{leaveBuild();const first=!save.built;save.built=1;keep();sfx.win();first?menu('foe'):home()};
+$('bdone').onclick=()=>{leaveBuild();if(save.fort.filter(p=>p.k!=='boss'&&p.k!=='guard').length<5){build();note('Your fort is too small! Use at least 5 pieces.');return}const first=!save.built;save.built=1;keep();sfx.win();first?menu('foe'):home()};
 $('go').onclick=()=>{wake();if(picking==='me'){localStorage.snowme=me;enter()}else start('raid')};
 $('back').onclick=()=>home();$('quit').onclick=()=>foe===me&&mode==='raid'?build():home();
 $('look').onclick=()=>{look=look===null||look<FX-300?FX-40:null;lookUI()};

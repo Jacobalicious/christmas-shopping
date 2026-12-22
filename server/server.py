@@ -6,6 +6,7 @@ from urllib.parse import urlparse, parse_qs
 
 NAMES = {'jacob', 'mom', 'dad', 'max', 'henry', 'makenna', 'jaden', 'ben', 'oriana'}
 MAX_BODY, KEEP, PER_MIN = 700_000, 300, 120
+SEASON = 2  # same as in game.js: pages from before a reset can't send their old saves back
 db = sqlite3.connect(os.environ.get('DB', 'snow.db'), check_same_thread=False)
 db.executescript('''PRAGMA journal_mode=WAL;
 create table if not exists saves(name text primary key, v integer, save text, at integer);
@@ -81,7 +82,7 @@ class H(BaseHTTPRequestHandler):
         if not n.isdigit() or int(n) > MAX_BODY: self.close_connection = True; return self.out(413)
         try: b = json.loads(self.rfile.read(int(n)))
         except ValueError: return self.out(400)
-        self.run(f, b) if isinstance(b, dict) else self.out(400)
+        self.run(f, b) if isinstance(b, dict) and b.get('season') == SEASON else self.out(400)
     def log_message(self, *a): pass
 
 if __name__ == '__main__':

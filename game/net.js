@@ -3,13 +3,13 @@ const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`htt
 let world_={forts:{},raids:[]},online=false,pushT=0,syncing=null,wantPush=false;
 async function call(path,body){
   const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);
-  try{const r=await fetch(API+path,body?{method:'POST',body:JSON.stringify(body),signal:a.signal}:{signal:a.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}
+  try{const r=await fetch(API+path,body?{method:'POST',body:JSON.stringify({...body,season:SEASON}),signal:a.signal}:{signal:a.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}
 }
 // your save goes to the server a moment after every change
 function push(){wantPush=true;clearTimeout(pushT);pushT=setTimeout(pushNow,1200)}
 async function pushNow(){clearTimeout(pushT);if(!wantPush)return;const who=me,s=JSON.stringify(save);wantPush=false;try{await call('/save',{me:who,save:JSON.parse(s)})}catch{wantPush=true}}
 // attacks that could not be sent yet wait on the phone
-const outbox=()=>{try{return JSON.parse(localStorage.snowout||'[]')}catch{return[]}},setOut=l=>{try{localStorage.snowout=JSON.stringify(l)}catch{}};
+const outbox=()=>{try{return JSON.parse(localStorage['snowout'+SEASON]||'[]')}catch{return[]}},setOut=l=>{try{localStorage['snowout'+SEASON]=JSON.stringify(l)}catch{}};
 let sending=false;
 async function flush(){if(sending)return;sending=true;try{let l;while((l=outbox()).length){await call('/raid',l[0]);setOut(outbox().slice(1))}}catch(e){if(String(e.message)==='400')setOut(outbox().slice(1))}sending=false}
 function sendRaid(r){setOut(outbox().concat(r).slice(-4));flush()}

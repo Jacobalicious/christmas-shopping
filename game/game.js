@@ -14,10 +14,12 @@ const DX=820,FX=610+DX,BASE=430; // how far the fort is moved away, its middle, 
 // ---------- save ----------
 let save,me='jacob';
 // every person has their own save on the phone
+// one higher (here and in server.py) = everybody starts from scratch; saves of older seasons are thrown away
+const SEASON=2;try{for(const k of Object.keys(localStorage))if(/^snow(clash|out)/.test(k)&&!k.startsWith('snowclash'+SEASON+'-')&&k!=='snowout'+SEASON)localStorage.removeItem(k)}catch{}
 const FRESH=()=>({v:0,xp:0,won:0,gifts:0,opened:0,stars:{},ammo:[0,0,0,0],fort:START(),built:0,thrown:0,seen:0});
-function takeSave(o){save=FRESH();if(o&&typeof o==='object')Object.assign(save,o);oldSave();try{localStorage['snowclash-'+me]=JSON.stringify(save)}catch{}}
-function fetchSave(){let o=null;try{o=JSON.parse(localStorage['snowclash-'+me]||'null')}catch{}takeSave(o)}
-const keep=()=>{save.v=(save.v||0)+1;try{localStorage['snowclash-'+me]=JSON.stringify(save)}catch{}push()};
+function takeSave(o){save=FRESH();if(o&&typeof o==='object')Object.assign(save,o);oldSave();try{localStorage['snowclash'+SEASON+'-'+me]=JSON.stringify(save)}catch{}}
+function fetchSave(){let o=null;try{o=JSON.parse(localStorage['snowclash'+SEASON+'-'+me]||'null')}catch{}takeSave(o)}
+const keep=()=>{save.v=(save.v||0)+1;try{localStorage['snowclash'+SEASON+'-'+me]=JSON.stringify(save)}catch{}push()};
 
 // ---------- sound (all made in code) ----------
 let ac,master;
@@ -415,7 +417,7 @@ function menu(m){
   const list=mine?Object.keys(FAMILY):rivals();if(!mine)foe=list.find(k=>!save.stars[k])||(list.includes(foe)?foe:list[0]);
   $('grid').innerHTML='';for(const id of list){
     const b=document.createElement('button'),v=document.createElement('canvas'),l=document.createElement('span');v.width=v.height=260;const x=v.getContext('2d');x.translate(130,254);x.scale(1.95,1.95);drawChibi(x,id);l.textContent=FAMILY[id].name;b.append(v,l);
-    if(!mine){const s=document.createElement('small');s.innerHTML=`<img src="${ART.star.s}">`.repeat(save.stars[id]||0);const d=document.createElement('em');d.textContent=world_.forts[id]?'Custom fort':'Starter fort';if(world_.forts[id])d.className='own';b.append(s,d)}
+    if(!mine){const s=document.createElement('small');s.innerHTML=`<img src="${ART.star.s}">`.repeat(save.stars[id]||0);b.append(s)}
     b.className=(mine?me:foe)===id?'on':'';b.onclick=()=>{wake();tone(560,.08,{type:'triangle',v:.2});mine?me=id:foe=id;$('grid').querySelectorAll('button').forEach(e=>e.className='');b.className='on'};$('grid').append(b)}
 }
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
