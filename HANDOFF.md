@@ -17,10 +17,13 @@
   Files: game.js = throwing, forts, camera, HUD; fort.js = home, builder, upgrades, rival aim. `python tools/build_game.py` packs private/snowball-clash.html.
 
 ## In progress
-- Snowball Clash full loop waiting on Jacob's phone test (12-22). Link + test list sent to Jacob; no half-finished code.
+- Snowball Clash: Jacob's first phone test (12-22): flag looked wrong, not clear the cookies need protecting, builder awful.
+  All three redone and pushed 12-22, waiting on his retest. New builder = grid of 4x3 boxes: pick Room / Wall / Snowman, tap a glowing box;
+  drag you / cookies / snowmen between boxes; tap a box = stronger / take away; checklist on the left. Loose posts + planks REJECTED, don't bring back.
+  Fort data: save.fort = [{k,c,r,m}] (see top of fort.js), pieces() turns it into real blocks. Defend is lost if you are buried OR all cookies are smashed.
   Asked Jacob: do the real family attacks (online) next? No answer yet. Unanswered: throw feel, difficulty, sound, what Jacob should look like (pink beanie + purple hoodie = guess).
-  Computer test: decent aim beats almost every rival; ready-made ice fort nearly always loses, wood/brick mostly holds (hard rivals beat wood).
-  Tuning: DX (distance), POWER, bossHp in load(), MAT (block strength), MCOST/TCOST/FCOST prices and plan() rival aim in fort.js.
+  Win rates: ready-made ice fort holds ~1 in 3, wood mostly, brick nearly always.
+  Tuning: DX (distance), POWER, bossHp in load(), OWNJAR (cookie strength), MAT (block strength), MCOST/TCOST/FCOST prices and plan() rival aim in fort.js.
   Art = game/art.js from tools/make_art.py (sources private/assets-research/x-*). Never hand-draw art, no gradients/glow. Disliked: yellow oval under picked person, point-blank shots.
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
   private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Sliced 12-22 in two open
@@ -42,7 +45,7 @@
 
 ## Must know
 - itch.io free downloads work by curl (csrf_token POST to <page>/file/<upload_id>?source=game_download); kenney.nl pages gave no zip link, OpenGameArt has the same packs.
-- Game tests (git-ignored): private/shots/flow.py (plays everything on 3 screen sizes, makes f-sheet-*.png), bot2.py [defend] (win rates + forts stand still). play/looks/bot.py are for the old version. Beams must not overlap or forts tip.
+- Game tests (git-ignored): private/shots/b2.py (builder + defend by touch, random forts stand still, makes n-sheet-*.png), b3.py (old saves, home, raid), bot2.py [defend] (win rates + forts stand still). flow/play/looks/bot.py are for old versions. Beams must not overlap or forts tip.
 - Jacob wants an Angry Birds feel (NOT top-down), as addictive and good-looking as possible. Never use Jacob's pink-shark figure in the game. No real photos online.
 - Jacob's taste for figurines: NO teeth in smiles (scary), not too realistic, no props/backpacks, big head chunky simple chibi. Likeness matters:
   Ben's winner came from a "3D caricature keeping real face structure" prompt, then img2img "cuter, fix smile, chibi head ~40%".

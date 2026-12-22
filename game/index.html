@@ -58,6 +58,9 @@ h1,h2{font-weight:400}
 #tray button{position:relative;width:8.6rem;height:7.4rem;background:var(--box) 0 0/100% 100%;color:#fff3dc;font-size:1.15rem}#tray canvas{display:block;width:6.4rem;height:4.4rem;margin:.3rem auto .2rem;pointer-events:none}
 #tray b{position:absolute;right:-.3rem;top:-.5rem;min-width:2.3rem;height:2.3rem;border-radius:1.2rem;background:#fff3dc;color:#5b3a1c;font-weight:400;font-size:1.5rem;padding:.5rem .5rem 0}#tray button.none{opacity:.35}
 #sel{display:none;position:absolute;right:var(--r);top:7rem;width:21rem;padding:1.6rem 1.4rem 1.4rem;flex-direction:column;align-items:center;gap:.9rem;font-size:1.7rem;text-align:center}#sel.on{display:flex}#sel .buy{width:100%}
+#tray button{width:11rem;height:6.8rem;font-size:1.4rem}#tray canvas{height:3.9rem;width:5.7rem}#tray{gap:1.2rem}#tray button.on{box-shadow:0 0 0 .35rem #ffd23e;border-radius:1rem}
+#guide{position:absolute;left:var(--l);top:6.4rem;width:22rem;padding:1.5rem 1.4rem 1.1rem;font-size:1.4rem}#gt{min-height:3.2rem;color:#ffd23e}#guide p{display:flex;align-items:center;gap:.7rem;margin-top:.5rem;white-space:nowrap}#guide p img{flex:none;width:2.4rem;height:2.4rem;object-fit:contain}#guide p .tick{margin-left:auto;width:2.1rem;height:2.1rem}#guide p:not(.ok) .tick{opacity:.4}
+#bdone.dim{opacity:.55}
 /* end */
 #etitle{font-size:2.6rem}#loot{font-size:2.6rem;min-height:3rem;margin-top:.6rem}#loot img{width:2.8rem;height:2.8rem;vertical-align:-.5rem}
 .stars:empty{display:none}.stars{height:6.6rem;display:flex;align-items:center;gap:.4rem}.stars img{width:5.8rem;height:5.8rem;display:block}.stars i{opacity:.28;filter:grayscale(1) brightness(.6)}
@@ -71,7 +74,7 @@ h1,h2{font-weight:400}
 <div class="scr" id="home"><h1 class="ttl">Snowball Clash</h1><div id="prog"></div><button class="btn main" id="hraid">Attack!</button><button class="btn" id="hfort">My fort</button><button class="btn" id="hshop">Upgrades</button><div class="board" id="rev"></div></div>
 <div class="scr" id="story"><div class="board" id="tale"></div><button class="btn main" id="sgo">Build my fort</button></div>
 <div class="scr" id="shop"><h2>Upgrades</h2><div id="cards"></div></div>
-<div class="scr" id="build"><div id="tray"></div><div class="board" id="sel"></div></div>
+<div class="scr" id="build"><div id="tray"></div><div class="board" id="guide"><div id="gt"></div><div id="gl"></div></div><div class="board" id="sel"></div></div>
 <div class="top" id="bar"><button class="btn sm" id="bback">Back</button><button class="btn sm" id="bauto"></button><div class="pill" id="purse"></div><button class="btn sm" id="bdone">Done!</button></div>
 <div class="scr" id="end"><div class="card board"><h2 id="etitle"></h2><div class="stars" id="stars"></div><div class="goals" id="goals"></div><h2 id="loot"></h2></div><div class="rowb"><button class="btn" id="again"></button><button class="btn" id="next"></button></div></div>
 </div>

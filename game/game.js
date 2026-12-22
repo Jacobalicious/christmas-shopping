@@ -14,7 +14,7 @@ const DX=820,FX=610+DX,BASE=430; // how far the fort is moved away, its middle, 
 // ---------- save ----------
 let save,me='jacob';
 // every person has their own save on the phone
-function fetchSave(){save={cookies:60,stars:{},ammo:[0,0,0,0],size:0,fort:START(),built:0,revenge:null,thrown:0};try{Object.assign(save,JSON.parse(localStorage['snowclash-'+me]||'{}'))}catch{}}
+function fetchSave(){save={cookies:60,stars:{},ammo:[0,0,0,0],size:0,fort:START(),built:0,revenge:null,thrown:0};try{Object.assign(save,JSON.parse(localStorage['snowclash-'+me]||'{}'))}catch{}oldFort()}
 const keep=()=>{try{localStorage['snowclash-'+me]=JSON.stringify(save)}catch{}};
 
 // ---------- sound (all made in code) ----------
@@ -100,7 +100,7 @@ function load(){
   for(const o of objs)Body.translate(o,{x:DX,y:0});
   armed=false;Events.on(eng,'collisionStart',hits);for(let i=0;i<150;i++)Engine.update(eng,1000/120);
   armed=true;used=[];sel=0;loot=shown=0;combo=0;pull={x:0,y:0};drag=null;bubble=null;ending=0;slow=1;state='intro';intro=0;calm=0;
-  top0=Math.max(...objs.map(o=>-o.bounds.min.y+(o.kind==='boss'?50:0)));totals={guard:count('guard'),jar:count('jar')};$('sign').textContent=mode==='raid'?`Bury ${FAMILY[foe].name} in snow!`:`${FAMILY[foe].name} is attacking you!`;$('sign').classList.add('on');$('hint').textContent='';ui();
+  top0=Math.max(...objs.map(o=>-o.bounds.min.y+(o.kind==='boss'?50:0)));totals={guard:count('guard'),jar:count('jar')};$('sign').textContent=mode==='raid'?`Bury ${FAMILY[foe].name} in snow!`:`${FAMILY[foe].name} is after your cookies!`;$('sign').classList.add('on');$('hint').textContent='';ui();
 }
 function hits(ev){
   if(!armed)return;
@@ -175,7 +175,7 @@ function step(){
 }
 function finish(){
   if(state==='end')return;state='end';
-  const bossDown=!objs.some(o=>o.kind==='boss');if(mode==='defend')return defended(bossDown);const g=!objs.some(o=>o.kind==='guard'),j=!objs.some(o=>o.kind==='jar');
+  const bossDown=!objs.some(o=>o.kind==='boss');if(mode==='defend')return defended(bossDown||!count('jar'),bossDown);const g=!objs.some(o=>o.kind==='guard'),j=!objs.some(o=>o.kind==='jar');
   const left=THROWS.length-used.filter(Boolean).length,bonus=bossDown?left*20:0,st=bossDown?1+g+j:0;loot+=bonus;
   save.cookies+=Math.round(loot);const had=rivals().every(k=>save.stars[k]);save.stars[foe]=Math.max(save.stars[foe]||0,st);if(bossDown)save.revenge=foe;keep();const champ=!had&&rivals().every(k=>save.stars[k]);
   $('etitle').textContent=champ?'You buried everyone! CHAMPION!':bossDown?['','Got \'em!','Great raid!','PERFECT RAID!'][st]:`${FAMILY[foe].name} survived!`;
@@ -183,10 +183,10 @@ function finish(){
   $('stars').innerHTML=`<i><img src="${ART.star.s}"></i>`.repeat(3);$('again').textContent=bossDown&&st===3?'Raid again':bossDown?'Go for 3 stars':'Try again';$('again').onclick=()=>start('raid');$('next').textContent='Carry on';$('next').onclick=home;
   reward(st,bossDown);
 }
-function defended(lost){
-  const j=count('jar'),g=count('guard');loot=lost?15:60+j*10;save.cookies+=loot;save.revenge=null;keep();
-  $('etitle').textContent=lost?`${FAMILY[foe].name} got you!`:'Your fort held!';
-  $('goals').innerHTML=lost?'Move things around, or make<br>the pieces that broke stronger.':`${FAMILY[foe].name} went home cold.<br>Cookies kept safe: ${j} of ${totals.jar}`;
+function defended(lost,me_){
+  const j=count('jar'),g=count('guard');loot=lost?15:30+j*20;save.cookies+=loot;save.revenge=null;keep();
+  $('etitle').textContent=lost?`${FAMILY[foe].name} got ${me_?'you':'your cookies'}!`:'Your fort held!';
+  $('goals').innerHTML=lost?'Move things around, or make<br>the boxes that broke stronger.':`${FAMILY[foe].name} went home cold.<br>Cookies kept safe: ${j} of ${totals.jar}`;
   $('stars').innerHTML=lost?'':`<i><img src="${ART.star.s}"></i>`.repeat(3);$('again').textContent='Fix my fort';$('again').onclick=build;$('next').textContent='Carry on';$('next').onclick=home;
   reward(lost?0:1+(j>0)+(j===totals.jar),!lost);
 }
@@ -200,7 +200,7 @@ function reward(st,good){
 function update(dt){
   time+=dt;if(slowT>0){slowT-=dt;if(slowT<=0)slow=1}
   shake*=Math.pow(.004,dt);heroJump=Math.max(0,heroJump-dt*1.6);if(bubble&&(bubble.t-=dt)<0)bubble=null;
-  if(state==='menu'||state==='home'||state==='shop'||state==='build'){badT-=dt;const z=state==='build'?.93:1,x=state==='build'?FX:state==='home'?(save.revenge?FX-60:FX-210):BASE,k=1-Math.pow(.01,dt);cam.x+=(x-cam.x)*k;cam.z+=(z-cam.z)*k;cam.y+=(restY(z)-cam.y)*k;return}
+  if(state==='menu'||state==='home'||state==='shop'||state==='build'){shakeT-=dt;if(state==='build'&&noteT&&time>noteT){noteT=0;guide()}const z=state==='build'?buildZ():1,x=state==='build'?FX:state==='home'?(save.revenge?FX-60:FX-210):BASE,k=1-Math.pow(.01,dt);cam.x+=(x-cam.x)*k;cam.z+=(z-cam.z)*k;cam.y+=(restY(z)-cam.y)*k;return}
   if(mode==='defend')aiStep();
   acc+=dt*slow;let n=0;while(acc>1/120&&n++<8){step();acc-=1/120}if(n>8)acc=0;
   const ds=dt*slow*60;
@@ -216,7 +216,7 @@ function update(dt){
   if(state==='fly'){
     flightT+=dt;const moving=objs.some(o=>o.speed>.9&&o.position.x<FX+700);calm=moving||shots.some(s=>!s.landed)||slowT>0?0:calm+dt;
     if(calm>.8||flightT>9){const b=objs.some(o=>o.kind==='boss'),rest=objs.some(o=>o.kind==='guard'||o.kind==='jar'),left=THROWS.findIndex((_,i)=>!used[i]);
-      if(left<0||(!b&&(!rest||mode==='defend'))){ending+=dt;if(ending>.55)finish()}else{sel=left;state='aim';armT=0;hint();ui();if(!b)$('hint').textContent='Buried! Now get the rest for more stars.'}}
+      if(left<0||(!b&&(!rest||mode==='defend'))||(mode==='defend'&&!objs.some(o=>o.kind==='jar'))){ending+=dt;if(ending>.55)finish()}else{sel=left;state='aim';armT=0;hint();ui();if(!b)$('hint').textContent='Buried! Now get the rest for more stars.'}}
   }
   armT+=dt;
   // camera
@@ -269,10 +269,13 @@ function target(){
   const o=objs.find(o=>o.kind==='boss');if(!o||state==='end')return;const x=o.position.x,y=o.position.y-92+Math.sin(time*4)*4,w=74;
   c.fillStyle=INK;rr(c,x-w/2-3,y-3,w+6,15,7);c.fill();c.fillStyle='#e8503f';rr(c,x-w/2,y,Math.max(9,w*clamp(o.hp/o.max,0,1)),9,4);c.fill();
   c.save();c.translate(x,y-12);label(mode==='defend'?'You':FAMILY[own].name,24,'#ffd23e');c.restore();
+  const j=mode==='defend'&&objs.filter(o=>o.kind==='jar').sort((a,b)=>a.position.y-b.position.y)[0];if(j){c.save();c.translate(j.position.x,j.position.y-34+Math.sin(time*4)*4);label('Cookies',22,'#ffd23e');c.restore()}
 }
 function label(s,z,col){c.font=`${z}px Lucky`;c.textAlign='center';c.lineJoin='round';c.lineWidth=z*.28;c.strokeStyle=INK;c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0)}
 function flag(id){
-    const fx=FX+200;c.drawImage(IMG['wood-v0'],fx-6,-190,12,194);const fl=IMG['flag'+FAMILY[id].flag];c.save();c.translate(fx-2,-168);c.transform(1,Math.sin(time*3)*.05,0,1,0,0);c.drawImage(fl,-15,-60,66,66);c.restore();
+  // one long pole: the picture's own bit of pole, stretched down to the snow, with the flag on top. Stands behind the fort.
+  const im=IMG['flag'+FAMILY[id].flag],x=FX+290,z=1.15,top=-300;c.drawImage(im,0,38,14,30,x,top+38*z,14*z,-top-38*z+3);
+  c.save();c.translate(x,top);c.drawImage(im,0,0,14,40,0,0,14*z,40*z);c.translate(13*z,0);c.transform(1,Math.sin(time*3)*.06,0,1,0,0);c.drawImage(im,13,0,57,60,0,0,57*z,60*z);c.restore();
 }
 function draw(){
   const CW=cv.width,CH=cv.height,z=S*cam.z*DPR,sx=rnd(-1,1)*shake*DPR*.6,sy=rnd(-1,1)*shake*DPR*.6,gy=CH/2-cam.y*z+sy;
@@ -348,8 +351,8 @@ function ui(){
 // what is left to do, always in view
 const faces={};
 function goalUI(){
-  if(mode==='defend'){$('goalbar').textContent=`Throws left: ${THROWS.length-used.filter(Boolean).length}`;return}
-  const row=(img,done,s)=>`<b class="${done?'ok':''}"><img src="${img}">${done?'Done':s}</b>`,g=count('guard'),j=count('jar');faces[own]=faces[own]||portrait(own);
+    const row=(img,done,s)=>`<b class="${done?'ok':''}"><img src="${img}">${done?'Done':s}</b>`,g=count('guard'),j=count('jar');faces[own]=faces[own]||portrait(own);
+  if(mode==='defend'){$('goalbar').innerHTML=`<b><img src="${faces[own]}">${count('boss')?'Safe':'Buried!'}</b><b><img src="${ART.cookie.s}">${j}/${totals.jar} safe</b><b><img src="${icons[0]}">${THROWS.length-used.filter(Boolean).length} to go</b>`;return}
   $('goalbar').innerHTML=row(faces[own],!count('boss'),'Bury')+row(ART.snowman.s,!g,`${totals.guard-g}/${totals.guard}`)+row(ART.cookie.s,!j,`${totals.jar-j}/${totals.jar}`);
 }
 let picking='me';
