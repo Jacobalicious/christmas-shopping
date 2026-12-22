@@ -24,8 +24,8 @@
 ## Next
 1. After Jacob sees Jaden's slot: if he likes it, remake Ben/Oriana as slot versions (add_nfc_plinth.py ben.3mf ... 67 42 42 slot, or add slot to pocket tool).
    Then slice Ben + Oriana; Jacob clicks Send.
-2. Mom + Max: 4 chibi options each in private/mom-max/ (mom-1..4.png, max-1..4.png, *-options.jpg; numbers = left to right in Aimia grid).
-   Waiting on Jacob's picks (max1.jpg assumed to be Max) -> Aimia 3D (~30 credits each) -> add_nfc_plinth.py ... lip, ~70mm.
+2. Mom + Max: Jacob liked mom-3 and max-2, asked for variations: mom-5..7.png, max-5..8.png in private/mom-max/ (*-options2.jpg).
+   Waiting on his picks (max1.jpg assumed to be Max) -> Aimia 3D (~30 credits each) -> add_nfc_plinth.py ... lip, ~70mm.
 3. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 4. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
 5. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
@@ -33,7 +33,7 @@
 ## Must know
 - Jacob's taste for figurines: NO teeth in smiles (scary), not too realistic, no props/backpacks, big head chunky simple chibi. Likeness matters:
   Ben's winner came from a "3D caricature keeping real face structure" prompt, then img2img "cuter, fix smile, chibi head ~40%".
-- Aimia: 160 credits left. "Use this image" = img2img in-page (check reference count is 1/10). Generate/3D clicks are sometimes permission-blocked
+- Aimia: 118 credits left. "Use this image" = img2img in-page (check reference count is 1/10). Generate/3D clicks are sometimes permission-blocked
   for the screen helper: set it up and ask Jacob to click. 3MF exports land in Downloads with generic names: move + rename.
 - Screen helper must type only the file name in upload/open dialogs (full paths drop chars). Check Jacob isn't gaming/using the app first.
 - base/nfc_embed_base_40mm.3mf is untracked, origin unknown, leave it.
