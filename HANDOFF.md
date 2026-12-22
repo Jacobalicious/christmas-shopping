@@ -13,14 +13,15 @@
 
 ## In progress
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
-  private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Shown to Jacob; NOT sliced or printed yet.
+  private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Sliced 12-22 in two open
+  Studio windows (P1S, white, walls 4, tree build-plate-only, pause layer 15 = 3.00mm; Mom 1h18m 25g, Max 1h10m 22g). Waiting for
+  Jacob to Send to Puppy. Mom's overhang warning = most likely chin + cap brim, same as Ben's shape.
 - Jaden LIP (private/jaden-nfc-70mm-lip.3mf) was sliced in Studio on 12-21 (P1S, white PLA, walls 4, tree build-plate-only, pause layer 15
   = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed). No half-finished code.
 
 ## Next
-1. Once Jacob OKs Mom/Max: slice each *-nfc-70mm-lip.3mf in Studio with Jaden's settings (P1S, white PLA, walls 4, tree
-   build-plate-only, pause at 3.00mm layer 15), Jacob sends to Puppy.
+1. Mom/Max: Jacob sends each to Puppy. If Studio was closed, redo the slice in the GUI (settings above; pause isn't saved in the files).
 3. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 4. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
 5. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
