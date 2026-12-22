@@ -12,17 +12,15 @@
 - NFC base style settled: 'lip' (pause when hole is ~1/4 roofed). Slot+plug rejected (tag could fall out).
 
 ## In progress
-- Mom + Max figurines, private/mom-max/. Round 1: mom-1..4, max-1..4.png. Jacob said mom-3 and max-2 were "closer" and asked for
-  other versions: mom-5..7, max-5..8.png (sheets *-options2.jpg, shown to him 2026-12-22). WAITING on his number for each and his
-  OK to spend ~60 credits on 3D. My suggestion was mom-7, max-5. Max = kid in max1.jpg (assumed, told Jacob, he didn't object).
+- Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
+  private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Shown to Jacob; NOT sliced or printed yet.
 - Jaden LIP (private/jaden-nfc-70mm-lip.3mf) was sliced in Studio on 12-21 (P1S, white PLA, walls 4, tree build-plate-only, pause layer 15
   = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed). No half-finished code.
 
 ## Next
-1. After the picks: upload the chosen png in Aimia -> "Use for 3D generation" -> download 3MF (Downloads, generic name) -> private/mom.3mf, max.3mf.
-2. tools/add_nfc_plinth.py in out 67 42 42 3.6 lip (same as Ben/Jaden), ~70mm total. Pause at 3.00mm. Slice with Jaden's settings, Jacob sends.
-   Also make paint viewers for both (make_paint_viewer.py).
+1. Once Jacob OKs Mom/Max: slice each *-nfc-70mm-lip.3mf in Studio with Jaden's settings (P1S, white PLA, walls 4, tree
+   build-plate-only, pause at 3.00mm layer 15), Jacob sends to Puppy.
 3. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 4. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
 5. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
@@ -30,7 +28,7 @@
 ## Must know
 - Jacob's taste for figurines: NO teeth in smiles (scary), not too realistic, no props/backpacks, big head chunky simple chibi. Likeness matters:
   Ben's winner came from a "3D caricature keeping real face structure" prompt, then img2img "cuter, fix smile, chibi head ~40%".
-- Aimia: 118 credits left (4-image run = 26). Two references work (picked image + face crop); GPT Image slot refused Mom's; Seedream Pro slot goes photo-real.
+- Aimia: 70 credits left (4-image run = 26, 3D = 24). Two references work (picked image + face crop); GPT Image slot refused Mom's; Seedream Pro slot goes photo-real.
   "Use this image" = img2img in-page (check reference count is 1/10). Generate/3D clicks are sometimes permission-blocked
   for the screen helper: set it up and ask Jacob to click. 3MF exports land in Downloads with generic names: move + rename.
 - Screen helper must type only the file name in upload/open dialogs (full paths drop chars). Check Jacob isn't gaming/using the app first.
