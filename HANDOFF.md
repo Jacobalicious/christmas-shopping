@@ -17,11 +17,16 @@
   Files: game.js = throwing, forts, camera, HUD; fort.js = home, builder, upgrades, rival aim. `python tools/build_game.py` packs private/snowball-clash.html.
 
 ## In progress
+- PROPOSED 12-22, NOT STARTED, waiting for Jacob's yes: he said "maybe we say screw the cookies", more play = XP = a gambling-box thing that gives an upgrade.
+  Plan offered to him: remove cookies everywhere (nothing to protect but yourself, no prices, no shop); XP every game (some for losing, more for win/stars), bar on home;
+  full bar = a present: tap, shakes, bursts, random upgrade (stronger snowball, extra room/wall, wood/brick for a box; common/rare/super rare, no duds);
+  first present after game 1, then about every 2 games; attack stars = bury them, smash snowmen, a throw left over; saved cookies become a few presents.
+  Touches fort.js (jar item, guide(), shop(), selUI() prices, defend rule), game.js (jar/loot/finish/defended/goalUI), index.html (purse, cards). No half-finished code.
 - Snowball Clash: Jacob's first phone test (12-22): flag looked wrong, not clear the cookies need protecting, builder awful.
   All three redone and pushed 12-22, waiting on his retest. New builder = grid of 4x3 boxes: pick Room / Wall / Snowman, tap a glowing box;
   drag you / cookies / snowmen between boxes; tap a box = stronger / take away; checklist on the left. Loose posts + planks REJECTED, don't bring back.
   Fort data: save.fort = [{k,c,r,m}] (see top of fort.js), pieces() turns it into real blocks. Defend is lost if you are buried OR all cookies are smashed.
-  Asked Jacob: do the real family attacks (online) next? No answer yet. Unanswered: throw feel, difficulty, sound, what Jacob should look like (pink beanie + purple hoodie = guess).
+  Online family attacks: asked if next, no answer yet. Unanswered: throw feel, difficulty, sound, what Jacob should look like (pink beanie + purple hoodie = guess).
   Win rates: ready-made ice fort holds ~1 in 3, wood mostly, brick nearly always.
   Tuning: DX (distance), POWER, bossHp in load(), OWNJAR (cookie strength), MAT (block strength), MCOST/TCOST/FCOST prices and plan() rival aim in fort.js.
   Art = game/art.js from tools/make_art.py (sources private/assets-research/x-*). Never hand-draw art, no gradients/glow. Disliked: yellow oval under picked person, point-blank shots.
@@ -34,7 +39,8 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00. Fix whatever Jacob reports from the phone test (dragging pieces, distance, difficulty, sound, art polish). Then:
+000. If Jacob says yes: build the XP + presents change above (replaces cookies and shop), test with b2.py/b3.py/bot2.py (they check cookies, update them), show pictures, push.
+00. Fix whatever Jacob reports from retesting the new tap-to-build fort (feel of dragging, distance, difficulty, sound). Then:
 0. Snowball Clash, agreed order: (3) real family raids + revenge/replay via small online
    database (Supabase like car-tracker; NFC link = secret key per person, no login), gift box opening -> message -> game, then (4) monthly
    gifts, seasonal themes, family trophy. Aim: 1-3 + gift box by Christmas.
