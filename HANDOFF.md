@@ -22,7 +22,7 @@
   (Tower ~/snowball, docker, 127.0.0.1:8797, via `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
   Live check: private/shots/live.py (blocks saving). Real family data is in that server now: don't test with writes. Waiting for Jacob's testing.
   No passwords: anyone with the link can play as anyone (Jacob told). Balance (bot, 24 games): ice fort buried 2 in 3, wood ~1 in 5, starter ~3 in 4. BOSSHP in game.js.
-  Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: yellow oval under picked person, point-blank shots, box-grid builder, Defend.
+  Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.
 
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
   private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Mom PRINTED 12-22. Max sent to Puppy

@@ -297,7 +297,7 @@ const flakes=Array.from({length:55},()=>({x:Math.random(),y:Math.random(),r:rnd(
 // things standing behind the fort: [picture, x, height]
 const FAR=[['far-treePineSnow',-330,210],['far-houseAlt2',-215,120],['far-xmas0',-110,150],['far-treePineSnow',-20,240],['far-treePineFrozen',70,170],['far-houseAlt1',215,135],['far-treePineSnow',315,190],['far-treePineFrozen',385,130],['far-houseSmallAlt1',470,62],['far-treePineSnow',560,220],['far-treePineSnow',640,150],['far-house1',750,130],['far-xmas1',850,170],['far-treePineFrozen',930,220],['far-treePineSnow',1010,170],['far-houseAlt2',1130,125],['far-treePineSnow',1240,230],['far-treePineSnow',1330,160]];
 // things on the snow in front: [picture, x, y, height]
-const NEAR=[['pine',-150,150,210],['bush',330,70,34],['bush',360,76,24],['pine',900,190,170],['xmas1',985,215,190],['bush',610,120,36],['pine',1180,140,220],['bush',60,200,40],['pine',-10,330,190],['bush',760,300,44]];
+const NEAR=[['pine',-150,150,210],['bush',330,70,34],['bush',360,76,24],['pine',900,190,170],['xmas1',985,215,190],['bush',610,120,36],['bush',60,200,40],['pine',-10,330,190],['bush',760,300,44]];
 function bank(y,amp,len,ph,col){c.fillStyle=col;c.beginPath();c.moveTo(-1500,2600);for(let x=-1500;x<=3600;x+=25)c.lineTo(x,y+Math.sin(x/len+ph)*amp+Math.sin(x/len*2.3+ph)*amp*.35);c.lineTo(3600,2600);c.fill()}
 function drawBlock(o){
   const{w,h}=o,hurt=1-o.hp/o.max,r=w/h,k=r<.6?'v':r>3?'h':r>1.18?'b':'q';c.save();c.translate(o.position.x,o.position.y);c.rotate(o.angle);
@@ -340,7 +340,7 @@ function draw(){
   const world=p=>c.setTransform(z*p,0,0,z*p,CW/2-(p<1?(cam.x-BASE)*z*.6+BASE*z*p:cam.x*z)+sx,gy);
   world(.8);bank(-24,9,150,2,'#d3e8f6');for(const o of[0,1660])for(const[n,x,h]of FAR)stand(c,n,x+o,-12,h);
   world(1);bank(0,1.6,60,0,'#f7fcff');bank(74,14,170,1,'#e6f3fb');bank(205,20,210,3,'#d6eaf6');
-  for(const o of[0,1330])for(const[n,x,y,h]of NEAR)if(!o||h<50||Math.abs(x+o-FX)>330)stand(c,n,x+o,y,h);
+  for(const o of[0,1330])for(const[n,x,y,h]of NEAR)if((h<50||state!=='build')&&(!o||h<50||Math.abs(x+o-FX)>330))stand(c,n,x+o,y,h);
   if(state==='home'||state==='build'){flag(me);state==='build'?drawBuild():drawFort()}
   else if(state!=='menu'&&state!=='gift'){
     flag(own);

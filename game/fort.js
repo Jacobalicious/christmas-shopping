@@ -125,11 +125,16 @@ function settled(){
 }
 // leave the builder: let everything fall first, then save
 function leaveBuild(){press=null;if(fl)letFall();for(let i=0;i<1500&&(i<30||restless());i++)Engine.update(eng,1000/120);settled();for(let i=0;i<600&&awake&&restless();i++)Engine.update(eng,1000/120);awake=0;fresh();keep()}
+// example snowballs keep flying in from the side the attackers stand on, and burst on the first thing they meet
+function incoming(){
+  const t=(time%2.6)/1.1;if(t>1.25)return;const o=objs.filter(o=>o.p).sort((a,b)=>a.bounds.min.x-b.bounds.min.x)[0];if(!o)return;
+  const x1=o.bounds.min.x-8,y1=Math.min(-20,o.position.y),x0=Math.min(FX-620,x1-300),y0=-250,q=k=>[x0+(x1-x0)*k,y0+(y1-y0)*k-420*k*(1-k)];
+  if(t<1){for(let i=1;i<7;i++){const k=t-i*.045;if(k<0)break;const[x,y]=q(k);c.globalAlpha=.75-i*.1;c.fillStyle='#fff';c.beginPath();c.arc(x,y,8-i*.8,0,TAU);c.fill()}c.globalAlpha=1;snowball(...q(t),17,'ball',t*8,0)}
+  else{const k=(t-1)*4;c.globalAlpha=1-k;c.fillStyle='#fff';for(let i=0;i<9;i++){const a=i*.7+1.2;c.beginPath();c.arc(x1+Math.cos(a)*55*k,y1+Math.sin(a)*55*k,9*(1-k)+2,0,TAU);c.fill()}c.globalAlpha=1}
+}
 function drawBuild(){
-  // the side the snowballs come from
-  c.save();c.translate(FX-430,-150+Math.sin(time*3)*4);label('Snowballs',26,'#fff');c.translate(0,30);label('come from here',20,'#fff');c.translate(0,34);c.translate(Math.sin(time*4)*8,0);
-  for(const[col,w]of[[INK,17],['#ffd23e',9]]){c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(-44,0);c.lineTo(44,0);c.moveTo(24,-18);c.lineTo(44,0);c.lineTo(24,18);c.stroke()}c.restore();
   for(const o of[...objs].filter(o=>o.p).sort((a,b)=>man(a)-man(b)))drawObj(o);
+  incoming();
   if(!fl)return;const w=SHAPE[fl.k];
   const outline=(y,g)=>{c.save();c.translate(FX+fl.x,y);c.rotate(fl.a);rr(c,-w[0]/2-g,-w[1]/2-g,w[0]+2*g,w[1]+2*g,8);c.stroke();c.restore()};
   if(fl.drag&&!(press&&overTray(press))){c.save();c.setLineDash([11,8]);c.lineWidth=4;c.strokeStyle='#fff';outline(landY(fl),0);c.restore()}
