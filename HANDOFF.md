@@ -12,46 +12,44 @@
 - NFC base style settled: 'lip' (pause when hole is ~1/4 roofed). Slot+plug rejected (tag could fall out).
 - Snowball Clash (game/) full loop, LIVE https://jacobalicious.github.io/christmas-shopping/game/#ben (Pages serves master; push = update).
   #name in the link = who you are (NFC tag); no name = pick. Save per person: localStorage snowclash-<name>.
-  Story -> build own fort -> attack 8 rivals (easy/medium/hard) -> cookies -> upgrades -> beaten rival attacks YOUR fort ("Defend!", computer-aimed).
+  Story -> build own fort -> attack 8 rivals (easy/medium/hard) -> XP -> presents (upgrades) -> beaten rival attacks YOUR fort ("Defend!", computer-aimed).
   Always sideways (upright phone: page is turned 90deg, pt() maps touches). Fort far away: swipe / "See the fort", pulling zooms out to show both.
   Files: game.js = throwing, forts, camera, HUD; fort.js = home, builder, upgrades, rival aim. `python tools/build_game.py` packs private/snowball-clash.html.
 
 ## In progress
-- PROPOSED 12-22, NOT STARTED, waiting for Jacob's yes: he said "maybe we say screw the cookies", more play = XP = a gambling-box thing that gives an upgrade.
-  Plan offered to him: remove cookies everywhere (nothing to protect but yourself, no prices, no shop); XP every game (some for losing, more for win/stars), bar on home;
-  full bar = a present: tap, shakes, bursts, random upgrade (stronger snowball, extra room/wall, wood/brick for a box; common/rare/super rare, no duds);
-  first present after game 1, then about every 2 games; attack stars = bury them, smash snowmen, a throw left over; saved cookies become a few presents.
-  Touches fort.js (jar item, guide(), shop(), selUI() prices, defend rule), game.js (jar/loot/finish/defended/goalUI), index.html (purse, cards). No half-finished code.
+- XP + presents BUILT and pushed 12-22 (cookies and shop are gone, don't bring back). Waiting for Jacob's test.
+  XP every game -> bar -> present (first after game 1, then 150 XP, ~2 games) -> tap 3x -> random upgrade. All in fort.js "XP and presents":
+  need() = XP per present, RARE = odds 60/30/10, prizes() = what can be inside (never a dud; ~25 presents until everything is maxed).
+  save.mats = wood/brick to put on a box (comes back when taken away), save.extra = extra rooms/walls/snowmen. oldSave() converts old saves.
+  Attack stars: buried, all snowmen, buried with a throw left. Defend is lost only if you are buried.
 - Snowball Clash: Jacob's first phone test (12-22): flag looked wrong, not clear the cookies need protecting, builder awful.
   All three redone and pushed 12-22, waiting on his retest. New builder = grid of 4x3 boxes: pick Room / Wall / Snowman, tap a glowing box;
-  drag you / cookies / snowmen between boxes; tap a box = stronger / take away; checklist on the left. Loose posts + planks REJECTED, don't bring back.
-  Fort data: save.fort = [{k,c,r,m}] (see top of fort.js), pieces() turns it into real blocks. Defend is lost if you are buried OR all cookies are smashed.
+  drag you / snowmen between boxes; tap a box = stronger / take away; checklist on the left. Loose posts + planks REJECTED, don't bring back.
+  Fort data: save.fort = [{k,c,r,m}] (see top of fort.js), pieces() turns it into real blocks.
   Online family attacks: asked if next, no answer yet. Unanswered: throw feel, difficulty, sound, what Jacob should look like (pink beanie + purple hoodie = guess).
-  Win rates: ready-made ice fort holds ~1 in 3, wood mostly, brick nearly always.
-  Tuning: DX (distance), POWER, bossHp in load(), OWNJAR (cookie strength), MAT (block strength), MCOST/TCOST/FCOST prices and plan() rival aim in fort.js.
+  Win rates 12-22: ready-made ice fort holds 3 in 10 (easy rival) / 1 in 10 (hard), wood ~3 in 4, brick nearly always.
+  Tuning: DX (distance), POWER, bossHp in load(), MAT (block strength), plan() rival aim in fort.js.
   Art = game/art.js from tools/make_art.py (sources private/assets-research/x-*). Never hand-draw art, no gradients/glow. Disliked: yellow oval under picked person, point-blank shots.
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
-  private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Sliced 12-22 in two open
-  Studio windows (P1S, white, walls 4, tree build-plate-only, pause layer 15 = 3.00mm; Mom 1h18m 25g, Max 1h10m 22g). Waiting for
-  Jacob to Send to Puppy. Mom's overhang warning = most likely chin + cap brim, same as Ben's shape.
+  private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Mom PRINTED 12-22. Max sent to Puppy
+  12-22 (done ~13:13, pauses at layer 15 for the NFC tag).
 - Jaden LIP (private/jaden-nfc-70mm-lip.3mf) was sliced in Studio on 12-21 (P1S, white PLA, walls 4, tree build-plate-only, pause layer 15
   = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-000. If Jacob says yes: build the XP + presents change above (replaces cookies and shop), test with b2.py/b3.py/bot2.py (they check cookies, update them), show pictures, push.
 00. Fix whatever Jacob reports from retesting the new tap-to-build fort (feel of dragging, distance, difficulty, sound). Then:
 0. Snowball Clash, agreed order: (3) real family raids + revenge/replay via small online
    database (Supabase like car-tracker; NFC link = secret key per person, no login), gift box opening -> message -> game, then (4) monthly
    gifts, seasonal themes, family trophy. Aim: 1-3 + gift box by Christmas.
-1. Mom/Max: Jacob sends each to Puppy. If Studio was closed, redo the slice in the GUI (settings above; pause isn't saved in the files).
+1. Max: check the print came out.
 2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 3. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
 4. Gift messages (card.html CARDS, to be merged into the game's gift box opening); NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
 - itch.io free downloads work by curl (csrf_token POST to <page>/file/<upload_id>?source=game_download); kenney.nl pages gave no zip link, OpenGameArt has the same packs.
-- Game tests (git-ignored): private/shots/b2.py (builder + defend by touch, random forts stand still, makes n-sheet-*.png), b3.py (old saves, home, raid), bot2.py [defend] (win rates + forts stand still). flow/play/looks/bot.py are for old versions. Beams must not overlap or forts tip.
+- Game tests (git-ignored): private/shots/b2.py (builder + defend by touch, random forts stand still, makes n-sheet-*.png), b3.py (old saves, home, raid), x1.py (XP, presents), x2.py (present on phone + desktop), bot2.py [defend] (win rates + forts stand still). flow/play/looks/bot.py are for old versions. Beams must not overlap or forts tip.
 - Jacob wants an Angry Birds feel (NOT top-down), as addictive and good-looking as possible. Never use Jacob's pink-shark figure in the game. No real photos online.
 - Jacob's taste for figurines: NO teeth in smiles (scary), not too realistic, no props/backpacks, big head chunky simple chibi. Likeness matters:
   Ben's winner came from a "3D caricature keeping real face structure" prompt, then img2img "cuter, fix smile, chibi head ~40%".

@@ -14,7 +14,7 @@ const DX=820,FX=610+DX,BASE=430; // how far the fort is moved away, its middle, 
 // ---------- save ----------
 let save,me='jacob';
 // every person has their own save on the phone
-function fetchSave(){save={cookies:60,stars:{},ammo:[0,0,0,0],size:0,fort:START(),built:0,revenge:null,thrown:0};try{Object.assign(save,JSON.parse(localStorage['snowclash-'+me]||'{}'))}catch{}oldFort()}
+function fetchSave(){save={xp:0,won:0,gifts:0,opened:0,stars:{},ammo:[0,0,0,0],extra:{room:0,wall:0,guard:0},mats:{wood:0,brick:0},fort:START(),built:0,revenge:null,thrown:0};try{Object.assign(save,JSON.parse(localStorage['snowclash-'+me]||'{}'))}catch{}oldSave()}
 const keep=()=>{try{localStorage['snowclash-'+me]=JSON.stringify(save)}catch{}};
 
 // ---------- sound (all made in code) ----------
@@ -58,35 +58,34 @@ function block(x,y,w,h,m){const b=Bodies.rectangle(x,y,w,h,{density:MAT[m].d,fri
 // pillar standing on base y, beam lying on base y
 const P=(x,b,h,m)=>block(x,b-h/2,26,h,m), B=(x,b,w,m)=>block(x,b-12,w,24,m);
 function guard(x,b){return add(Object.assign(Bodies.rectangle(x,b-34,48,68,{density:.0011,friction:.8,chamfer:{radius:16}}),{kind:'guard',hp:11,max:11,hit:0,ph:Math.random()*9}))}
-function jar(x,b){return add(Object.assign(Bodies.rectangle(x,b-22,38,44,{density:.0009,friction:.8,chamfer:{radius:8}}),{kind:'jar',hp:7,max:7}))}
 function boss(x,b){return add(Object.assign(Bodies.rectangle(x,b-60,66,120,{density:.0009,friction:.9,chamfer:{radius:20}}),{kind:'boss',hp:bossHp,max:bossHp,hit:0,face:0}))}
-let bossHp=17;
+let bossHp=17,spare=0; // spare = throws left at the moment they were buried
 const FORTS=[
   ()=>{ // tall tower
-    P(480,0,120,'wood');P(610,0,120,'brick');P(740,0,120,'wood');B(538,-120,142,'wood');B(682,-120,142,'wood');guard(545,0);jar(676,0);
-    P(520,-144,130,'ice');P(700,-144,130,'ice');B(610,-274,230,'wood');jar(560,-144);guard(655,-144);boss(610,-298)},
+    P(480,0,120,'wood');P(610,0,120,'brick');P(740,0,120,'wood');B(538,-120,142,'wood');B(682,-120,142,'wood');guard(545,0);
+    P(520,-144,130,'ice');P(700,-144,130,'ice');B(610,-274,230,'wood');guard(655,-144);boss(610,-298)},
   ()=>{ // wall in front, boss tucked behind
     for(let i=0;i<4;i++)block(440,-24-i*48,62,48,i%2?'ice':'brick');
     P(540,0,140,'wood');P(715,0,140,'wood');B(628,-140,220,'wood');boss(628,0);
-    P(560,-164,80,'ice');P(695,-164,80,'ice');B(628,-244,180,'ice');guard(628,-164);jar(590,-268);jar(666,-268)},
+    P(560,-164,80,'ice');P(695,-164,80,'ice');B(628,-244,180,'ice');guard(628,-164);},
   ()=>{ // twin towers with a bridge
-    P(450,0,110,'brick');P(530,0,110,'wood');B(490,-110,120,'wood');P(460,-134,95,'ice');P(520,-134,95,'ice');B(490,-229,110,'wood');guard(490,-253);jar(490,0);
-    P(690,0,110,'wood');P(770,0,110,'brick');B(730,-110,120,'wood');P(700,-134,95,'ice');P(760,-134,95,'ice');B(730,-229,110,'wood');jar(730,-253);guard(730,0);
+    P(450,0,110,'brick');P(530,0,110,'wood');B(490,-110,120,'wood');P(460,-134,95,'ice');P(520,-134,95,'ice');B(490,-229,110,'wood');guard(490,-253);
+    P(690,0,110,'wood');P(770,0,110,'brick');B(730,-110,120,'wood');P(700,-134,95,'ice');P(760,-134,95,'ice');B(730,-229,110,'wood');guard(730,0);
     block(610,-50,110,100,'brick');boss(610,-100)},
   ()=>{ // ice palace
-    P(470,0,130,'ice');P(560,0,130,'ice');P(660,0,130,'ice');P(750,0,130,'ice');B(515,-130,120,'ice');B(705,-130,120,'ice');B(610,-154,250,'wood');jar(515,0);jar(705,0);guard(610,0);
+    P(470,0,130,'ice');P(560,0,130,'ice');P(660,0,130,'ice');P(750,0,130,'ice');B(515,-130,120,'ice');B(705,-130,120,'ice');B(610,-154,250,'wood');guard(610,0);
     P(533,-178,140,'brick');P(687,-178,140,'brick');B(610,-318,190,'wood');boss(610,-178);guard(610,-342)},
   ()=>{ // snow pyramid
     [517,579,641,703].forEach((x,i)=>block(x,-24,60,48,i%3?'wood':'brick'));[548,610,672].forEach((x,i)=>block(x,-72,60,48,i%2?'brick':'ice'));[579,641].forEach(x=>block(x,-120,60,48,'ice'));boss(610,-144);
-    guard(440,0);guard(780,0);jar(400,0);jar(745+80,0)},
+    guard(440,0);guard(780,0);},
   ()=>{ // the bunker
     for(let i=0;i<3;i++)block(450,-24-i*48,62,48,i?'ice':'brick');P(530,0,140,'brick');P(560,0,140,'ice');P(660,0,140,'ice');P(690,0,140,'brick');B(610,-140,220,'wood');boss(610,0);
-    guard(545,-164);guard(675,-164);jar(610,-164);jar(760,0)},
+    guard(545,-164);guard(675,-164);},
   ()=>{ // skyscraper
-    for(let i=0;i<3;i++){const b=-i*154;P(555,b,130,i===1?'wood':'ice');P(665,b,130,i===1?'wood':'ice');B(610,b-130,160,'wood')}boss(610,-154);jar(610,0);jar(610,-308);guard(610,-462);guard(470,0)},
+    for(let i=0;i<3;i++){const b=-i*154;P(555,b,130,i===1?'wood':'ice');P(665,b,130,i===1?'wood':'ice');B(610,b-130,160,'wood')}boss(610,-154);guard(610,-462);guard(470,0)},
   ()=>{ // castle
     for(let i=0;i<4;i++){block(445,-24-i*48,62,48,i%2?'wood':'brick');block(775,-24-i*48,62,48,i%2?'wood':'brick')}guard(445,-192);guard(775,-192);
-    P(545,0,120,'brick');P(675,0,120,'brick');B(610,-120,190,'wood');jar(610,0);P(560,-144,130,'ice');P(660,-144,130,'ice');B(610,-274,170,'wood');boss(610,-144);jar(610,-298)},
+    P(545,0,120,'brick');P(675,0,120,'brick');B(610,-120,190,'wood');P(560,-144,130,'ice');P(660,-144,130,'ice');B(610,-274,170,'wood');boss(610,-144);},
 ];
 let totals={},top0=300;
 // zoom that keeps the whole fort below the signs at the top
@@ -100,7 +99,7 @@ function load(){
   for(const o of objs)Body.translate(o,{x:DX,y:0});
   armed=false;Events.on(eng,'collisionStart',hits);for(let i=0;i<150;i++)Engine.update(eng,1000/120);
   armed=true;used=[];sel=0;loot=shown=0;combo=0;pull={x:0,y:0};drag=null;bubble=null;ending=0;slow=1;state='intro';intro=0;calm=0;
-  top0=Math.max(...objs.map(o=>-o.bounds.min.y+(o.kind==='boss'?50:0)));totals={guard:count('guard'),jar:count('jar')};$('sign').textContent=mode==='raid'?`Bury ${FAMILY[foe].name} in snow!`:`${FAMILY[foe].name} is after your cookies!`;$('sign').classList.add('on');$('hint').textContent='';ui();
+  top0=Math.max(...objs.map(o=>-o.bounds.min.y+(o.kind==='boss'?50:0)));spare=0;totals={guard:count('guard'),block:count('block')};$('sign').textContent=mode==='raid'?`Bury ${FAMILY[foe].name} in snow!`:`${FAMILY[foe].name} wants to bury you!`;$('sign').classList.add('on');$('hint').textContent='';ui();
 }
 function hits(ev){
   if(!armed)return;
@@ -136,9 +135,8 @@ function die(o){
     for(let i=0;i<13;i++)parts.push({x:x+rnd(-.5,.5)*o.w,y:y+rnd(-.5,.5)*o.h,vx:o.velocity.x*.5+rnd(-4,4),vy:o.velocity.y*.4+rnd(-6,1),r:rnd(6,14),a:rnd(0,6),s:rnd(-.3,.3),l:1,d:rnd(.9,1.7),sq:o.m+'-bit'+(1+i%3)});
     puff(x,y,5,'#fff',3);sfx[o.m==='ice'?'ice':o.m==='wood'?'wood':'snow']();shake=Math.max(shake,5);
   }else if(o.kind==='guard'){puff(x,y,26,'#fff',7);sfx.snow();gain(10,x,y)}
-  else if(o.kind==='jar'){puff(x,y,8,'#bfe9ff',5);sfx.ice();gain(25,x,y)}
   else if(o.kind==='boss'){
-    sfx.boom();sfx.yelp();buzz([60,40,140]);slow=.18;slowT=.85;shake=22;puff(x,y,60,'#fff',11);gain(50,x,y);txt(x,y-110,'SNOWED!','#fff',54);
+    spare=THROWS.length-used.filter(Boolean).length;sfx.boom();sfx.yelp();buzz([60,40,140]);slow=.18;slowT=.85;shake=22;puff(x,y,60,'#fff',11);gain(50,x,y);txt(x,y-110,'SNOWED!','#fff',54);
     // buried in a snowball
     const q=add(Object.assign(Bodies.circle(x,y+8,44,{density:.0008,friction:.9,frictionAir:.01}),{kind:'buried'}));Body.setVelocity(q,o.velocity);camGoal={x,y,t:1.1};
   }
@@ -173,41 +171,46 @@ function step(){
   for(const s of shots){if(s.keep){Body.setVelocity(s,s.keep);s.keep=null}}
   let dead=objs.filter(o=>o.dead);if(dead.length){objs=objs.filter(o=>!o.dead);dead.forEach(die)}
 }
+const tick=(ok,s)=>`<img src="${ART[ok?'star':'nostar'].s}"> ${s}`;
 function finish(){
   if(state==='end')return;state='end';
-  const bossDown=!objs.some(o=>o.kind==='boss');if(mode==='defend')return defended(bossDown||!count('jar'),bossDown);const g=!objs.some(o=>o.kind==='guard'),j=!objs.some(o=>o.kind==='jar');
-  const left=THROWS.length-used.filter(Boolean).length,bonus=bossDown?left*20:0,st=bossDown?1+g+j:0;loot+=bonus;
-  save.cookies+=Math.round(loot);const had=rivals().every(k=>save.stars[k]);save.stars[foe]=Math.max(save.stars[foe]||0,st);if(bossDown)save.revenge=foe;keep();const champ=!had&&rivals().every(k=>save.stars[k]);
-  $('etitle').textContent=champ?'You buried everyone! CHAMPION!':bossDown?['','Got \'em!','Great raid!','PERFECT RAID!'][st]:`${FAMILY[foe].name} survived!`;
-  const tick=(ok,s)=>`<img src="${ART[ok?'star':'nostar'].s}"> ${s}`;$('goals').innerHTML=[tick(bossDown,`Bury ${FAMILY[foe].name} in snow`),tick(g,'Smash every snowman'),tick(j,'Grab every cookie')].join('<br>')+(bonus?`<br>${left} throw${left>1?'s':''} left: +${bonus}`:'');
-  $('stars').innerHTML=`<i><img src="${ART.star.s}"></i>`.repeat(3);$('again').textContent=bossDown&&st===3?'Raid again':bossDown?'Go for 3 stars':'Try again';$('again').onclick=()=>start('raid');$('next').textContent='Carry on';$('next').onclick=home;
-  reward(st,bossDown);
+  const down=!objs.some(o=>o.kind==='boss');if(mode==='defend')return defended(down);
+  const g=!count('guard'),st=down?1+g+(spare>0):0;loot+=PLAYED+(down?spare*10:0);
+  const had=rivals().every(k=>save.stars[k]);save.stars[foe]=Math.max(save.stars[foe]||0,st);if(down)save.revenge=foe;const champ=!had&&rivals().every(k=>save.stars[k]);
+  $('etitle').textContent=champ?'You buried everyone! CHAMPION!':down?['','Got \'em!','Great attack!','PERFECT!'][st]:`${FAMILY[foe].name} survived!`;
+  $('goals').innerHTML=[tick(down,`Bury ${FAMILY[foe].name} in snow`),tick(g,'Smash every snowman'),tick(down&&spare>0,'Bury them with a throw left')].join('<br>');
+  $('again').textContent=st===3?'Attack again':down?'Go for 3 stars':'Try again';$('again').onclick=()=>start('raid');
+  reward(st,down);
 }
-function defended(lost,me_){
-  const j=count('jar'),g=count('guard');loot=lost?15:30+j*20;save.cookies+=loot;save.revenge=null;keep();
-  $('etitle').textContent=lost?`${FAMILY[foe].name} got ${me_?'you':'your cookies'}!`:'Your fort held!';
-  $('goals').innerHTML=lost?'Move things around, or make<br>the boxes that broke stronger.':`${FAMILY[foe].name} went home cold.<br>Cookies kept safe: ${j} of ${totals.jar}`;
-  $('stars').innerHTML=lost?'':`<i><img src="${ART.star.s}"></i>`.repeat(3);$('again').textContent='Fix my fort';$('again').onclick=build;$('next').textContent='Carry on';$('next').onclick=home;
-  reward(lost?0:1+(j>0)+(j===totals.jar),!lost);
+function defended(lost){
+  const b=objs.find(o=>o.kind==='boss'),clean=!!b&&!b.hit,half=count('block')>=totals.block/2;loot=lost?PLAYED:80;save.revenge=null;
+  $('etitle').textContent=lost?`${FAMILY[foe].name} buried you!`:'Your fort held!';
+  $('goals').innerHTML=lost?'Move things around, or make<br>the boxes that broke stronger.':[tick(1,'You are safe'),tick(clean,'Not one hit on you'),tick(half,'Half your fort still stands')].join('<br>');
+  $('again').textContent='Fix my fort';$('again').onclick=build;reward(lost?0:1+clean+half,!lost);
 }
 function reward(st,good){
-  $('loot').textContent='';$('end').classList.add('on');$('sign').classList.remove('on');ui();good?sfx.win():sfx.lose();
+  const x0=save.xp,w0=save.won,n=Math.round(loot),got=addXp(n);keep();
+  $('stars').innerHTML=mode==='defend'&&!good?'':`<i><img src="${ART.star.s}"></i>`.repeat(3);$('next').textContent=save.gifts?'Open present!':'Carry on';$('next').onclick=save.gifts?gift:home;
+  $('loot').innerHTML='&nbsp;';$('xbar').innerHTML=barHTML(x0,w0);$('end').classList.add('on');$('sign').classList.remove('on');ui();good?sfx.win():sfx.lose();
   [...$('stars').children].forEach((e,i)=>{if(i<st)setTimeout(()=>{e.className='y';sfx.star(i);buzz(30)},450+i*380)});
-  const tot=Math.round(loot),t0=performance.now()+500;(function up(){if(state!=='end')return;const k=clamp((performance.now()-t0)/900,0,1);$('loot').innerHTML=COOKIE+Math.round(tot*k);if(k<1){if(k>0&&lim('cnt',60))sfx.coin(k*16);requestAnimationFrame(up)}})();
+  const t0=performance.now()+500;let seen=w0;(function up(){if(state!=='end')return;const k=clamp((performance.now()-t0)/1100,0,1);let x=x0+n*k,w=w0;while(got&&x>=need(w)&&w<w0+got){x-=need(w);w++}
+    $('loot').textContent=`+${Math.round(n*k)} XP`;$('xbar').innerHTML=barHTML(x,w);if(w>seen){seen=w;sfx.win();buzz([30,30,80]);$('xbar').classList.add('got')}
+    if(k<1){if(k>0&&lim('cnt',60))sfx.coin(k*16);requestAnimationFrame(up)}})();$('xbar').classList.remove('got');
 }
 
 // ---------- update ----------
 function update(dt){
   time+=dt;if(slowT>0){slowT-=dt;if(slowT<=0)slow=1}
   shake*=Math.pow(.004,dt);heroJump=Math.max(0,heroJump-dt*1.6);if(bubble&&(bubble.t-=dt)<0)bubble=null;
-  if(state==='menu'||state==='home'||state==='shop'||state==='build'){shakeT-=dt;if(state==='build'&&noteT&&time>noteT){noteT=0;guide()}const z=state==='build'?buildZ():1,x=state==='build'?FX:state==='home'?(save.revenge?FX-60:FX-210):BASE,k=1-Math.pow(.01,dt);cam.x+=(x-cam.x)*k;cam.z+=(z-cam.z)*k;cam.y+=(restY(z)-cam.y)*k;return}
-  if(mode==='defend')aiStep();
-  acc+=dt*slow;let n=0;while(acc>1/120&&n++<8){step();acc-=1/120}if(n>8)acc=0;
   const ds=dt*slow*60;
   for(const p of parts){p.x+=p.vx*ds;p.y+=p.vy*ds;p.vy+=(p.sq?.3:.06)*ds;p.vx*=Math.pow(.97,ds);p.l-=dt*slow*p.d;if(p.sq){p.a+=p.s*ds;if(p.y>-3){p.y=-3;p.vy*=-.35;p.vx*=.7}}}
-  parts=parts.filter(p=>p.l>0);for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<(p.ring?.4:1.1));
+  parts=parts.filter(p=>p.l>0);
+  if(['menu','home','gift','build'].includes(state)){shakeT-=dt;if(state==='build'&&noteT&&time>noteT){noteT=0;guide()}const z=state==='build'?buildZ():1,x=state==='build'?FX:state==='home'?(save.revenge?FX-60:FX-210):BASE,k=1-Math.pow(.01,dt);cam.x+=(x-cam.x)*k;cam.z+=(z-cam.z)*k;cam.y+=(restY(z)-cam.y)*k;return}
+  if(mode==='defend')aiStep();
+  acc+=dt*slow;let n=0;while(acc>1/120&&n++<8){step();acc-=1/120}if(n>8)acc=0;
+  for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<(p.ring?.4:1.1));
   for(const o of objs)if(o.face>0)o.face-=dt;
-  for(const f of fly){f.t+=dt;if(f.t<0)continue;if(f.t<.35){f.x+=f.vx*dt*60;f.y+=f.vy*dt*60;f.vy+=.5*dt*60}else{const j=toWorld(W-60,34),k=Math.min(1,(f.t-.35)*3.2*dt*8+dt*4);f.x+=(j.x-f.x)*k;f.y+=(j.y-f.y)*k;if(f.t>.95){f.done=1;shown+=f.v;sfx.coin(shown/6);const e=$('jar');e.innerHTML=COOKIE+Math.round(Math.min(shown,loot));e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}}
+  for(const f of fly){f.t+=dt;if(f.t<0)continue;if(f.t<.35){f.x+=f.vx*dt*60;f.y+=f.vy*dt*60;f.vy+=.5*dt*60}else{const j=toWorld(W-60,34),k=Math.min(1,(f.t-.35)*3.2*dt*8+dt*4);f.x+=(j.x-f.x)*k;f.y+=(j.y-f.y)*k;if(f.t>.95){f.done=1;shown+=f.v;sfx.coin(shown/6);const e=$('jar');e.innerHTML=XP(Math.min(shown,loot));e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}}
   fly=fly.filter(f=>!f.done);
   if(state==='intro'){intro+=dt;if(intro>3)begin()}
   for(const s of shots){if(s.fuse&&(s.fuse-=dt*slow)<=0)boom(s);if(!s.landed&&lim('tr',22))trail.push({x:s.position.x,y:s.position.y,r:s.r*.32});
@@ -215,8 +218,8 @@ function update(dt){
   shots=shots.filter(s=>!s.rm);
   if(state==='fly'){
     flightT+=dt;const moving=objs.some(o=>o.speed>.9&&o.position.x<FX+700);calm=moving||shots.some(s=>!s.landed)||slowT>0?0:calm+dt;
-    if(calm>.8||flightT>9){const b=objs.some(o=>o.kind==='boss'),rest=objs.some(o=>o.kind==='guard'||o.kind==='jar'),left=THROWS.findIndex((_,i)=>!used[i]);
-      if(left<0||(!b&&(!rest||mode==='defend'))||(mode==='defend'&&!objs.some(o=>o.kind==='jar'))){ending+=dt;if(ending>.55)finish()}else{sel=left;state='aim';armT=0;hint();ui();if(!b)$('hint').textContent='Buried! Now get the rest for more stars.'}}
+    if(calm>.8||flightT>9){const b=objs.some(o=>o.kind==='boss'),rest=objs.some(o=>o.kind==='guard'),left=THROWS.findIndex((_,i)=>!used[i]);
+      if(left<0||(!b&&(!rest||mode==='defend'))){ending+=dt;if(ending>.55)finish()}else{sel=left;state='aim';armT=0;hint();ui();if(!b)$('hint').textContent='Buried! Now smash the snowmen for another star.'}}
   }
   armT+=dt;
   // camera
@@ -236,7 +239,7 @@ const toWorld=(x,y)=>({x:(x-W/2)/(S*cam.z)+cam.x,y:(y-H/2)/(S*cam.z)+cam.y});
 function hint(){$('hint').textContent=mode==='defend'?'Hold on!':used.some(Boolean)?'':'Grab the snowball, pull back, let go! Swipe to look around.'}
 
 // ---------- drawing (flat pictures only: no gradients, no glow) ----------
-const COOKIE=`<img src="${ART.cookie.s}"> `,INK='#5b3a1c',CREAM='#fff3dc';
+const GIFT=`<img src="${ART.gift.s}"> `,XP=n=>`${GIFT}${Math.round(n)} XP`,INK='#5b3a1c',CREAM='#fff3dc';
 const flakes=Array.from({length:55},()=>({x:Math.random(),y:Math.random(),r:rnd(1.2,3.6),s:rnd(.02,.06),p:rnd(0,6)}));
 // things standing behind the fort: [picture, x, height]
 const FAR=[['far-treePineSnow',-330,210],['far-houseAlt2',-215,120],['far-xmas0',-110,150],['far-treePineSnow',-20,240],['far-treePineFrozen',70,170],['far-houseAlt1',215,135],['far-treePineSnow',315,190],['far-treePineFrozen',385,130],['far-houseSmallAlt1',470,62],['far-treePineSnow',560,220],['far-treePineSnow',640,150],['far-house1',750,130],['far-xmas1',850,170],['far-treePineFrozen',930,220],['far-treePineSnow',1010,170],['far-houseAlt2',1130,125],['far-treePineSnow',1240,230],['far-treePineSnow',1330,160]];
@@ -255,7 +258,6 @@ function drawObj(o){
   if(o.kind==='block')return drawBlock(o);
   c.save();c.translate(o.position.x,o.position.y);c.rotate(o.angle);
   if(o.kind==='guard'){const k=1+Math.sin(time*3+o.ph)*.02+(o.face>0?.08:0);c.translate(0,35);c.scale(2-k,k);c.drawImage(IMG.snowman,-37,-73,74,74)}
-  if(o.kind==='jar')c.drawImage(IMG.cookie,-23,-23,46,46);
   if(o.kind==='boss'){c.translate(0,60);const s=Math.sin(time*4)*.018;c.scale(.93*(1-s),.93*(1+s));drawChibi(c,own,{mood:o.face>.2||(state==='fly'&&calm===0)?'ouch':o.hit?'angry':'happy',snow:o.hit,blink:time%3.4<.12,t:time})}
   if(o.kind==='buried'){c.rotate(-o.angle);c.translate(0,44);c.save();c.translate(0,-10);drawChibi(c,own,{mood:'dizzy',snow:3});c.restore();blob(c,0,-22,36)}
   c.restore();
@@ -269,7 +271,6 @@ function target(){
   const o=objs.find(o=>o.kind==='boss');if(!o||state==='end')return;const x=o.position.x,y=o.position.y-92+Math.sin(time*4)*4,w=74;
   c.fillStyle=INK;rr(c,x-w/2-3,y-3,w+6,15,7);c.fill();c.fillStyle='#e8503f';rr(c,x-w/2,y,Math.max(9,w*clamp(o.hp/o.max,0,1)),9,4);c.fill();
   c.save();c.translate(x,y-12);label(mode==='defend'?'You':FAMILY[own].name,24,'#ffd23e');c.restore();
-  const j=mode==='defend'&&objs.filter(o=>o.kind==='jar').sort((a,b)=>a.position.y-b.position.y)[0];if(j){c.save();c.translate(j.position.x,j.position.y-34+Math.sin(time*4)*4);label('Cookies',22,'#ffd23e');c.restore()}
 }
 function label(s,z,col){c.font=`${z}px Lucky`;c.textAlign='center';c.lineJoin='round';c.lineWidth=z*.28;c.strokeStyle=INK;c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0)}
 function flag(id){
@@ -288,7 +289,7 @@ function draw(){
   world(1);bank(0,1.6,60,0,'#f7fcff');bank(74,14,170,1,'#e6f3fb');bank(205,20,210,3,'#d6eaf6');
   for(const o of[0,1330])for(const[n,x,y,h]of NEAR)if(!o||h<50||Math.abs(x+o-FX)>330)stand(c,n,x+o,y,h);
   if(state==='home'||state==='build'){flag(me);drawFort()}
-  else if(state!=='menu'&&state!=='shop'){
+  else if(state!=='menu'&&state!=='gift'){
     flag(own);
     c.fillStyle='#d3e6f3';for(const o of objs){if(o.isStatic)continue;const h=clamp(1+o.position.y/420,0,1);if(h>.55){c.beginPath();c.ellipse(o.position.x,3,(o.w||50)*.5*h+8,5,0,0,TAU);c.fill()}}
     c.beginPath();c.ellipse(50,3,42,6,0,0,TAU);c.fill();c.beginPath();c.ellipse(SLING.x+2,3,20,5,0,0,TAU);c.fill();
@@ -300,7 +301,7 @@ function draw(){
   for(const p of parts){c.globalAlpha=Math.min(1,p.l*3);if(p.sq){c.save();c.translate(p.x,p.y);c.rotate(p.a);c.drawImage(IMG[p.sq],-p.r,-p.r,p.r*2,p.r*2);c.restore()}else{const r=p.r*Math.min(1,p.l*1.5);if(p.c==='#fff'){c.fillStyle='#b9d9ec';c.beginPath();c.arc(p.x,p.y+1.2,r+1,0,TAU);c.fill()}c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,r,0,TAU);c.fill()}}c.globalAlpha=1;
   for(const p of pops){if(p.ring){c.globalAlpha=1-p.t/.4;c.strokeStyle='#fff';c.lineWidth=16*(1-p.t/.4)+1;c.beginPath();c.arc(p.x,p.y,30+p.t*480,0,TAU);c.stroke();c.globalAlpha=1;continue}
     const k=p.t<.16?p.t/.16*1.25:1.25-Math.min(.25,(p.t-.16)*2);c.save();c.globalAlpha=clamp((1.1-p.t)*3,0,1);c.translate(p.x,p.y-p.t*42);c.scale(k,k);c.rotate(-.05);label(p.s,p.z,p.col==='#ffd45e'?'#ffd23e':p.col);c.restore()}
-  for(const f of fly)if(f.t>=0){c.save();c.translate(f.x,f.y);c.rotate(f.r+f.t*6);c.drawImage(IMG.cookie,-14,-14,28,28);c.restore()}
+  for(const f of fly)if(f.t>=0){c.save();c.translate(f.x,f.y);c.rotate(f.r+f.t*6);c.drawImage(IMG.star,-14,-14,28,28);c.restore()}
   const bs=objs.find(o=>o.kind==='boss');if(bubble&&bs&&state!=='menu'){const s=Math.min(1,(2.2-bubble.t)*8,bubble.t*6);c.save();c.translate(bs.position.x-14,bs.position.y-78);c.scale(s,s);c.font='20px Lucky';const w=c.measureText(bubble.s).width+30;c.fillStyle='#fff';rr(c,-w*.62,-44,w,38,12);c.fill();c.beginPath();c.moveTo(-6,-8);c.lineTo(10,-8);c.lineTo(5,8);c.fill();c.fillStyle=INK;c.textAlign='center';c.fillText(bubble.s,-w*.12,-17);c.restore()}
   // falling snow, on the glass
   c.setTransform(DPR,0,0,DPR,0,0);c.fillStyle='#fff';for(const f of flakes){f.y+=f.s/60;if(f.y>1.02){f.y=-.02;f.x=Math.random()}c.beginPath();c.arc(((f.x+Math.sin(time*.7+f.p)*.02-(cam.x-BASE)*.0004*f.r+2)%1)*W,f.y*H,f.r,0,TAU);c.fill()}
@@ -345,15 +346,15 @@ function makeIcons(){
 function ui(){
   const play=['intro','aim','fly'].includes(state),mine=play&&mode==='raid',on=(id,b,d)=>$(id).style.display=b?d:'none';
   on('hud',play,'flex');on('ammo',mine&&state!=='intro','flex');on('hint',play||state==='build','block');on('look',mine&&state==='aim','block');lookUI();$('jar').style.visibility=mine?'':'hidden';
-  $('jar').innerHTML=COOKIE+Math.round(Math.min(shown,loot));if(play)goalUI();
+  $('jar').innerHTML=XP(Math.min(shown,loot));if(play)goalUI();
   $('ammo').innerHTML='';THROWS.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="${icons[t]}">${AMMO[t].n}`;b.className=used[i]?'used':i===sel?'on':'';b.onclick=()=>{wake();if(state!=='aim')return;sel=i;armT=0;tone(500,.08,{type:'triangle',v:.2});ui()};$('ammo').append(b)});
 }
 // what is left to do, always in view
 const faces={};
 function goalUI(){
-    const row=(img,done,s)=>`<b class="${done?'ok':''}"><img src="${img}">${done?'Done':s}</b>`,g=count('guard'),j=count('jar');faces[own]=faces[own]||portrait(own);
-  if(mode==='defend'){$('goalbar').innerHTML=`<b><img src="${faces[own]}">${count('boss')?'Safe':'Buried!'}</b><b><img src="${ART.cookie.s}">${j}/${totals.jar} safe</b><b><img src="${icons[0]}">${THROWS.length-used.filter(Boolean).length} to go</b>`;return}
-  $('goalbar').innerHTML=row(faces[own],!count('boss'),'Bury')+row(ART.snowman.s,!g,`${totals.guard-g}/${totals.guard}`)+row(ART.cookie.s,!j,`${totals.jar-j}/${totals.jar}`);
+    const row=(img,done,s)=>`<b class="${done?'ok':''}"><img src="${img}">${done?'Done':s}</b>`,g=count('guard');faces[own]=faces[own]||portrait(own);
+  if(mode==='defend'){$('goalbar').innerHTML=`<b><img src="${faces[own]}">${count('boss')?'Safe':'Buried!'}</b><b><img src="${icons[0]}">${THROWS.length-used.filter(Boolean).length} to go</b>`;return}
+  $('goalbar').innerHTML=row(faces[own],!count('boss'),'Bury')+row(ART.snowman.s,!g,`${totals.guard-g}/${totals.guard}`);
 }
 let picking='me';
 function menu(m){
