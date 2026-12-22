@@ -4,28 +4,25 @@
 - NFC tools: tools/add_nfc_pocket.py in out <stand_mm> (scales so the figure's own stand = stand_mm, 26mm pocket z0.6-2.2, needs PAUSE),
   then rezip it: regex-remove ' paint_color="..."' in 3D/*.model, insert <metadata key="support_on_build_plate_only" value="1"/>
   after the first <object id=..> in Metadata/model_settings.config (~10 lines python).
-  tools/add_nfc_plinth.py in out <fig_height_mm> [len wid thick] [slot] -> adds a base under the figure, paint stripped, pocket.
-  NEW 'slot' arg: open channel from pocket out the +y edge, tag slides in AFTER printing, no pause (Jacob struggled inserting tags at the pause).
+  tools/add_nfc_plinth.py in out <fig_height_mm> [len wid thick] [lip|slot] -> adds a base under the figure, paint stripped, pocket.
 - Paint guide viewer: tools/make_paint_viewer.py private/x.3mf private/x-paint.html "Name" 0.3 ["names"]. Made for dad, makenna, jaden, ben, oriana.
 - Printed/sent: Henry (71mm), Dad, Makenna (66mm, sent).
-- Ready files (all ~70mm tall, Jacob wants all the same size): private/ben-nfc-70mm-1col.3mf, oriana-nfc-70mm-1col.3mf (own stands, pocket = pause
-  version), jaden-nfc-70mm-slot.3mf (67mm + 3.6mm 42mm round base with back slot). Old 92mm Jaden file deleted.
+- Ready files (all ~70mm tall, Jacob wants all the same size): private/{ben,oriana,jaden}-nfc-70mm-lip.3mf
+- 3D viewers for Ben, Jaden, Oriana re-sent to Jacob 12-21 (private/*-paint.html, need internet for three.js; no NFC base on them).
+- NFC base style settled: 'lip' (pause when hole is ~1/4 roofed). Slot+plug rejected (tag could fall out).
 
 ## In progress
-- Jacob rejected slot+plug (tag could fall out, no glue). His idea = pause when the hole is ~1/4 roofed: add_nfc_plinth.py ... lip
-  -> private/jaden-nfc-70mm-lip.3mf (hole z0.6-2.8 at front, pocket runs 6mm back under 0.6mm lip). Diagram private/jaden-lip-diagram.png.
-- Oriana LIP: private/oriana-nfc-70mm-lip.3mf sliced+saved in 2nd Studio window, pause 3.00mm, 1h34m 26g. SENT to Puppy 2026-12-21 11:07. Ben printed.
-  Her glasses are a raised frame (eyes show through), fine in one colour.
-- Ben LIP: private/ben-nfc-70mm-lip.3mf (67+3.6, 42mm base) sliced+saved in Studio, same settings, pause 3.00mm, 1h7m 22g. SENT to Puppy 2026-12-21.
-- Jaden LIP sliced in Studio (window 'jaden-nfc-70mm-lip'), P1S, white PLA, walls 4, tree build-plate-only, pause layer 15 (3.00mm).
-  1h6m, 21.4g. Lip bridge crescent seen at 2.40mm, behind figure, no supports in hole. Waiting on Jacob to Send to Puppy.
-  Other Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent. Puppy is a device, not a preset (pick it at Send).
+- Mom + Max figurines, private/mom-max/. Round 1: mom-1..4, max-1..4.png. Jacob said mom-3 and max-2 were "closer" and asked for
+  other versions: mom-5..7, max-5..8.png (sheets *-options2.jpg, shown to him 2026-12-22). WAITING on his number for each and his
+  OK to spend ~60 credits on 3D. My suggestion was mom-7, max-5. Max = kid in max1.jpg (assumed, told Jacob, he didn't object).
+- Jaden LIP (private/jaden-nfc-70mm-lip.3mf) was sliced in Studio on 12-21 (P1S, white PLA, walls 4, tree build-plate-only, pause layer 15
+  = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
+- Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed). No half-finished code.
 
 ## Next
-1. After Jacob sees Jaden's slot: if he likes it, remake Ben/Oriana as slot versions (add_nfc_plinth.py ben.3mf ... 67 42 42 slot, or add slot to pocket tool).
-   Then slice Ben + Oriana; Jacob clicks Send.
-2. Mom + Max: Jacob liked mom-3 and max-2, asked for variations: mom-5..7.png, max-5..8.png in private/mom-max/ (*-options2.jpg).
-   Waiting on his picks (max1.jpg assumed to be Max) -> Aimia 3D (~30 credits each) -> add_nfc_plinth.py ... lip, ~70mm.
+1. After the picks: upload the chosen png in Aimia -> "Use for 3D generation" -> download 3MF (Downloads, generic name) -> private/mom.3mf, max.3mf.
+2. tools/add_nfc_plinth.py in out 67 42 42 3.6 lip (same as Ben/Jaden), ~70mm total. Pause at 3.00mm. Slice with Jaden's settings, Jacob sends.
+   Also make paint viewers for both (make_paint_viewer.py).
 3. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 4. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
 5. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
@@ -33,7 +30,8 @@
 ## Must know
 - Jacob's taste for figurines: NO teeth in smiles (scary), not too realistic, no props/backpacks, big head chunky simple chibi. Likeness matters:
   Ben's winner came from a "3D caricature keeping real face structure" prompt, then img2img "cuter, fix smile, chibi head ~40%".
-- Aimia: 118 credits left. "Use this image" = img2img in-page (check reference count is 1/10). Generate/3D clicks are sometimes permission-blocked
+- Aimia: 118 credits left (4-image run = 26). Two references work (picked image + face crop); GPT Image slot refused Mom's; Seedream Pro slot goes photo-real.
+  "Use this image" = img2img in-page (check reference count is 1/10). Generate/3D clicks are sometimes permission-blocked
   for the screen helper: set it up and ask Jacob to click. 3MF exports land in Downloads with generic names: move + rename.
 - Screen helper must type only the file name in upload/open dialogs (full paths drop chars). Check Jacob isn't gaming/using the app first.
 - base/nfc_embed_base_40mm.3mf is untracked, origin unknown, leave it.
