@@ -14,23 +14,26 @@
   Plain files, open game/index.html. `python tools/build_game.py` packs one file: private/snowball-clash.html (what Jacob gets).
 
 ## In progress
-- Snowball Clash: waiting for Jacob's feel test of the raid (throwing, difficulty, chibi looks). Jacob's own chibi look is a placeholder.
+- Snowball Clash: practice raid shown to Jacob in chat 12-22, waiting for feedback: throw feel, difficulty, sideways phone, whether the file
+  plays from chat on the phone. Not tested on a real phone; sounds never heard by Claude. Asked what Jacob's chibi should look like
+  (placeholder: pink beanie, purple hoodie). No half-finished code.
+  Code: chibi.js = FAMILY looks/lines + drawing; game.js = AMMO, MAT (block strength), FORTS, boss() hp 17 = difficulty, camera in update().
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
   private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Sliced 12-22 in two open
   Studio windows (P1S, white, walls 4, tree build-plate-only, pause layer 15 = 3.00mm; Mom 1h18m 25g, Max 1h10m 22g). Waiting for
   Jacob to Send to Puppy. Mom's overhang warning = most likely chin + cap brim, same as Ben's shape.
 - Jaden LIP (private/jaden-nfc-70mm-lip.3mf) was sliced in Studio on 12-21 (P1S, white PLA, walls 4, tree build-plate-only, pause layer 15
   = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
-- Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed). No half-finished code.
+- Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
 0. Snowball Clash, agreed order: (2) build + upgrade your own fort with cookies, (3) real family raids + revenge/replay via small online
    database (Supabase like car-tracker; NFC link = secret key per person, no login), gift box opening -> message -> game, then (4) monthly
    gifts, seasonal themes, family trophy. Aim: 1-3 + gift box by Christmas. Needs GitHub Pages on.
 1. Mom/Max: Jacob sends each to Puppy. If Studio was closed, redo the slice in the GUI (settings above; pause isn't saved in the files).
-3. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
-4. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
-5. Fill card.html CARDS messages; NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
+2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
+3. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
+4. Gift messages (card.html CARDS, to be merged into the game's gift box opening); NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
 - Game tests (git-ignored): private/shots/play.py (screenshots phone+desktop), bot.py (random-aim win rate + fort stability). Beams must not overlap or forts tip.
