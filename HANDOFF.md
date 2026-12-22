@@ -18,12 +18,9 @@
   Attacks hit people's real forts; whoever has not joined has a starter fort (FORTS). Every attack is recorded; owner watches it on home. Fort held while away = +40 XP.
 
 ## In progress
-- Snowball Clash rewrite: finished, tests pass, committed but NOT PUSHED (live page is still the old version). No half-finished code.
-  Server runs on Tower (~/snowball, docker, 127.0.0.1:8797 -> 8791 in the container; Tower's own 8791 belongs to something else), empty, not public.
-  Jacob was asked "open the server to the internet and put the new version live?" and has NOT answered. Only after a yes:
-  1) on Tower: `tailscale funnel --bg --https=10000 http://127.0.0.1:8797` (443/8443 are teddycloud's; Funnel may need enabling in the Tailscale admin)
-  2) check https://cat.tail50ab6c.ts.net:10000/state?me=ben from outside (same address is SERVER in game/index.html) 3) push master 4) test the live page.
-  Pushing before that = game says "No connection to the server".
+- Snowball Clash rewrite is LIVE since 12-22 (Jacob said yes): pushed, server public at https://cat.tail50ab6c.ts.net:10000
+  (Tower ~/snowball, docker, 127.0.0.1:8797, via `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
+  Live check: private/shots/live.py (blocks saving). Real family data is in that server now: don't test with writes. Waiting for Jacob's testing.
   No passwords: anyone with the link can play as anyone (Jacob told). Balance (bot, 24 games): ice fort buried 2 in 3, wood ~1 in 5, starter ~3 in 4. BOSSHP in game.js.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: yellow oval under picked person, point-blank shots, box-grid builder, Defend.
 
@@ -35,7 +32,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00. Make the server public (see In progress), push, then fix what Jacob reports from testing.
+00. Fix what Jacob reports from testing the live Snowball Clash.
 0. Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
 1. Max: Jacob puts the NFC tag in at the layer 15 pause and resumes; then check the print came out. Mom's 3D viewer was sent to him 12-22.
 2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
