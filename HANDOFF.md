@@ -14,12 +14,12 @@
   Plain files, open game/index.html. `python tools/build_game.py` packs one file: private/snowball-clash.html (what Jacob gets).
 
 ## In progress
-- Snowball Clash ART REDO: Jacob says the current visuals "scream AI" and can't have that. Do not hand-draw art in code any more (no gradients/glow/purple sky);
-  use human-made free packs, ONE style. Researched 12-22, board = private/assets-research/board.png, waiting for Jacob to pick:
-  A paper cutout (recommended): people nonemo.itch.io/character-creation-asset-pack (CC0; 5 hair shapes x 9 colours, glasses, NO hats) + kenney.nl/assets/physics-assets (CC0, damaged/broken blocks)
-  B 3D toy: kaylousberg.itch.io/holiday-bits (CC0; gingerbread walls are the $2.49 Extra) + kenney.nl/assets/holiday-kit (CC0). No lookalike people.
-  C pixel: shubibubi.itch.io/winter-things (free = non-commercial, no redistribution) + murphysdad.itch.io/christmas-village-asset-pack (CC0, top-down)
-  Any: UI kenney.nl/assets/ui-pack-adventure; sounds hiimspaceyyy.itch.io/cozy-sfx-complete; music fablefly-music.itch.io/its-snowtime (CC-BY, credit needed).
+- Snowball Clash ART REDO: Jacob said the old visuals "scream AI". Picked style A (flat paper cutout, free packs) 12-22. Never hand-draw art in code (no gradients/glow/purple sky).
+  Mock of menu + raid screen: private/assets-research/mock.png, made by private/shots/mock.py (run from private/assets-research; has all file picks + family looks). Shown, waiting for OK.
+  Game itself NOT changed yet. If OK: copy needed PNGs to game/art/, replace drawChibi/drawBlock/drawObj/makeBg/drawSling/UI, make build_game.py embed images.
+  Packs, unzipped in private/assets-research/x-*: x-nemo people (CC0, layered 290x286 heads, expressions, tint by colour), x-physics-assets blocks (whole/chipped/cracked),
+  x-background-elements-redux scenery, x-h16 Christmas trees (all Kenney CC0, from OpenGameArt), font Luckiest Guy. Hats are own flat shapes (pack has none).
+  Sounds hiimspaceyyy.itch.io/cozy-sfx-complete; music fablefly-music.itch.io/its-snowtime (CC-BY, credit needed).
 - Snowball Clash: practice raid shown to Jacob in chat 12-22, waiting for feedback: throw feel, difficulty, sideways phone, whether the file
   plays from chat on the phone. Not tested on a real phone; sounds never heard by Claude. Asked what Jacob's chibi should look like
   (placeholder: pink beanie, purple hoodie). No half-finished code.
