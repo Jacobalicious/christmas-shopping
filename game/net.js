@@ -21,7 +21,8 @@ function sync(){return syncing||(syncing=(async()=>{const who=me;try{
   if(w.save&&(w.save.v||0)>(save.v||0)&&['home','menu','story'].includes(state)){takeSave(w.save);makeIcons();if(state==='home')home()}
   else if((save.v||0)>((w.save||{}).v||0)){wantPush=true;pushNow()}
   // XP for every attack your fort survived
-  const mine=world_.raids.filter(r=>r.to===me&&r.id>(save.seen||0));if(mine.length&&state==='home'){save.seen=Math.max(...mine.map(r=>r.id));const held=mine.filter(r=>!r.stars).length;if(held){addXp(40*held);note_(`Your fort held ${held===1?'':held+' times '}while you were away! +${40*held} XP`)}keep()}
+  const mine=world_.raids.filter(r=>r.to===me&&r.id>(save.seen||0));if(mine.length&&state==='home'&&(!swapper||me==='jacob')){ // not when Jacob is only looking: it stays for the real owner
+    save.seen=Math.max(...mine.map(r=>r.id));const held=mine.filter(r=>!r.stars).length;if(held){addXp(40*held);note_(`Your fort held ${held===1?'':held+' times '}while you were away! +${40*held} XP`)}keep()}
   flush();
 }catch{online=false}finally{syncing=null}if(state==='home'&&save.built)homeUI()})())}
 function note_(s){$('sign').textContent=s;$('sign').classList.add('on');sfx.star(1);setTimeout(()=>{if(state==='home')$('sign').classList.remove('on')},3800)}

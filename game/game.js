@@ -52,7 +52,8 @@ const AMMO=[
   {k:'big', n:'Big One', r:27,d:.0034,tip:'Tap in the air to slam down!'},
   {k:'gift',n:'Boom Gift',r:17,d:.003,tip:'Tap in the air to explode!'},
 ];
-const THROWS=[0,1,2,3,0]; // which snowballs you get each raid
+// which snowballs you get each raid: only plain ones at first, presents swap in the special ones (save.got)
+const ALLTHROWS=[0,1,2,3,0],throwsOf=got=>ALLTHROWS.map(i=>got[i]?i:0);let THROWS=ALLTHROWS;
 const MAT={ice:{hp:9,d:.0009,fr:.35},wood:{hp:27,d:.001,fr:.7},brick:{hp:48,d:.0014,fr:.9}};
 let eng,objs=[],shots=[],parts=[],pops=[],fly=[],foe='mom',mode='raid',hero='jacob',own='mom',tiers=[0,0,0,0],look=null,state='menu',used=[],sel=0,drag=null,pull={x:0,y:0},armT=0,
   shake=0,slow=1,slowT=0,time=0,loot=0,shown=0,combo=0,comboT=0,bubble=null,armed=false,flightT=0,calm=0,cam={x:BASE,y:0,z:1},camGoal=null,intro=0,ending=0,sinceShot=0,acc=0,heroJump=0,trail=[];
@@ -101,11 +102,11 @@ function load(){
   world(mine||[]);if(!mine&&!R){FORTS[Object.keys(FAMILY).indexOf(foe)%FORTS.length]();for(const o of objs)Body.translate(o,{x:DX,y:0})}
   if(R)for(const p of R.fort)spawn(p);
   shots=[];parts=[];pops=[];fly=[];trail=[];cur=null;
-  hero=R?rp.r.by:me;own=R?rp.r.to:foe;look=null;tiers=R?R.lv:save.ammo;
+  hero=R?rp.r.by:me;own=R?rp.r.to:foe;look=null;tiers=R?R.lv:save.ammo;THROWS=throwsOf(R?R.got||[1,1,1,1]:save.got);
   for(const o of objs)if(o.kind==='boss')o.hp=o.max=BOSSHP;
   armed=false;Events.off(eng,'collisionStart');Events.on(eng,'collisionStart',hits);if(!R)for(let i=0;i<(mine?40:150);i++)Engine.update(eng,1000/120);
   objs.forEach((o,i)=>{o.no=i});sid=100;
-  if(!R)rec={lv:save.ammo.slice(),fort:objs.map(o=>({k:o.kind,m:o.m,w:o.w,h:o.h,x:Math.round(o.position.x-FX),y:Math.round(o.position.y),a:+o.angle.toFixed(2)})),t:[]};
+  if(!R)rec={lv:save.ammo.slice(),got:save.got.slice(),fort:objs.map(o=>({k:o.kind,m:o.m,w:o.w,h:o.h,x:Math.round(o.position.x-FX),y:Math.round(o.position.y),a:+o.angle.toFixed(2)})),t:[]};
   armed=true;used=[];sel=0;loot=shown=0;combo=0;pull={x:0,y:0};drag=null;bubble=null;ending=0;slow=1;state='intro';intro=0;calm=0;acc=0;
   top0=Math.max(...objs.map(o=>-o.bounds.min.y+(o.kind==='boss'?50:0)));spare=0;totals={guard:count('guard'),block:count('block')};
   $('sign').textContent=R?`${FAMILY[hero].name} attacks ${own===me?'your fort':FAMILY[own].name}!`:isTest()?'Can your fort take it?':`Bury ${FAMILY[foe].name} in snow!`;$('sign').classList.add('on');$('hint').textContent='';ui();
@@ -411,14 +412,14 @@ function goalUI(){
   if(mode==='replay'){$('goalbar').innerHTML=`<b><img src="${faces[own]}">${count('boss')?own===me?'You':FAMILY[own].name:'Buried!'}</b><b><img src="${icons[0]}">${THROWS.length-used.filter(Boolean).length} to go</b>`;return}
   $('goalbar').innerHTML=row(faces[own],!count('boss'),'Bury')+row(ART.snowman.s,!g,`${totals.guard-g}/${totals.guard}`);
 }
-let picking='me';
+let picking='me',pickMe=me,swapper=false; // swapper = Jacob's phone: home has a button to play as someone else
 function menu(m){
-  away('menu');picking=m;show('pick');const mine=m==='me';$('pick').classList.toggle('foe',!mine);$('ask').textContent=mine?'Who are you?':'Who do you want to bury?';$('go').textContent=mine?'Ready!':'Attack!';$('back').style.display=mine?'none':'';
+  away('menu');picking=m;pickMe=me;show('pick');const mine=m==='me';$('pick').classList.toggle('foe',!mine);$('ask').textContent=mine?swapper?'Play as who?':'Who are you?':'Who do you want to bury?';$('go').textContent=mine?'Ready!':'Attack!';$('back').style.display=mine&&!swapper?'none':'';
   const list=mine?Object.keys(FAMILY):rivals();if(!mine)foe=list.find(k=>!save.stars[k])||(list.includes(foe)?foe:list[0]);
   $('grid').innerHTML='';for(const id of list){
     const b=document.createElement('button'),v=document.createElement('canvas'),l=document.createElement('span');v.width=v.height=260;const x=v.getContext('2d');x.translate(130,254);x.scale(1.95,1.95);drawChibi(x,id);l.textContent=FAMILY[id].name;b.append(v,l);
     if(!mine){const s=document.createElement('small');s.innerHTML=`<img src="${ART.star.s}">`.repeat(save.stars[id]||0);b.append(s)}
-    b.className=(mine?me:foe)===id?'on':'';b.onclick=()=>{wake();tone(560,.08,{type:'triangle',v:.2});mine?me=id:foe=id;$('grid').querySelectorAll('button').forEach(e=>e.className='');b.className='on'};$('grid').append(b)}
+    b.className=(mine?me:foe)===id?'on':'';b.onclick=()=>{wake();tone(560,.08,{type:'triangle',v:.2});mine?pickMe=id:foe=id;$('grid').querySelectorAll('button').forEach(e=>e.className='');b.className='on'};$('grid').append(b)}
 }
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
 

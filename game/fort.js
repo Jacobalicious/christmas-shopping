@@ -19,6 +19,7 @@ function oldSave(){
     if('cookies'in save&&save.built)save.gifts+=clamp(Math.ceil(save.cookies/80),1,5);
     save.fort=save.built?AUTO():START();for(const k of['mats','extra','size','cookies','revenge'])delete save[k];
   }
+  if(!Array.isArray(save.got))save.got=save.ammo.map((l,i)=>i===0||l>0?1:0);
   save.fort=clean(save.fort);if(!save.fort.some(p=>p.k==='boss'))save.fort.push(START()[0]);
 }
 // one piece -> a real body in the world
@@ -168,6 +169,7 @@ function home(){
   away('home');show('home');homeUI();sync();
 }
 function homeUI(){
+  if(me==='jacob')swapper=true;$('swap').style.display=swapper?'':'none';
   const beat=rivals().filter(k=>save.stars[k]).length,st=rivals().reduce((n,k)=>n+(save.stars[k]||0),0);
   $('prog').innerHTML=(beat===8?`${FAMILY[me].name}, Snowball Champion!`:`${FAMILY[me].name}: buried ${beat} of 8`)+` &nbsp;<img src="${ART.star.s}"> ${st}/24`;
   const g=$('hgift');g.className='btn'+(save.gifts?' ready':'');g.innerHTML=save.gifts?`${GIFT}Open present!${save.gifts>1?` (${save.gifts})`:''}`:barHTML(save.xp,save.won);g.disabled=!save.gifts;
@@ -188,11 +190,12 @@ function prizes(){
   for(const[r,key,n,name,s]of[[0,'plank-wood',2,'2 x Wood plank','Harder to break than ice'],[0,'block-wood',2,'2 x Wood block','Harder to break than ice'],[0,'long-wood',1,'Long wood plank','A roof that holds'],[0,'guard',1,'Extra snowman','One more guard for your fort'],
     [1,'plank-brick',1,'Brick plank','The strongest there is'],[1,'block-brick',1,'Brick block','The strongest there is'],[1,'long-brick',1,'Long brick plank','The strongest roof there is'],[2,'block-brick',3,'3 x Brick block','A whole wall of brick'],[2,'plank-brick',3,'3 x Brick plank','The strongest there is']]){
     const have=save.bag[key]||0;if(have+n<=MOST)add(r,pic(key),name,s,()=>save.bag[key]=have+n,1)}
-  AMMO.forEach((a,i)=>{const l=save.ammo[i];if(l<3)add(l?1:0,i,`Stronger ${a.n}`,`Now made of ${TIERS[l+1].toLowerCase()}`,()=>save.ammo[i]++);if(l<2)add(2,i,`Super ${a.n}`,`2 levels up: ${TIERS[l+2].toLowerCase()}`,()=>save.ammo[i]+=2)});
+  const n=save.got.indexOf(0);if(n>0)L.push({r:n===3?2:1,img:n,n:`${AMMO[n].n}!`,s:`New snowball! ${AMMO[n].tip}`,f:()=>save.got[n]=1,unlock:n});
+  AMMO.forEach((a,i)=>{if(!save.got[i])return;const l=save.ammo[i];if(l<3)add(l?1:0,i,`Stronger ${a.n}`,`Now made of ${TIERS[l+1].toLowerCase()}`,()=>save.ammo[i]++);if(l<2)add(2,i,`Super ${a.n}`,`2 levels up: ${TIERS[l+2].toLowerCase()}`,()=>save.ammo[i]+=2)});
   return L;
 }
 function roll(){
-  const L=prizes();if(!save.opened)return L.find(p=>p.img===0);
+  const L=prizes(),u=L.find(p=>p.unlock);if(u&&save.opened>=2*(u.unlock-1))return u; // present 1, 3 and 5 bring a new snowball at the latest
   let n=Math.random()*100,r=n<RARE[2][2]?2:n<RARE[2][2]+RARE[1][2]?1:0;const has_=q=>L.some(p=>p.r===q);if(!has_(r))r=[2,1,0].find(has_);
   const O=L.filter(p=>p.r===r);return O[Math.floor(Math.random()*O.length)];
 }
@@ -215,6 +218,12 @@ function burst(p){
   $('grare').textContent=RARE[p.r][0];$('grare').style.color=RARE[p.r][1];$('gimg').src=typeof p.img==='number'?icons[p.img]:p.img;$('gname').textContent=p.n;$('gsub').textContent=p.s;
   $('guse').style.display=p.fort?'':'none';$('gnext').textContent=save.gifts?'Open another!':'Carry on';
 }
+// play as someone else: first finish everything that still belongs to the last person
+let swapping=false;
+async function swapTo(k){
+  if(swapping)return;if(k===me)return home();swapping=true;$('go').disabled=true;
+  try{await pushNow();await syncing;clearTimeout(pushT);wantPush=false;me=k;show('');await enter()}finally{swapping=false;$('go').disabled=false}
+}
 function start(m){mode=m;show('');load()}
 
 // ---------- buttons ----------
@@ -224,6 +233,7 @@ $('bauto').onclick=()=>{if(save.fort.length>1&&!sure){sure=1;$('bauto').textCont
 $('bundo').onclick=undo;$('hturn').onpointerdown=e=>{e.stopPropagation();turn()};$('hdrop').onclick=letFall;$('haway').onclick=putAway;
 $('btest').onclick=()=>{leaveBuild();foe=me;start('raid')};
 $('bdone').onclick=()=>{leaveBuild();if(save.fort.filter(p=>p.k!=='boss'&&p.k!=='guard').length<5){build();note('Your fort is too small! Use at least 5 pieces.');return}const first=!save.built;save.built=1;keep();sfx.win();first?menu('foe'):home()};
-$('go').onclick=()=>{wake();if(picking==='me'){localStorage.snowme=me;enter()}else start('raid')};
+$('go').onclick=()=>{wake();if(picking!=='me')return start('raid');if(swapper)return swapTo(pickMe);me=pickMe;localStorage.snowme=me;enter()};
+$('swap').onclick=()=>{wake();menu('me')};
 $('back').onclick=()=>home();$('quit').onclick=()=>foe===me&&mode==='raid'?build():home();
 $('look').onclick=()=>{look=look===null||look<FX-300?FX-40:null;lookUI()};
