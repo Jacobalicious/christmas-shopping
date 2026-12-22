@@ -24,7 +24,7 @@
   Links: game/#jacob mom dad max henry makenna jaden ben oriana (these go on the NFC tags). Plain link = "Who are you?" picker.
   Offered Jacob another reset right before Christmas (not answered).
   RESET 12-22 (Jacob asked): everyone from scratch = season 2. To reset again: raise SEASON in game.js AND server/server.py, stop container, move data/snow.db* away,
-  copy server.py to Tower, start, push. Old data: Tower ~/snowball/backup-season1. First fort is forced (Done needs 5+ pieces). No starter/custom label in the picker.
+  copy server.py to Tower, start, push. Old data: Tower ~/snowball/backup-season1. First fort screen comes first, but any size counts, even empty (Jacob: no restrictions like "needs 5 pieces"). No starter/custom label in the picker.
   No passwords: anyone with the link can play as anyone (Jacob told). Balance (bot, 24 games): ice fort buried 2 in 3, wood ~1 in 5, starter ~3 in 4. BOSSHP in game.js.
   12-22: everyone starts with 5 plain snowballs; presents 1, 3, 5 (at the latest) unlock Triplets, Big One, Boom Gift (save.got). Saves with a leveled special keep it.
   Bot that taps mid-air (private/shots/n5.py start,ice "[1,0,0,0]" port): ice fort buried 46% plain, 58% +Triplets, 96% all.

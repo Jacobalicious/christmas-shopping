@@ -26,7 +26,8 @@ function sync(){return syncing||(syncing=(async()=>{const who=me;try{
   flush();
 }catch{online=false}finally{syncing=null}if(state==='home'&&save.built)homeUI()})())}
 function note_(s){$('sign').textContent=s;$('sign').classList.add('on');sfx.star(1);setTimeout(()=>{if(state==='home')$('sign').classList.remove('on')},3800)}
-setInterval(()=>{if(state==='home'&&!document.hidden)sync();else if(wantPush)pushNow()},12000);
+setInterval(()=>{if(state==='home'&&!document.hidden)sync();else if(wantPush)pushNow()},6000); // the server allows 120 calls a minute per wifi
+for(const e of['focus','pageshow','online'])addEventListener(e,()=>{if(state==='home')sync()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pushNow();else if(state==='home')sync()});
 async function watch(r){
   $('sign').textContent='Loading the replay...';$('sign').classList.add('on');
