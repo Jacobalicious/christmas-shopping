@@ -415,7 +415,7 @@ function menu(m){
   const list=mine?Object.keys(FAMILY):rivals();if(!mine)foe=list.find(k=>!save.stars[k])||(list.includes(foe)?foe:list[0]);
   $('grid').innerHTML='';for(const id of list){
     const b=document.createElement('button'),v=document.createElement('canvas'),l=document.createElement('span');v.width=v.height=260;const x=v.getContext('2d');x.translate(130,254);x.scale(1.95,1.95);drawChibi(x,id);l.textContent=FAMILY[id].name;b.append(v,l);
-    if(!mine){const s=document.createElement('small');s.innerHTML=`<img src="${ART.star.s}">`.repeat(save.stars[id]||0);const d=document.createElement('em');d.textContent=world_.forts[id]?'Own fort':'Starter fort';if(world_.forts[id])d.className='own';b.append(s,d)}
+    if(!mine){const s=document.createElement('small');s.innerHTML=`<img src="${ART.star.s}">`.repeat(save.stars[id]||0);const d=document.createElement('em');d.textContent=world_.forts[id]?'Custom fort':'Starter fort';if(world_.forts[id])d.className='own';b.append(s,d)}
     b.className=(mine?me:foe)===id?'on':'';b.onclick=()=>{wake();tone(560,.08,{type:'triangle',v:.2});mine?me=id:foe=id;$('grid').querySelectorAll('button').forEach(e=>e.className='');b.className='on'};$('grid').append(b)}
 }
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
