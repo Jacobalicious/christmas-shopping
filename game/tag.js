@@ -1,11 +1,17 @@
 // The figure's NFC tag always opens this page (game/#ben). If that person picked their own link, the page forwards there.
 // Android phones can also write the link on the tag itself (Web NFC); iPhones do not let websites do that.
-const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`http://127.0.0.1:${+location.port+1}`:SERVER;
+// Used by the game and by admin.html. Season: raise it here AND in server/server.py to reset everybody.
+const SEASON=3,SERVER='https://cat.tail50ab6c.ts.net:10000',LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`http://127.0.0.1:${+location.port+1}`:SERVER;
+async function call(path,body){
+  const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);
+  try{const r=await fetch(API+path,body?{method:'POST',body:JSON.stringify({...body,season:SEASON}),signal:a.signal}:{signal:a.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}
+}
 (()=>{
   const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;return e};
   const box=el('div'),card=el('div','board');box.id='tagbox';box.append(card);let touched=false,nfc=null;
   addEventListener('pointerdown',()=>touched=true,{once:true,capture:true});
-  const close=()=>{if(nfc)nfc.abort();box.remove()};
+  const plain=new URL('./',location.href).href,isGame=u=>u.split(/[?#]/)[0]===plain;
+  const close=()=>{if(nfc)nfc.abort();box.remove();dispatchEvent(new Event('tagclosed'))};
   const open=(...kids)=>{card.replaceChildren(...kids);document.body.append(box)};
   const btn=(s,f,c='btn')=>{const b=el('button',c,s);b.onclick=f;return b};
   const short=u=>{const x=new URL(u),s=x.host.replace(/^www\./,'')+x.pathname.replace(/\/$/,'');return s.length>40?s.slice(0,38)+'...':s};
@@ -20,8 +26,8 @@ const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`htt
     if(nfc)nfc.abort();const a=nfc=new AbortController(),t=setTimeout(()=>a.abort(),30000);
     try{await new NDEFReader().write({records:[{recordType:'url',data:u}]},{signal:a.signal})}finally{clearTimeout(t);if(nfc===a)nfc=null}
   }
-  async function edit(who){
-    const h=el('h2','','My tag'),now=el('p','','Loading...'),url=el('p','url'),inp=el('input'),msg=el('p','msg'),fix=btn('Put the game back'),x=btn('Close',()=>{commit();close()},'btn sm'),plain=location.href.split(/[?#]/)[0];let cur=null,want=null,touchedBox=false,busy=false,writing=false,timer=0;
+  async function edit(who,name){
+    const h=el('h2','',name?name+"'s tag":'My tag'),now=el('p','','Loading...'),url=el('p','url'),inp=el('input'),msg=el('p','msg'),fix=btn('Put the game back'),x=btn('Close',()=>{commit();close()},'btn sm');let cur=null,want=null,touchedBox=false,busy=false,writing=false,timer=0;
     const put=btn('Write it on the tag'),tip=el('p','tip');
     inp.type='text';inp.inputMode='url';inp.autocapitalize='off';inp.autocomplete='off';inp.spellcheck=false;inp.maxLength=500;inp.placeholder='Paste a link';
     inp.oncontextmenu=e=>e.stopPropagation(); // the game blocks long-press menus, but here you need Paste
@@ -39,7 +45,7 @@ const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`htt
     };
     const set=u=>{touchedBox=true;want=u;return sync()};
     // false = there is something in the box that is not a link
-    const commit=()=>{clearTimeout(timer);if(!inp.value.trim())return true;const u=read(inp.value);if(!u)return false;set(u.split('#')[0]===location.href.split('#')[0]?null:u);return true};
+    const commit=()=>{clearTimeout(timer);if(!inp.value.trim())return true;const u=read(inp.value);if(!u)return false;set(isGame(u)?null:u);return true};
     const check=()=>{if(!commit())note('That is not a link.')};
     inp.oninput=e=>{clearTimeout(timer);note('');timer=setTimeout(commit,e.inputType==='insertFromPaste'?0:1000)};inp.onchange=check;
     inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')inp.blur()};
@@ -55,7 +61,7 @@ const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`htt
   }
   window.editTag=edit;
   const who=location.hash.slice(1).toLowerCase();
-  if(/^[a-z]+$/.test(who)){
+  if(/^[a-z]+$/.test(who)&&!new URLSearchParams(location.search).has('stay')){ // ?stay (admin page) = play, never forward
     get(who).then(u=>{if(u&&!touched)location.replace(u)}).catch(()=>{});
   }
 })();

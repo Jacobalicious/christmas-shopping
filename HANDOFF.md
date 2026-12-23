@@ -26,13 +26,16 @@
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
   Real family data is in it: don't test with writes. Live check: private/shots/live.py (ben) / live2.py (jacob) (block saving; funnel's public IP hardcoded).
   Links: game/#jacob mom dad max henry makenna jaden ben oriana (these go on the NFC tags). Plain link = "Who are you?" picker.
-  RESET 12-23 (Jacob asked): everyone from scratch = season 3 (tag links kept). To reset again: raise SEASON in game.js AND server/server.py, stop container, move data/snow.db* away,
+  RESET 12-23 (Jacob asked): everyone from scratch = season 3 (tag links kept). To reset again: raise SEASON in game/tag.js AND server/server.py, stop container, move data/snow.db* away,
   copy server.py to Tower, start, push. Old data: Tower ~/snowball/backup-season1 and 2. First fort screen comes first, but any size counts, even empty (Jacob: no restrictions like "needs 5 pieces"). No starter/custom label in the picker.
   No passwords: anyone with the link can play as anyone (Jacob told). Balance (bot, 24 games): ice fort buried 2 in 3, wood ~1 in 5, starter ~3 in 4. BOSSHP in game.js.
   12-22: everyone starts with 5 plain snowballs; presents 1, 3, 5 (at the latest) unlock Triplets, Big One, Boom Gift (save.got). Saves with a leveled special keep it.
   Bot that taps mid-air (private/shots/n5.py start,ice "[1,0,0,0]" port): ice fort buried 46% plain, 58% +Triplets, 96% all.
   'Swap player' button on home, only where Jacob is/was the player (swapper in game.js, swapTo in fort.js; test private/shots/swap.py). Swapped-in play saves for real.
   'My tag' (game/tag.js): home button; person sets their own link. Tags hold game/#name; the page forwards AT ONCE (Jacob: no countdown). To play/change back: open the plain game link.
+  12-23: game/admin.html (Admin button on home, Jacob's phone only): everybody's tag link, Change link, Play (= game/?stay#name, never forwards). No password. Test: private/shots/admin.py.
+  SHORTER LINK (Jacob asked, no "shopping"): waiting for him to run tools/new_game_link.ps1 -> jacobalicious.github.io/snowball/#name. After that: make the old game/ page
+  forward there KEEPING ?query and #name (given-away figures have the old link; never rename this repo, old tags would die), and every game push also needs the subtree push.
   12-23: My tag has NO Save button (Jacob asked): the box saves itself, 'Write it on the tag' saves + writes it. Jacob's 'I coded this fort!' line removed (lines = FAMILY.say in chibi.js).
   Android Chrome also gets 'Write it on the tag' (Web NFC, writing works on Jacob's phone); iPhones can't write from a website. Server /tag, data/tags.db (survives resets). Test: private/shots/tag.py.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.

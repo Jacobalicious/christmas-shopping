@@ -1,8 +1,8 @@
 // The family. Pictures come from art.js (made by tools/make_art.py). Feet at (0,0), about 122 units tall.
 const FAMILY = {
-  jacob: {name:'Jacob', flag:'Blue', say:['Bug report: OW','Not the hoodie!','Okay, now it\'s personal!']},
+  jacob: {name:'Jacob', flag:'Blue', say:['Bug report: OW','Not the hoodie!','You\'ll regret that!']},
   mom: {name:'Mom', flag:'Green', say:['I raised you better!','You are SO grounded!','After I made cookies?!']},
-  dad: {name:'Dad', flag:'Red', say:['Ow! My back!','I just shoveled that!','That\'s snow joke!']},
+  dad: {name:'Dad', flag:'Red', say:['Who raised you?!','I just shoveled that!','That\'s snow joke!']},
   max: {name:'Max', flag:'Green', say:['Hey! No fair!','I\'m telling Mom!','You missed! Mostly!']},
   henry: {name:'Henry', flag:'Blue', say:['Lucky shot!','Is that all?','Brrrrr!']},
   makenna: {name:'Makenna', flag:'Yellow', say:['Not the hair!','My sunglasses!','Rude!']},

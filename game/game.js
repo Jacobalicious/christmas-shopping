@@ -15,7 +15,7 @@ const DX=820,FX=610+DX,BASE=430; // how far the fort is moved away, its middle, 
 let save,me='jacob';
 // every person has their own save on the phone
 // one higher (here and in server.py) = everybody starts from scratch; saves of older seasons are thrown away
-const SEASON=3;try{for(const k of Object.keys(localStorage))if(/^snow(clash|out)/.test(k)&&!k.startsWith('snowclash'+SEASON+'-')&&k!=='snowout'+SEASON)localStorage.removeItem(k)}catch{}
+try{for(const k of Object.keys(localStorage))if(/^snow(clash|out)/.test(k)&&!k.startsWith('snowclash'+SEASON+'-')&&k!=='snowout'+SEASON)localStorage.removeItem(k)}catch{}
 const FRESH=()=>({v:0,xp:0,won:0,gifts:0,opened:0,stars:{},ammo:[0,0,0,0],fort:START(),built:0,thrown:0,seen:0});
 function takeSave(o){save=FRESH();if(o&&typeof o==='object')Object.assign(save,o);oldSave();try{localStorage['snowclash'+SEASON+'-'+me]=JSON.stringify(save)}catch{}}
 function fetchSave(){let o=null;try{o=JSON.parse(localStorage['snowclash'+SEASON+'-'+me]||'null')}catch{}takeSave(o)}
@@ -412,7 +412,7 @@ function goalUI(){
   if(mode==='replay'){$('goalbar').innerHTML=`<b><img src="${faces[own]}">${count('boss')?own===me?'You':FAMILY[own].name:'Buried!'}</b><b><img src="${icons[0]}">${THROWS.length-used.filter(Boolean).length} to go</b>`;return}
   $('goalbar').innerHTML=row(faces[own],!count('boss'),'Bury')+row(ART.snowman.s,!g,`${totals.guard-g}/${totals.guard}`);
 }
-let picking='me',pickMe=me,swapper=false; // swapper = Jacob's phone: home has a button to play as someone else
+let picking='me',pickMe=me,swapper=new URLSearchParams(location.search).has('stay'); // swapper = Jacob's phone: home has a button to play as someone else
 function menu(m){
   away('menu');picking=m;pickMe=me;show('pick');const mine=m==='me';$('pick').classList.toggle('foe',!mine);$('ask').textContent=mine?swapper?'Play as who?':'Who are you?':'Who do you want to bury?';$('go').textContent=mine?'Ready!':'Attack!';$('back').style.display=mine&&!swapper?'none':'';
   const list=mine?Object.keys(FAMILY):rivals();if(!mine)foe=list.find(k=>!save.stars[k])||(list.includes(foe)?foe:list[0]);
