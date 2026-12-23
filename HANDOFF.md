@@ -33,7 +33,7 @@
   Bot that taps mid-air (private/shots/n5.py start,ice "[1,0,0,0]" port): ice fort buried 46% plain, 58% +Triplets, 96% all.
   'Swap player' button on home, only where Jacob is/was the player (swapper in game.js, swapTo in fort.js; test private/shots/swap.py). Swapped-in play saves for real.
   'My tag' (game/tag.js): home button; person sets their own link. Tags hold game/#name; the page forwards AT ONCE (Jacob: no countdown). To play/change back: open the plain game link.
-  12-23: 'Write it on the tag' now also saves + writes a link still in the box (Jacob pasted without Save, so the game link got written). Waiting for his retest.
+  12-23: My tag has NO Save button (Jacob asked): the box saves itself, 'Write it on the tag' saves + writes it. Jacob's 'I coded this fort!' line removed (lines = FAMILY.say in chibi.js).
   Android Chrome also gets 'Write it on the tag' (Web NFC, writing works on Jacob's phone); iPhones can't write from a website. Server /tag, data/tags.db (survives resets). Test: private/shots/tag.py.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.
 
@@ -53,7 +53,7 @@
 4. Gift messages (card.html CARDS, to be merged into the game's gift box opening); NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
-- Game tests: private/shots/tag.py (ports 8941/2) and swap.py (8931/2) can run at the same time; hair.py <out.png> draws characters big. Tests must clear tags.db too, or a saved link forwards the test page away.
+- Game tests: private/shots/tag.py jacob|ben (ports 8941/2, 8951/2; run both at once) and swap.py (8931/2) can run at the same time; hair.py <out.png> draws characters big. Tests must clear tags.db too, or a saved link forwards the test page away.
 - itch.io free downloads work by curl (csrf_token POST to <page>/file/<upload_id>?source=game_download); kenney.nl pages gave no zip link, OpenGameArt has the same packs.
 - Game tests (git-ignored), run from project root: private/shots/fresh.py (first join, reset; its 'empty Done' step is outdated, empty forts are allowed now), small.py (tiny fort, attack shows up), swap.py (swap, presents), inc.py (builder pictures), lab.py (picker on a phone), private/shots/n1.py a (builder) / b (attack, server, replay), n2.py ice,wood,mix,start (balance), n4.py (forts stand still). Never set body.id (Matter uses it; ours is .no).
 - Jacob wants an Angry Birds feel (NOT top-down), as addictive and good-looking as possible. Never use Jacob's pink-shark figure in the game. No real photos online.
