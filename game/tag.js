@@ -29,7 +29,16 @@ const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`htt
     const send=async u=>{save.disabled=fix.disabled=true;msg.textContent='Saving...';try{await post(who,u);show(u);inp.value='';msg.textContent=(u?'Saved! Tap your figure to try it.':'Fixed! It opens the game again.')+('NDEFReader'in window?' Wrote on the tag before? Write it again too.':'')}catch{msg.textContent='Could not save. Try again!'}save.disabled=fix.disabled=false};
     save.onclick=()=>{const u=read(inp.value);if(!u)return msg.textContent='That is not a link.';send(u.split('#')[0]===location.href.split('#')[0]?null:u)};
     inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')save.click()};fix.onclick=()=>send(null);fix.style.display=put.style.display='none';
-    put.onclick=async()=>{msg.textContent='Hold your phone on the figure...';try{await write(cur||plain+'#'+who);msg.textContent='Written on the tag!'}catch(e){msg.textContent=e.name==='NotAllowedError'?'Allow NFC for this page first.':'Could not write it. Turn on NFC and try again!'}};
+    // a link still in the box counts too: save it and write that one, not the old one
+    put.onclick=async()=>{
+      const typed=inp.value.trim();let u=cur;
+      if(typed){u=read(typed);if(!u)return msg.textContent='That is not a link.';if(u.split('#')[0]===location.href.split('#')[0])u=null}
+      msg.textContent='Hold your phone on the figure...';
+      const saved=typed?post(who,u).then(()=>true,()=>false):true;
+      try{await write(u||plain+'#'+who)}catch(e){if(typed&&await saved){show(u);inp.value=''}return msg.textContent=e.name==='NotAllowedError'?'Allow NFC for this page first.':'Could not write it. Turn on NFC and try again!'}
+      if(typed&&await saved){show(u);inp.value=''}
+      msg.textContent='Written on the tag! It opens '+(u?short(u):'Snowball Clash')+'.';
+    };
     open(h,now,url,inp,save,fix,put,msg,tip,x);
     try{show(await get(who))}catch{now.textContent='No connection to the server.'}
   }

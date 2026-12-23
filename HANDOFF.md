@@ -33,7 +33,8 @@
   Bot that taps mid-air (private/shots/n5.py start,ice "[1,0,0,0]" port): ice fort buried 46% plain, 58% +Triplets, 96% all.
   'Swap player' button on home, only where Jacob is/was the player (swapper in game.js, swapTo in fort.js; test private/shots/swap.py). Swapped-in play saves for real.
   'My tag' (game/tag.js): home button; person sets their own link. Tags hold game/#name; the page forwards AT ONCE (Jacob: no countdown). To play/change back: open the plain game link.
-  Android Chrome also gets 'Write it on the tag' (Web NFC, not tested on a real phone); iPhones can't write from a website. Server /tag, data/tags.db (survives resets). Test: private/shots/tag.py.
+  12-23: 'Write it on the tag' now also saves + writes a link still in the box (Jacob pasted without Save, so the game link got written). Waiting for his retest.
+  Android Chrome also gets 'Write it on the tag' (Web NFC, writing works on Jacob's phone); iPhones can't write from a website. Server /tag, data/tags.db (survives resets). Test: private/shots/tag.py.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.
 
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
