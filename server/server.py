@@ -1,5 +1,6 @@
 """Snowball Clash family server: saves, forts and attack recordings. Plain Python, one SQLite file.
 GET /state?me=ben  POST /save {me, save}  POST /raid {me, to, stars, left, replay}  GET /replay?id=1
+POST /reset {me}: that person starts from scratch (the old save stays in table old)
 GET /tag?me=ben  POST /tag {me, url or null}: the own link of somebody's NFC tag"""
 import json, os, sqlite3, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,7 +12,9 @@ SEASON = 3  # same as in game/tag.js: pages from before a reset can't send their
 db = sqlite3.connect(os.environ.get('DB', 'snow.db'), check_same_thread=False)
 db.executescript('''PRAGMA journal_mode=WAL;
 create table if not exists saves(name text primary key, v integer, save text, at integer);
-create table if not exists raids(id integer primary key autoincrement, by_ text, to_ text, stars integer, left_ integer, at integer, replay text);''')
+create table if not exists raids(id integer primary key autoincrement, by_ text, to_ text, stars integer, left_ integer, at integer, replay text);
+create table if not exists resets(name text primary key, n integer);
+create table if not exists old(name text, save text, at integer);''')
 # in its own file, so a game reset does not wipe people's links
 tags = sqlite3.connect(os.path.join(os.path.dirname(os.environ.get('DB', 'snow.db')), 'tags.db'), check_same_thread=False)
 tags.execute('create table if not exists tags(name text primary key, url text)')
@@ -27,6 +30,10 @@ def name(x):
     if not isinstance(x, str) or x not in NAMES: raise Bad
     return x
 
+def resets(me):
+    r = db.execute('select n from resets where name=?', (me,)).fetchone()
+    return r[0] if r else 0
+
 def state(q):
     me = name(q.get('me', [''])[0]); mine = None; forts = {}
     for n, s in db.execute('select name, save from saves'):
@@ -35,16 +42,23 @@ def state(q):
         if s.get('built') and isinstance(s.get('fort'), list): forts[n] = s['fort']
     raids = [dict(zip(('id', 'by', 'to', 'stars', 'left', 'at'), r)) for r in
              db.execute('select id, by_, to_, stars, left_, at from raids order by id desc limit 60')]
-    return {'save': mine, 'forts': forts, 'raids': raids}
+    return {'save': mine, 'forts': forts, 'raids': raids, 'reset': resets(me)}
 
 def save(b):
     me, s = name(b.get('me')), b.get('save')
-    if not isinstance(s, dict): raise Bad
+    if not isinstance(s, dict) or s.get('r', 0) != resets(me): raise Bad  # a phone from before a reset can't send its old save back
     v = whole(s.get('v'), 0, 10**9); t = json.dumps(s, separators=(',', ':'))
     if len(t) > 40_000 or not isinstance(s.get('fort'), list) or len(s['fort']) > 90: raise Bad
     # an older save never replaces a newer one
     db.execute('insert into saves values(?,?,?,?) on conflict(name) do update set v=excluded.v, save=excluded.save, at=excluded.at where excluded.v>=saves.v',
                (me, v, t, int(time.time()))); db.commit()
+    return {'ok': 1}
+
+def reset(b):
+    me = name(b.get('me'))
+    db.execute('insert into old select name, save, ? from saves where name=?', (int(time.time()), me))
+    db.execute('delete from saves where name=?', (me,)); db.execute('delete from raids where to_=?', (me,))
+    db.execute('insert into resets values(?,1) on conflict(name) do update set n=n+1', (me,)); db.commit()
     return {'ok': 1}
 
 def raid(b):
@@ -95,7 +109,7 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path); f = {'/state': state, '/replay': replay, '/tag': tag}.get(u.path)
         self.run(f, parse_qs(u.query)) if f else self.out(404)
     def do_POST(self):
-        f = {'/save': save, '/raid': raid, '/tag': settag}.get(urlparse(self.path).path); n = self.headers.get('Content-Length', '')
+        f = {'/save': save, '/raid': raid, '/reset': reset, '/tag': settag}.get(urlparse(self.path).path); n = self.headers.get('Content-Length', '')
         if not f: return self.out(404)
         if not n.isdigit() or int(n) > MAX_BODY: self.close_connection = True; return self.out(413)
         try: b = json.loads(self.rfile.read(int(n)))

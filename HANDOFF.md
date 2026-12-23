@@ -18,18 +18,20 @@
   Own public repo Jacobalicious/snowball = copy of game/. Publish: commit + git push, then `bash tools/push_game.sh`.
   Old christmas-shopping/game/ link forwards there with ?query and #name: given-away figures have it, so NEVER rename/remove this repo or game/.
   Admin: snowball/admin.html (also a button on home, only where Jacob is/was the player): everybody's tag link, Change link, Play (?stay#name = never forwards, counts as Jacob looking). No password (Jacob told).
+  Admin Reset (two taps) = that person from scratch, tag link stays. Server POST /reset: counts up `resets`, old save kept in table `old`, attacks on them deleted; save.r must match, so phones drop their old save within 6s at home.
+  Admin Test games = ./?stay&test=ice-all-4 (start|ice|wood|mix|brick - plain|all - 4|5), TEST in game.js: nothing saved or sent. Check: private/shots/reset.py.
   My tag (game/tag.js): person sets their own link; game/#name forwards AT ONCE (no countdown). No Save button, the box saves itself. Android Chrome also writes tags (Web NFC); iPhones can't.
   All tag links were empty (= game) at the end of 12-23. Server: data/tags.db, survives resets.
   Character lines = FAMILY.say in game/chibi.js. Jacob wants no "I made this" type lines for himself; he picks/swaps lines often.
   4 throws instead of 5 (Jacob, "maybe"); old recordings keep 5 (rec.n). Same bot, buried of 24, 5 -> 4 throws: starter 18->15, ice 9->4, ice all specials 19->8,
   wood all specials 11->4. Offered easier-to-knock-out characters (BOSSHP in game.js); waiting for Jacob to try it.
   Asked, not answered: remove the limit of 6 per wood/brick piece (MOST in fort.js)? He wants no "you need X" restrictions.
-  Jacob still to test: Max's figure -> new link, writing the new link on a tag, how 4 shots feels, fresh start.
+  Jacob still to test: test games + Reset, Max's figure -> new link, writing the new link on a tag, how 4 shots feels, fresh start.
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
   Home checks for attacks every 6s (server allows 120 calls/min per wifi). Real family data is in it: don't test with writes.
   Live checks from this PC's Chrome need --host-resolver-rules (else "No connection"): private/shots/fwd.py, live.py (ben), live2.py (jacob).
   Reset everyone (now season 3): raise SEASON in game/tag.js AND server/server.py, stop container, move data/snow.db* away, copy server.py to Tower, start, publish.
-  Old data: Tower ~/snowball/backup-season1 and 2. (Tower's server.py differs from the repo only in a comment.)
+  Old data: Tower ~/snowball/backup-season1 and 2. 
   Files: game.js = throwing, physics, recording/replays; fort.js = home, builder, XP/presents; net.js = server sync; tag.js = SEASON/SERVER/call() + My tag; server/ = Python + SQLite.
   Fort = loose pieces with real physics, materials from presents (save.bag); presents 1, 3, 5 unlock Triplets, Big One, Boom Gift (save.got). First fort any size, even empty.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign, trees behind the tray buttons,
