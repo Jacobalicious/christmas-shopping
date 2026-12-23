@@ -25,7 +25,7 @@ const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`htt
     const put=btn('Write it on the tag'),tip=el('p','tip');
     inp.type='text';inp.inputMode='url';inp.autocapitalize='off';inp.autocomplete='off';inp.spellcheck=false;inp.maxLength=500;inp.placeholder='Paste a link';
     inp.oncontextmenu=e=>e.stopPropagation(); // the game blocks long-press menus, but here you need Paste
-    const show=u=>{cur=u;put.style.display='NDEFReader'in window?'':'none';tip.textContent=u?`To play or change it back, open ${short(plain)}`:'';now.textContent=u?'Tapping your figure opens:':'Tapping your figure opens Snowball Clash.';url.textContent=u?short(u):'';fix.style.display=u?'':'none'};
+    const show=u=>{cur=u;put.style.display='NDEFReader'in window?'':'none';tip.textContent=u?`To play or change it back, open ${plain.replace(/^https?:\/\//,"")}`:'';now.textContent=u?'Tapping your figure opens:':'Tapping your figure opens Snowball Clash.';url.textContent=u?short(u):'';fix.style.display=u?'':'none'};
     const send=async u=>{save.disabled=fix.disabled=true;msg.textContent='Saving...';try{await post(who,u);show(u);inp.value='';msg.textContent=(u?'Saved! Tap your figure to try it.':'Fixed! It opens the game again.')+('NDEFReader'in window?' Wrote on the tag before? Write it again too.':'')}catch{msg.textContent='Could not save. Try again!'}save.disabled=fix.disabled=false};
     save.onclick=()=>{const u=read(inp.value);if(!u)return msg.textContent='That is not a link.';send(u.split('#')[0]===location.href.split('#')[0]?null:u)};
     inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')save.click()};fix.onclick=()=>send(null);fix.style.display=put.style.display='none';
