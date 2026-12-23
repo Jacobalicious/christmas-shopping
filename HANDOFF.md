@@ -18,9 +18,10 @@
   Attacks hit people's real forts; whoever has not joined has a starter fort (FORTS). Every attack is recorded; owner watches it on home. Fort held while away = +40 XP.
 
 ## In progress
-- Snowball Clash is LIVE and pushed (12-22), no half-finished code. The family is playing it (Makenna buried Jacob 12-22).
+- Snowball Clash is LIVE and pushed (12-23), no half-finished code. The family is playing it.
+  12-23: player data reset (season 3), Max's hair shoulder length (back='short' in tools/make_art.py), My tag forwards at once.
   Asked Jacob, not answered: remove the limit of 6 per wood/brick piece (MOST in fort.js)? He wants no "you need X" restrictions.
-  Jacob still to test: Swap player, first present = Triplets, Makenna's attack showing with Watch, Done with a tiny fort.
+  Jacob still to test: fresh start (new fort asked), My tag link with a real figure, 'Write it on the tag' on a real Android.
   Home checks for attacks every 6s and on focus (net.js; server allows 120 calls/min per wifi, so don't go much faster).
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
   Real family data is in it: don't test with writes. Live check: private/shots/live.py (ben) / live2.py (jacob) (block saving; funnel's public IP hardcoded).
@@ -43,14 +44,15 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00. Fix what Jacob reports from testing the live Snowball Clash.
-0. Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
-1. Max: Jacob puts the NFC tag in at the layer 15 pause and resumes; then check the print came out. Mom's 3D viewer was sent to him 12-22.
+00. Fix what Jacob reports from testing the fresh start and My tag.
+0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
+1. Max: Jacob puts the NFC tag in at the layer 15 pause and resumes; then check the print came out. Mom's and Max's 3D viewers were sent to him.
 2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 3. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
 4. Gift messages (card.html CARDS, to be merged into the game's gift box opening); NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
+- Game tests: private/shots/tag.py (ports 8941/2) and swap.py (8931/2) can run at the same time; hair.py <out.png> draws characters big. Tests must clear tags.db too, or a saved link forwards the test page away.
 - itch.io free downloads work by curl (csrf_token POST to <page>/file/<upload_id>?source=game_download); kenney.nl pages gave no zip link, OpenGameArt has the same packs.
 - Game tests (git-ignored), run from project root: private/shots/fresh.py (first join, reset; its 'empty Done' step is outdated, empty forts are allowed now), small.py (tiny fort, attack shows up), swap.py (swap, presents), inc.py (builder pictures), lab.py (picker on a phone), private/shots/n1.py a (builder) / b (attack, server, replay), n2.py ice,wood,mix,start (balance), n4.py (forts stand still). Never set body.id (Matter uses it; ours is .no).
 - Jacob wants an Angry Birds feel (NOT top-down), as addictive and good-looking as possible. Never use Jacob's pink-shark figure in the game. No real photos online.
