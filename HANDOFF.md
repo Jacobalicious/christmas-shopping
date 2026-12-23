@@ -35,7 +35,7 @@
   'My tag' (game/tag.js): home button; person sets their own link. Tags hold game/#name; the page forwards AT ONCE (Jacob: no countdown). To play/change back: open the plain game link.
   12-23: game/admin.html (Admin button on home, Jacob's phone only): everybody's tag link, Change link, Play (= game/?stay#name, never forwards). No password. Test: private/shots/admin.py.
   SHORTER LINK (Jacob asked, no "shopping"): waiting for him to run tools/new_game_link.ps1 -> jacobalicious.github.io/snowball/#name. After that: make the old game/ page
-  forward there KEEPING ?query and #name (given-away figures have the old link; never rename this repo, old tags would die), and every game push also needs the subtree push.
+  forward there KEEPING ?query and #name (given-away figures have the old link; never rename this repo, old tags would die), and every game push also needs: git commit-tree master:game -p <head of snowball repo> -m msg, pushed to the snowball repo.
   12-23: My tag has NO Save button (Jacob asked): the box saves itself, 'Write it on the tag' saves + writes it. Jacob's 'I coded this fort!' line removed (lines = FAMILY.say in chibi.js).
   Android Chrome also gets 'Write it on the tag' (Web NFC, writing works on Jacob's phone); iPhones can't write from a website. Server /tag, data/tags.db (survives resets). Test: private/shots/tag.py.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.

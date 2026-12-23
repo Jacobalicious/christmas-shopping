@@ -2,7 +2,7 @@
 Set-Location (Split-Path $PSScriptRoot)
 gh repo create Jacobalicious/snowball --public
 if ($LASTEXITCODE -ne 0) { Write-Host 'Could not make the repo.'; return }
-$sha = git subtree split -q --prefix=game master
+$sha = git commit-tree master:game -m "Snowball Clash"
 git push https://github.com/Jacobalicious/snowball.git "${sha}:refs/heads/master"
 if ($LASTEXITCODE -ne 0) { Write-Host 'Could not upload the game.'; return }
 gh api -X POST repos/Jacobalicious/snowball/pages -f 'source[branch]=master' -f 'source[path]=/' --silent
