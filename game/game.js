@@ -15,7 +15,7 @@ const DX=820,FX=610+DX,BASE=430; // how far the fort is moved away, its middle, 
 let save,me='jacob';
 // every person has their own save on the phone
 // one higher (here and in server.py) = everybody starts from scratch; saves of older seasons are thrown away
-const SEASON=2;try{for(const k of Object.keys(localStorage))if(/^snow(clash|out)/.test(k)&&!k.startsWith('snowclash'+SEASON+'-')&&k!=='snowout'+SEASON)localStorage.removeItem(k)}catch{}
+const SEASON=3;try{for(const k of Object.keys(localStorage))if(/^snow(clash|out)/.test(k)&&!k.startsWith('snowclash'+SEASON+'-')&&k!=='snowout'+SEASON)localStorage.removeItem(k)}catch{}
 const FRESH=()=>({v:0,xp:0,won:0,gifts:0,opened:0,stars:{},ammo:[0,0,0,0],fort:START(),built:0,thrown:0,seen:0});
 function takeSave(o){save=FRESH();if(o&&typeof o==='object')Object.assign(save,o);oldSave();try{localStorage['snowclash'+SEASON+'-'+me]=JSON.stringify(save)}catch{}}
 function fetchSave(){let o=null;try{o=JSON.parse(localStorage['snowclash'+SEASON+'-'+me]||'null')}catch{}takeSave(o)}

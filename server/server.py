@@ -7,7 +7,7 @@ from urllib.parse import urlparse, parse_qs
 
 NAMES = {'jacob', 'mom', 'dad', 'max', 'henry', 'makenna', 'jaden', 'ben', 'oriana'}
 MAX_BODY, KEEP, PER_MIN = 700_000, 300, 120
-SEASON = 2  # same as in game.js: pages from before a reset can't send their old saves back
+SEASON = 3  # same as in game.js: pages from before a reset can't send their old saves back
 db = sqlite3.connect(os.environ.get('DB', 'snow.db'), check_same_thread=False)
 db.executescript('''PRAGMA journal_mode=WAL;
 create table if not exists saves(name text primary key, v integer, save text, at integer);

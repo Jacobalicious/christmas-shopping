@@ -25,16 +25,14 @@
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
   Real family data is in it: don't test with writes. Live check: private/shots/live.py (ben) / live2.py (jacob) (block saving; funnel's public IP hardcoded).
   Links: game/#jacob mom dad max henry makenna jaden ben oriana (these go on the NFC tags). Plain link = "Who are you?" picker.
-  Offered Jacob another reset right before Christmas (not answered).
-  RESET 12-22 (Jacob asked): everyone from scratch = season 2. To reset again: raise SEASON in game.js AND server/server.py, stop container, move data/snow.db* away,
-  copy server.py to Tower, start, push. Old data: Tower ~/snowball/backup-season1. First fort screen comes first, but any size counts, even empty (Jacob: no restrictions like "needs 5 pieces"). No starter/custom label in the picker.
+  RESET 12-23 (Jacob asked): everyone from scratch = season 3 (tag links kept). To reset again: raise SEASON in game.js AND server/server.py, stop container, move data/snow.db* away,
+  copy server.py to Tower, start, push. Old data: Tower ~/snowball/backup-season1 and 2. First fort screen comes first, but any size counts, even empty (Jacob: no restrictions like "needs 5 pieces"). No starter/custom label in the picker.
   No passwords: anyone with the link can play as anyone (Jacob told). Balance (bot, 24 games): ice fort buried 2 in 3, wood ~1 in 5, starter ~3 in 4. BOSSHP in game.js.
   12-22: everyone starts with 5 plain snowballs; presents 1, 3, 5 (at the latest) unlock Triplets, Big One, Boom Gift (save.got). Saves with a leveled special keep it.
   Bot that taps mid-air (private/shots/n5.py start,ice "[1,0,0,0]" port): ice fort buried 46% plain, 58% +Triplets, 96% all.
   'Swap player' button on home, only where Jacob is/was the player (swapper in game.js, swapTo in fort.js; test private/shots/swap.py). Swapped-in play saves for real.
-  12-22 'My tag' (game/tag.js, Jacob asked): button on home; person sets their own link. The NFC tag is NEVER rewritten: it always holds game/#name,
-  the page shows 'Opening in 3...' and forwards. 'Put the game back' undoes it. Server GET/POST /tag, in data/tags.db (own file: survives game resets). Test: private/shots/tag.py.
-  If tags get locked/written, they must hold game/#name for this to work.
+  'My tag' (game/tag.js): home button; person sets their own link. Tags hold game/#name; the page forwards AT ONCE (Jacob: no countdown). To play/change back: open the plain game link.
+  Android Chrome also gets 'Write it on the tag' (Web NFC, not tested on a real phone); iPhones can't write from a website. Server /tag, data/tags.db (survives resets). Test: private/shots/tag.py.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.
 
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files

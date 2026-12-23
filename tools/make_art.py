@@ -32,7 +32,7 @@ PEOPLE = {
   'jacob':   dict(front='chupchik', hair='#6b4630', shirt='#8b6cf0', pants='#39415f', hat='beanie', hc='#ff5a7d', brim='#ff9db1', extra='strings'),
   'mom':     dict(back='short', front='regular', hair='#e9c885', shirt='#5fa37c', pants='#45669c', hat='cap', hc='#25325c', brim='#18213f', extra='heart'),
   'dad':     dict(front='straight', hair='#2b2524', shirt='#e33b4b', pants='#33313a', extra='moto'),
-  'max':     dict(back='long', front='regular', hair='#f0c45c', shirt='#33343f', pants='#3a4f94', hat='cap', hc='#33343f', brim='#2f9a5b'),
+  'max':     dict(back='short', front='regular', hair='#f0c45c', shirt='#33343f', pants='#3a4f94', hat='cap', hc='#33343f', brim='#2f9a5b'),
   'henry':   dict(front='chupchik', hair='#dba74f', shirt='#fff1d2', pants='#2f3a5f'),
   'makenna': dict(back='long', front='elegant', hair='#f5c04f', shirt='#fff1e0', sleeve='#6fcbe0', pants='#8fb4ea', glass='shades'),
   'jaden':   dict(front='regular', hair='#5f3b28', shirt='#2b6350', pants='#4b4f5b', extra='jacket'),
