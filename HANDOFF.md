@@ -26,7 +26,7 @@
   4 throws instead of 5 (Jacob, "maybe"); old recordings keep 5 (rec.n). Same bot, buried of 24, 5 -> 4 throws: starter 18->15, ice 9->4, ice all specials 19->8,
   wood all specials 11->4. Offered easier-to-knock-out characters (BOSSHP in game.js); waiting for Jacob to try it.
   Asked, not answered: remove the limit of 6 per wood/brick piece (MOST in fort.js)? He wants no "you need X" restrictions.
-  Jacob still to test: test games + Reset, Max's figure -> new link, writing the new link on a tag, how 4 shots feels, fresh start.
+  Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, Max's figure -> new link, writing the new link on a tag, how 4 shots feels, fresh start.
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
   Home checks for attacks every 6s (server allows 120 calls/min per wifi). Real family data is in it: don't test with writes.
   Live checks from this PC's Chrome need --host-resolver-rules (else "No connection"): private/shots/fwd.py, live.py (ben), live2.py (jacob).
@@ -45,7 +45,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00. Fix what Jacob reports from testing (new link, My tag, admin page, 4 shots).
+00. Wait for Jacob's verdict on 4 vs 5 shots (he tries them with Admin > Test games), then fix what he reports (Reset, new link, My tag).
 0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
 1. Max: Jacob puts the NFC tag in at the layer 15 pause and resumes; then check the print came out. Mom's and Max's 3D viewers were sent to him.
 2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
