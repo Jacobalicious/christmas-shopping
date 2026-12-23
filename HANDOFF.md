@@ -10,36 +10,30 @@
 - Ready files (all ~70mm tall, Jacob wants all the same size): private/{ben,oriana,jaden}-nfc-70mm-lip.3mf
 - 3D viewers for Ben, Jaden, Oriana re-sent to Jacob 12-21 (private/*-paint.html, need internet for three.js; no NFC base on them).
 - NFC base style settled: 'lip' (pause when hole is ~1/4 roofed). Slot+plug rejected (tag could fall out).
-- Snowball Clash (game/), public page https://jacobalicious.github.io/snowball/#ben (update: tools/push_game.sh).
-  #name = who you are (NFC tag), no name = pick. Always sideways (upright phone: page turned 90deg, pt() maps touches).
-  Files: game.js = throwing, physics, recording/replays; fort.js = home, builder, XP/presents; net.js = server; server/ = the server (Python + SQLite).
-  12-22 REWRITE (Jacob asked): fort = loose pieces with real physics, drag in, Turn button / yellow knob / second finger turns, Undo, Test it!.
-  Each piece has its own material (save.bag 'plank-wood': 2); presents bring new pieces. No "hide yourself" rules. No Defend, no computer rivals.
-  Attacks hit people's real forts; whoever has not joined has a starter fort (FORTS). Every attack is recorded; owner watches it on home. Fort held while away = +40 XP.
+- Snowball Clash (game/): family snowball game, see In progress.
 
 ## In progress
-- Snowball Clash is LIVE and pushed (12-23), no half-finished code. The family is playing it.
-  12-23: player data reset (season 3), Max's hair shoulder length (back='short' in tools/make_art.py), My tag forwards at once.
-  Asked Jacob, not answered: remove the limit of 6 per wood/brick piece (MOST in fort.js)? He wants no "you need X" restrictions.
-  Jacob still to test: fresh start (new fort asked), My tag link with a real figure, 'Write it on the tag' on a real Android.
-  Home checks for attacks every 6s and on focus (net.js; server allows 120 calls/min per wifi, so don't go much faster).
+- Snowball Clash is LIVE (12-23), no half-finished code. The family is playing it.
+  LINK: https://jacobalicious.github.io/snowball/#name (jacob mom dad max henry makenna jaden ben oriana; these go on the tags). Plain link = "Who are you?" picker.
+  Own public repo Jacobalicious/snowball = copy of game/. Publish: commit + git push, then `bash tools/push_game.sh`.
+  Old christmas-shopping/game/ link forwards there with ?query and #name: given-away figures have it, so NEVER rename/remove this repo or game/.
+  Admin: snowball/admin.html (also a button on home, only where Jacob is/was the player): everybody's tag link, Change link, Play (?stay#name = never forwards, counts as Jacob looking). No password (Jacob told).
+  My tag (game/tag.js): person sets their own link; game/#name forwards AT ONCE (no countdown). No Save button, the box saves itself. Android Chrome also writes tags (Web NFC); iPhones can't.
+  All tag links were empty (= game) at the end of 12-23. Server: data/tags.db, survives resets.
+  Character lines = FAMILY.say in game/chibi.js. Jacob wants no "I made this" type lines for himself; he picks/swaps lines often.
+  4 throws instead of 5 (Jacob, "maybe"); old recordings keep 5 (rec.n). Same bot, buried of 24, 5 -> 4 throws: starter 18->15, ice 9->4, ice all specials 19->8,
+  wood all specials 11->4. Offered easier-to-knock-out characters (BOSSHP in game.js); waiting for Jacob to try it.
+  Asked, not answered: remove the limit of 6 per wood/brick piece (MOST in fort.js)? He wants no "you need X" restrictions.
+  Jacob still to test: Max's figure -> new link, writing the new link on a tag, how 4 shots feels, fresh start.
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
-  Real family data is in it: don't test with writes. Live check: private/shots/live.py (ben) / live2.py (jacob) (block saving; funnel's public IP hardcoded).
-  Links: game/#jacob mom dad max henry makenna jaden ben oriana (these go on the NFC tags). Plain link = "Who are you?" picker.
-  RESET 12-23 (Jacob asked): everyone from scratch = season 3 (tag links kept). To reset again: raise SEASON in game/tag.js AND server/server.py, stop container, move data/snow.db* away,
-  copy server.py to Tower, start, push. Old data: Tower ~/snowball/backup-season1 and 2. First fort screen comes first, but any size counts, even empty (Jacob: no restrictions like "needs 5 pieces"). No starter/custom label in the picker.
-  No passwords: anyone with the link can play as anyone (Jacob told). Balance (bot, 24 games): ice fort buried 2 in 3, wood ~1 in 5, starter ~3 in 4. BOSSHP in game.js.
-  12-23: 4 throws instead of 5 (Jacob). Same bot, buried of 24, 5 throws -> 4: starter 18->15, ice 9->4, ice all specials 19->8, wood all specials 11->4. Offered him softer characters (BOSSHP) to make up for it; no answer yet.
-  12-22: everyone starts with plain snowballs; presents 1, 3, 5 (at the latest) unlock Triplets, Big One, Boom Gift (save.got). Saves with a leveled special keep it.
-  Bot that taps mid-air (private/shots/n5.py start,ice "[1,0,0,0]" port): ice fort buried 46% plain, 58% +Triplets, 96% all.
-  'Swap player' button on home, only where Jacob is/was the player (swapper in game.js, swapTo in fort.js; test private/shots/swap.py). Swapped-in play saves for real.
-  'My tag' (game/tag.js): home button; person sets their own link. Tags hold game/#name; the page forwards AT ONCE (Jacob: no countdown). To play/change back: open the plain game link.
-  12-23: game/admin.html (Admin button on home, Jacob's phone only): everybody's tag link, Change link, Play (= game/?stay#name, never forwards). No password. Test: private/shots/admin.py.
-  LINK is now https://jacobalicious.github.io/snowball/#name (own public repo Jacobalicious/snowball = copy of game/). The old christmas-shopping/game/ link forwards there with ?query and #name:
-  given-away figures have it, so never rename/remove this repo or game/. To publish: commit + git push, then `bash tools/push_game.sh`.
-  12-23: My tag has NO Save button (Jacob asked): the box saves itself, 'Write it on the tag' saves + writes it. Jacob's 'I coded this fort!' line removed (lines = FAMILY.say in chibi.js).
-  Android Chrome also gets 'Write it on the tag' (Web NFC, writing works on Jacob's phone); iPhones can't write from a website. Server /tag, data/tags.db (survives resets). Test: private/shots/tag.py.
-  Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.
+  Home checks for attacks every 6s (server allows 120 calls/min per wifi). Real family data is in it: don't test with writes.
+  Live checks from this PC's Chrome need --host-resolver-rules (else "No connection"): private/shots/fwd.py, live.py (ben), live2.py (jacob).
+  Reset everyone (now season 3): raise SEASON in game/tag.js AND server/server.py, stop container, move data/snow.db* away, copy server.py to Tower, start, publish.
+  Old data: Tower ~/snowball/backup-season1 and 2. (Tower's server.py differs from the repo only in a comment.)
+  Files: game.js = throwing, physics, recording/replays; fort.js = home, builder, XP/presents; net.js = server sync; tag.js = SEASON/SERVER/call() + My tag; server/ = Python + SQLite.
+  Fort = loose pieces with real physics, materials from presents (save.bag); presents 1, 3, 5 unlock Triplets, Big One, Boom Gift (save.got). First fort any size, even empty.
+  Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign, trees behind the tray buttons,
+  yellow oval under picked person, point-blank shots, box-grid builder, Defend, computer rivals.
 
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
   private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Mom PRINTED 12-22. Max sent to Puppy
@@ -49,7 +43,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00. Fix what Jacob reports from testing the fresh start and My tag.
+00. Fix what Jacob reports from testing (new link, My tag, admin page, 4 shots).
 0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
 1. Max: Jacob puts the NFC tag in at the layer 15 pause and resumes; then check the print came out. Mom's and Max's 3D viewers were sent to him.
 2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
@@ -57,7 +51,7 @@
 4. Gift messages (card.html CARDS, to be merged into the game's gift box opening); NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
-- Game tests: private/shots/tag.py jacob|ben (ports 8941/2, 8951/2; run both at once) and swap.py (8931/2) can run at the same time; hair.py <out.png> draws characters big. Tests must clear tags.db too, or a saved link forwards the test page away.
+- Game tests: private/shots/tag.py jacob|ben, admin.py, swap.py, old5.py have their own ports: run them at the same time. n5.py <forts> "[1,0,0,0]" <port> = balance bot. hair.py <out.png> draws characters big.
 - itch.io free downloads work by curl (csrf_token POST to <page>/file/<upload_id>?source=game_download); kenney.nl pages gave no zip link, OpenGameArt has the same packs.
 - Game tests (git-ignored), run from project root: private/shots/fresh.py (first join, reset; its 'empty Done' step is outdated, empty forts are allowed now), small.py (tiny fort, attack shows up), swap.py (swap, presents), inc.py (builder pictures), lab.py (picker on a phone), private/shots/n1.py a (builder) / b (attack, server, replay), n2.py ice,wood,mix,start (balance), n4.py (forts stand still). Never set body.id (Matter uses it; ours is .no).
 - Jacob wants an Angry Birds feel (NOT top-down), as addictive and good-looking as possible. Never use Jacob's pink-shark figure in the game. No real photos online.
