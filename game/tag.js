@@ -10,8 +10,8 @@ const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`htt
   const btn=(s,f,c='btn')=>{const b=el('button',c,s);b.onclick=f;return b};
   const short=u=>{const x=new URL(u),s=x.host.replace(/^www\./,'')+x.pathname.replace(/\/$/,'');return s.length>40?s.slice(0,38)+'...':s};
   const web=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')&&!x.username?x.href:null}catch{return null}};
-  // what people type: a link, a link without https, or @name for Instagram
-  const read=s=>{s=s.trim();if(/^@[\w.]+$/.test(s))s='https://www.instagram.com/'+s.slice(1);else if(!/^[a-z][a-z0-9+.-]*:/i.test(s))s='https://'+s;return web(s)};
+  // what people type: a link, with or without https
+  const read=s=>{s=s.trim();if(s.startsWith('@'))return null;if(!/^[a-z][a-z0-9+.-]*:/i.test(s))s='https://'+s;return web(s)};
   const post=(who,url)=>call('/tag',{me:who,url});
   const get=async who=>{const r=await fetch(API+'/tag?me='+encodeURIComponent(who),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const u=(await r.json()).url;return u?web(u):null};
 
@@ -24,7 +24,7 @@ const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),API=LOCAL?`htt
   }
   async function edit(who){
     const h=el('h2','','My tag'),now=el('p','','Loading...'),url=el('p','url'),inp=el('input'),msg=el('p','msg'),save=btn('Save',null,'btn main'),fix=btn('Put the game back'),x=btn('Close',close,'btn sm');
-    inp.type='text';inp.inputMode='url';inp.autocapitalize='off';inp.autocomplete='off';inp.spellcheck=false;inp.maxLength=500;inp.placeholder='Paste a link, or @instagram';
+    inp.type='text';inp.inputMode='url';inp.autocapitalize='off';inp.autocomplete='off';inp.spellcheck=false;inp.maxLength=500;inp.placeholder='Paste a link';
     inp.oncontextmenu=e=>e.stopPropagation(); // the game blocks long-press menus, but here you need Paste
     const show=u=>{now.textContent=u?'Tapping your figure opens:':'Tapping your figure opens Snowball Clash.';url.textContent=u?short(u):'';fix.style.display=u?'':'none'};
     const send=async u=>{save.disabled=fix.disabled=true;msg.textContent='Saving...';try{await post(who,u);show(u);inp.value='';msg.textContent=u?'Saved! Tap your figure to try it.':'Fixed! It opens the game again.'}catch{msg.textContent='Could not save. Try again!'}save.disabled=fix.disabled=false};
