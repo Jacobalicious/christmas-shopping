@@ -4,7 +4,7 @@ Jacob's 2026 Christmas gift planner + custom 3D-printed gifts. A sketch: plain H
 
 ## Layout
 - index.html: gift planner (ideas, people, budget, NFC tickbox). Data in browser localStorage only.
-- game/: Snowball Clash, the family game (see HANDOFF.md). NFC tags hold `game/#<name>`.
+- game/: Snowball Clash, the family game (see HANDOFF.md). NFC tags hold `jacobalicious.github.io/snowball/#<name>`.
 - card.html: NFC tap-to-open card. Messages live in the CARDS object; each NFC tag holds `card.html#<key>`.
 - PICKS.md: gifts chosen per person (MakerWorld links). research/: option lists.
 - private/: family photos for chibi figurines. Git-ignored. NEVER commit or push (repo is public).
@@ -12,7 +12,7 @@ Jacob's 2026 Christmas gift planner + custom 3D-printed gifts. A sketch: plain H
 
 ## Run / test
 - Open index.html or card.html straight in a browser. No server, no tests.
-- GitHub Pages is on (serves master): https://jacobalicious.github.io/christmas-shopping/game/
+- GitHub Pages is on (serves master): https://jacobalicious.github.io/snowball/ (publish the game: `bash tools/push_game.sh` after committing; the old christmas-shopping/game/ link forwards there)
 
 ## Chibi figurine workflow
 - MakerWorld MakerLab "Aimia" in Jacob's Chrome (logged in): Image mode (upload photo + chibi prompt

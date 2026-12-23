@@ -10,7 +10,7 @@
 - Ready files (all ~70mm tall, Jacob wants all the same size): private/{ben,oriana,jaden}-nfc-70mm-lip.3mf
 - 3D viewers for Ben, Jaden, Oriana re-sent to Jacob 12-21 (private/*-paint.html, need internet for three.js; no NFC base on them).
 - NFC base style settled: 'lip' (pause when hole is ~1/4 roofed). Slot+plug rejected (tag could fall out).
-- Snowball Clash (game/), public page https://jacobalicious.github.io/christmas-shopping/game/#ben (Pages serves master; push = update).
+- Snowball Clash (game/), public page https://jacobalicious.github.io/snowball/#ben (update: tools/push_game.sh).
   #name = who you are (NFC tag), no name = pick. Always sideways (upright phone: page turned 90deg, pt() maps touches).
   Files: game.js = throwing, physics, recording/replays; fort.js = home, builder, XP/presents; net.js = server; server/ = the server (Python + SQLite).
   12-22 REWRITE (Jacob asked): fort = loose pieces with real physics, drag in, Turn button / yellow knob / second finger turns, Undo, Test it!.
@@ -34,8 +34,8 @@
   'Swap player' button on home, only where Jacob is/was the player (swapper in game.js, swapTo in fort.js; test private/shots/swap.py). Swapped-in play saves for real.
   'My tag' (game/tag.js): home button; person sets their own link. Tags hold game/#name; the page forwards AT ONCE (Jacob: no countdown). To play/change back: open the plain game link.
   12-23: game/admin.html (Admin button on home, Jacob's phone only): everybody's tag link, Change link, Play (= game/?stay#name, never forwards). No password. Test: private/shots/admin.py.
-  SHORTER LINK (Jacob asked, no "shopping"): waiting for him to run tools/new_game_link.ps1 -> jacobalicious.github.io/snowball/#name. After that: make the old game/ page
-  forward there KEEPING ?query and #name (given-away figures have the old link; never rename this repo, old tags would die), and every game push also needs: git commit-tree master:game -p <head of snowball repo> -m msg, pushed to the snowball repo.
+  LINK is now https://jacobalicious.github.io/snowball/#name (own public repo Jacobalicious/snowball = copy of game/). The old christmas-shopping/game/ link forwards there with ?query and #name:
+  given-away figures have it, so never rename/remove this repo or game/. To publish: commit + git push, then `bash tools/push_game.sh`.
   12-23: My tag has NO Save button (Jacob asked): the box saves itself, 'Write it on the tag' saves + writes it. Jacob's 'I coded this fort!' line removed (lines = FAMILY.say in chibi.js).
   Android Chrome also gets 'Write it on the tag' (Web NFC, writing works on Jacob's phone); iPhones can't write from a website. Server /tag, data/tags.db (survives resets). Test: private/shots/tag.py.
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign (example snowballs fly in instead), trees behind the tray buttons, yellow oval under picked person, point-blank shots, box-grid builder, Defend.
