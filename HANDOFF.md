@@ -13,7 +13,7 @@
 - Snowball Clash (game/): family snowball game, see In progress.
 
 ## In progress
-- Snowball Clash is LIVE (12-23), no half-finished code. The family is playing it.
+- Snowball Clash is LIVE (last update 12-25, leaderboard), no half-finished code. The family is playing it.
   LINK: https://jacobalicious.github.io/snowball/#name (jacob mom dad max henry makenna jaden ben oriana; these go on the tags). Plain link = "Who are you?" picker.
   Own public repo Jacobalicious/snowball = copy of game/. Publish: commit + git push, then `bash tools/push_game.sh`.
   Old christmas-shopping/game/ link forwards there with ?query and #name: given-away figures have it, so NEVER rename/remove this repo or game/.
@@ -49,6 +49,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
+000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
 0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
 1. Max: Jacob puts the NFC tag in at the layer 15 pause and resumes; then check the print came out. Mom's and Max's 3D viewers were sent to him.
@@ -57,6 +58,7 @@
 4. Gift messages (card.html CARDS, to be merged into the game's gift box opening); NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
+- Server deploy: copy server.py over Tower ~/snowball/server.py in place (it is a mounted file), `docker restart snowball`; server first, then push_game.sh. A new screen's state name must be in the list in update() in game.js, else the physics runs without a world.
 - Game tests: private/shots/tag.py jacob|ben, admin.py, swap.py, old5.py have their own ports: run them at the same time. n5.py <forts> "[1,0,0,0]" <port> = balance bot. hair.py <out.png> draws characters big.
 - itch.io free downloads work by curl (csrf_token POST to <page>/file/<upload_id>?source=game_download); kenney.nl pages gave no zip link, OpenGameArt has the same packs.
 - Game tests (git-ignored), run from project root: private/shots/fresh.py (first join, reset; its 'empty Done' step is outdated, empty forts are allowed now), small.py (tiny fort, attack shows up), swap.py (swap, presents), inc.py (builder pictures), lab.py (picker on a phone), private/shots/n1.py a (builder) / b (attack, server, replay), n2.py ice,wood,mix,start (balance), n4.py (forts stand still). Never set body.id (Matter uses it; ours is .no).
