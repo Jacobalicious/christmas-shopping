@@ -29,6 +29,8 @@
   (older saves get the difference once, save.more), wood/brick limit MOST 6 -> 12, starter forts got a front and back wall (WALLS in game.js).
   Bot now, 4 plain: starter 11-12/24, every built fort 0/24; all specials: starter 23/40, ice 8/40, wood 3/40. Too hard for the family? Take a layer out of AUTO. Forts people already built stay as they were.
   Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, Max's figure -> new link, writing the new link on a tag, how 4 shots feels, fresh start.
+  Leaderboard (12-25, live): button on home, stars out of 24. Server tables forts (fort version per person) + stars (best attack, tied to a version). Changing a fort (piece added/removed/moved 25+ units)
+  = new version: everybody's stars on it stop counting, attackers get a sign on home + 'New fort!' badge (picker, leaderboard) until they attack it again. save.stars is now a copy of the server's. Test: private/shots/lead.py. Db before: Tower ~/snowball/backup-before-leaderboard.db.
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
   Home checks for attacks every 6s (server allows 120 calls/min per wifi). Real family data is in it: don't test with writes.
   Live checks from this PC's Chrome need --host-resolver-rules (else "No connection"): private/shots/fwd.py, live.py (ben), live2.py (jacob).
