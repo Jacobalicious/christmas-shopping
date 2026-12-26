@@ -2,7 +2,7 @@
 GET /state?me=ben  POST /save {me, save}  POST /raid {me, to, stars, left, replay}  GET /replay?id=1
 POST /reset {me}: that person starts from scratch (the old save stays in table old)
 GET /tag?me=ben  POST /tag {me, url or null}: the own link of somebody's NFC tag
-Who you are = the secret key in your link (table keys). Everything but GET /tag needs one; the admin key counts for everybody.
+Who you are = the secret key in your link (table keys). Everything needs one; the admin key counts for everybody.
 GET /who?key=  GET /links (admin)  POST /newkey {me} (admin): the old link of that person stops working"""
 import json, os, secrets, sqlite3, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -138,7 +138,7 @@ def replay(q):
     return json.loads(r[0])
 
 def tag(q):
-    r = tags.execute('select url from tags where name=?', (name(q.get('me', [''])[0]),)).fetchone()
+    r = tags.execute('select url from tags where name=?', (allow(qkey(q), name(q.get('me', [''])[0])),)).fetchone()
     return {'url': r[0] if r else None}
 
 def settag(b):

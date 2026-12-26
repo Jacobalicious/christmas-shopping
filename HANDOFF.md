@@ -17,13 +17,13 @@
   SECRET LINKS (12-26, people cheated by editing #name; Jacob said NO PIN): the tag holds snowball/#<12 random characters>, the server checks it on every call. #name links are dead ('Tap your figure to play!').
   Phone remembers its key (localStorage snowkey), so the plain link works after one tap. Keys: Tower ~/snowball/data/keys.db, copy in private/links.txt. NEVER put them in the repo (public).
   Admin needs its own secret link once per phone (admin.html#key, in private/links.txt); then Copy link / Write tag (Android) / New link (kills the old one) per person. Test: private/shots/keys.py.
-  Older tests in private/shots that open #name or call /state without a key need the key now (see keys.py). Jacob must rewrite ALL tags already on figures.
+  Older tests in private/shots that open #name or call /state without a key need the key now (see keys.py). All tags on figures were rewritten 12-26.
   Own public repo Jacobalicious/snowball = copy of game/. Publish: commit + git push, then `bash tools/push_game.sh`.
-  Old christmas-shopping/game/ link forwards there with ?query and #name: given-away figures have it, so NEVER rename/remove this repo or game/.
+  Old christmas-shopping/game/ address still forwards there (no tag uses it any more; without a key it shows the locked screen).
   Admin: snowball/admin.html (also a button on home, only on the admin's phone): everybody's own link, Play (?stay#name, admin phone only, never forwards).
+  My tag (game/tag.js): person sets their own link, their secret link then forwards AT ONCE. No Save button, the box saves itself. Android Chrome also writes tags (Web NFC); iPhones can't.
   Admin Reset (two taps) = that person from scratch, tag link stays. Server POST /reset: counts up `resets`, old save kept in table `old`, attacks on them deleted; save.r must match, so phones drop their old save within 6s at home.
   Admin Test games = ./?stay&test=ice-all-4 (start|ice|wood|mix|brick - plain|all - 4|5), TEST in game.js: nothing saved or sent. Check: private/shots/reset.py.
-  My tag (game/tag.js): person sets their own link; game/#name forwards AT ONCE (no countdown). No Save button, the box saves itself. Android Chrome also writes tags (Web NFC); iPhones can't.
   All tag links were empty (= game) at the end of 12-23. Server: data/tags.db, survives resets.
   Character lines = FAMILY.say in game/chibi.js. Jacob wants no "I made this" type lines for himself; he picks/swaps lines often.
   4 throws instead of 5 (Jacob, "maybe"); old recordings keep 5 (rec.n). Same bot, buried of 24, 5 -> 4 throws: starter 18->15, ice 9->4, ice all specials 19->8,
@@ -31,7 +31,7 @@
   Jacob beat every test fort with 4 plain snowballs, so 12-23 "more blocks": ready-made fort (AUTO) 16 -> 28 pieces, bag 14 planks/5 long/14 blocks/3 snowmen
   (older saves get the difference once, save.more), wood/brick limit MOST 6 -> 12, starter forts got a front and back wall (WALLS in game.js).
   Bot now, 4 plain: starter 11-12/24, every built fort 0/24; all specials: starter 23/40, ice 8/40, wood 3/40. Too hard for the family? Take a layer out of AUTO. Forts people already built stay as they were.
-  Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, Max's figure -> new link, writing the new link on a tag, how 4 shots feels, fresh start.
+  Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, how 4 shots feels, fresh start.
   Leaderboard (12-25, live): button on home, stars out of 24. Server tables forts (fort version per person) + stars (best attack, tied to a version). Changing a fort (piece added/removed/moved 25+ units)
   = new version: everybody's stars on it stop counting, attackers get a sign on home + 'New fort!' badge (picker, leaderboard) until they attack it again. save.stars is now a copy of the server's. Test: private/shots/lead.py. Db before: Tower ~/snowball/backup-before-leaderboard.db.
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
@@ -52,7 +52,6 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-0000. Jacob rewrites every tag with the new secret links and sends them to people; then check he sees nobody locked out.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
 0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
