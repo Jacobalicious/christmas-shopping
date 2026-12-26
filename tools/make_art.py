@@ -80,9 +80,9 @@ for f in ('smile', 'evil', 'gloating', 'fright', 'dead', 'tempered', 'cute'):
     Z = Image.new('RGBA', (330, 400)); Z.alpha_composite(o(N / f'faces/{f}.png').crop((0, 0, 290, 286)), (X, Y)); save('face-' + f, Z, True)
 
 # ---- blocks: whole, chipped, cracked for each shape ----
-IDX = {'wood': ('Wood', dict(v=(19, 24, 51), h=(12, 15, 47), b=(11, 14, 46), q=(17, 22, 49))),
-       'ice': ('Glass', dict(v=(21, 26, 53), h=(14, 17, 49), b=(13, 16, 48), q=(19, 24, 51))),
-       'brick': ('Stone', dict(v=(20, 25, 52), h=(13, 16, 48), b=(12, 15, 47), q=(18, 23, 50)))}
+IDX = {'wood': ('Wood', dict(v=(19, 24, 51), h=(12, 15, 47), b=(11, 14, 46), q=(17, 22, 49), r=(54, 5, 43))),
+       'ice': ('Glass', dict(v=(21, 26, 53), h=(14, 17, 49), b=(13, 16, 48), q=(19, 24, 51), r=(1, 7, 45))),
+       'brick': ('Stone', dict(v=(20, 25, 52), h=(13, 16, 48), b=(12, 15, 47), q=(18, 23, 50), r=(0, 6, 44)))}
 for m, (d, t) in IDX.items():
     for k, ns in t.items():
         for i, n in enumerate(ns): save(f'{m}-{k}{i}', o(K / f'{d} elements/element{d}{n:03}.png'))
@@ -105,8 +105,8 @@ ART['bg'] = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).dec
 # ---- Twemoji snowman, present, cookie, boomerang ----
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); pg = b.new_page(viewport={'width': 200, 'height': 200})
-    for n, c in (('snowman', '26c4'), ('gift', '1f381'), ('cookie', '1f36a'), ('boomerang', '1fa83')):
-        pg.set_content('<style>body{margin:0;background:transparent}svg{width:200px;height:200px}' + ('svg{box-sizing:border-box;padding:9px;filter:' + ' '.join(f'drop-shadow({x}px {y}px 0 #fff)' for x, y in ((5, 0), (-5, 0), (0, 5), (0, -5))) + '}' if n == 'boomerang' else '') + '</style>' + (A / f'x-twemoji/{c}.svg').read_text())
+    for n, c in (('snowman', '26c4'), ('gift', '1f381'), ('cookie', '1f36a'), ('boomerang', '1fa83'), ('stone', '1f94c'), ('firecracker', '1f9e8'), ('icecube', '1f9ca')):
+        pg.set_content('<style>body{margin:0;background:transparent}svg{width:200px;height:200px}' + ('svg{box-sizing:border-box;padding:9px;filter:' + ' '.join(f'drop-shadow({x}px {y}px 0 #fff)' for x, y in ((5, 0), (-5, 0), (0, 5), (0, -5))) + '}' if n in ('boomerang', 'stone', 'firecracker', 'icecube') else '') + '</style>' + (A / f'x-twemoji/{c}.svg').read_text())
         save(n, Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert('RGBA'))
     b.close()
 font = 'data:font/ttf;base64,' + base64.b64encode((A / 'x-font/LuckiestGuy.ttf').read_bytes()).decode()

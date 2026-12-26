@@ -13,7 +13,7 @@
 - Snowball Clash (game/): family snowball game, see In progress.
 
 ## In progress
-- Snowball Clash is LIVE (last update: boomerang), no half-finished code. The family is playing it.
+- Snowball Clash is LIVE (last update: 3 new snowballs, load screen, roofs, wide forts, Retry), no half-finished code. The family is playing it.
   SECRET LINKS (12-26, people cheated by editing #name; Jacob said NO PIN): the tag holds snowball/#<12 random characters>, the server checks it on every call. #name links are dead ('Tap your figure to play!').
   Phone remembers its key (localStorage snowkey), so the plain link works after one tap. Keys: Tower ~/snowball/data/keys.db, copy in private/links.txt. NEVER put them in the repo (public).
   Admin needs its own secret link once per phone (admin.html#key, in private/links.txt); then Copy link / Write tag (Android) / New link (kills the old one) per person. Test: private/shots/keys.py.
@@ -33,8 +33,14 @@
   Bot now, 4 plain: starter 11-12/24, every built fort 0/24; all specials: starter 23/40, ice 8/40, wood 3/40. Too hard for the family? Take a layer out of AUTO. Forts people already built stay as they were.
   Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, how 4 shots feels, fresh start.
   Boomerang (5th snowball, live): tap = dead straight line back to the slingshot, no gravity. Comes in a present (7th at the latest, next one if you opened more).
-  Tray now shows every snowball you own, you throw any 4 (THROWS = tray, LIMIT = 4 in game.js); recordings keep the tray in rec.th. A new kind = a line in AMMO + special() + the 1s in TEST.
-  Test: private/shots/back.py (all of it), bkpic.py (pictures). swap.py, lead.py, reset.py time out since the secret links (also without the boomerang): they need a key.
+  Boomerang hits ~3x harder since 12-25 (pow, density, thru in special()). swap.py, lead.py, reset.py, back.py are outdated (secret links / old tray).
+  8 snowballs: + Curling Stone (drops, slides), Firecracker (up, 9 sparks rain), Ice Cube (grows 2.5x). Unlock at presents 9, 11, 13 at the latest. Boom Gift explodes the moment it touches the fort.
+  My snowballs screen (loadout() in fort.js; home, attack picker, test games with all snowballs): save.load = the 4 you throw, save.got = HOW MANY you own ('One more ...' presents).
+  At most COPIES(i): 3 of each, Boom Gift 2 (3 of them buried the ice fort 24/24 with the bot). A new kind = a line in AMMO + special() + PIC (picture) + TEST got.
+  Roof piece (triangle; position = its centre of weight, h/6 below the picture's middle), everybody got 2 ice ones once (save.roofs), wood/brick in presents.
+  Builder: build anywhere within REACH=700 of the middle (further can't be hit), swipe snow = look around, hold a piece at the screen edge = scroll. Putting away = only the bottom part of the tray (before: any finger on the tray, so pieces near the snow vanished).
+  Cameras follow the width of the fort (ext, mid()). Retry button in an attack (retry()): same fort at once, broken-off attacks are not sent.
+  Tests, run them at the same time: weap.py, wide.py phone|desk, retry.py, stress.py <port> "[-1,-1,-1,-1]", bk2.py <folder> <port>, n6.py ice "[4,4,4,4]" <port> (balance with a load). n6 crashed once under load, never again in 500+ games; cause unknown.
   Leaderboard (12-25, live): button on home, stars out of 24. Server tables forts (fort version per person) + stars (best attack, tied to a version). Changing a fort (piece added/removed/moved 25+ units)
   = new version: everybody's stars on it stop counting, attackers get a sign on home + 'New fort!' badge (picker, leaderboard) until they attack it again. save.stars is now a copy of the server's. Test: private/shots/lead.py. Db before: Tower ~/snowball/backup-before-leaderboard.db.
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
@@ -55,8 +61,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00000. Jacob wants 'some new weapons'; only the boomerang is built. Asked him which next, no answer yet: Curling Stone (tap = drops and slides along the ground), Firecracker (tap = shoots up, sparks rain down), Ice Cube (tap = grows huge), or his own idea.
-  Also waiting: does the boomerang come back too fast/slow/weak (speed 30 in special()). He tests in Admin > Test games, all snowballs, ice fort.
+00000. Jacob tests on his phone: new snowballs, My snowballs, roofs + wide building, Retry. Then tune what he reports.
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
