@@ -13,7 +13,7 @@
 - Snowball Clash (game/): family snowball game, see In progress.
 
 ## In progress
-- Snowball Clash is LIVE (last update: 3 new snowballs, load screen, roofs, wide forts, Retry), no half-finished code. The family is playing it.
+- Snowball Clash is LIVE (last update 12-25: stronger new snowballs, steel, tidy tray, 30-piece limit, snapping), no half-finished code. The family is playing it.
   SECRET LINKS (12-26, people cheated by editing #name; Jacob said NO PIN): the tag holds snowball/#<12 random characters>, the server checks it on every call. #name links are dead ('Tap your figure to play!').
   Phone remembers its key (localStorage snowkey), so the plain link works after one tap. Keys: Tower ~/snowball/data/keys.db, copy in private/links.txt. NEVER put them in the repo (public).
   Admin needs its own secret link once per phone (admin.html#key, in private/links.txt); then Copy link / Write tag (Android) / New link (kills the old one) per person. Test: private/shots/keys.py.
@@ -23,7 +23,7 @@
   Admin: snowball/admin.html (also a button on home, only on the admin's phone): everybody's own link, Play (?stay#name, admin phone only, never forwards).
   My tag (game/tag.js): person sets their own link, their secret link then forwards AT ONCE. No Save button, the box saves itself. Android Chrome also writes tags (Web NFC); iPhones can't.
   Admin Reset (two taps) = that person from scratch, tag link stays. Server POST /reset: counts up `resets`, old save kept in table `old`, attacks on them deleted; save.r must match, so phones drop their old save within 6s at home.
-  Admin Test games = ./?stay&test=ice-all-4 (start|ice|wood|mix|brick - plain|all - 4|5), TEST in game.js: nothing saved or sent. Check: private/shots/reset.py.
+  Admin Test games = ./?stay&test=ice-all-4 (start|ice|wood|mix|brick|steel - plain|all - 4|5), TEST in game.js: nothing saved or sent. Check: private/shots/reset.py.
   Server data: data/snow.db (game), data/tags.db (own links), data/keys.db (secret keys); the last two survive resets. Db before secret links: Tower ~/snowball/backup-before-secret-links.db. Older backups on Tower: offered to delete, Jacob has not answered.
   Character lines = FAMILY.say in game/chibi.js. Jacob wants no "I made this" type lines for himself; he picks/swaps lines often.
   4 throws instead of 5 (Jacob, "maybe"); old recordings keep 5 (rec.n). Same bot, buried of 24, 5 -> 4 throws: starter 18->15, ice 9->4, ice all specials 19->8,
@@ -66,8 +66,11 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00000. Everything Jacob asked for on 12-25 is published and checked live; nothing half-finished. Waiting for his test: Admin > Test games > All snowballs > Ice fort (3 new ones now much stronger: too strong? Firecracker first),
-  My fort (block right on the snow, build far to the side), Retry, boomerang strength. Then tune (numbers in special() and SPARK in game.js). If he reports a freeze: suspect the Ice Cube (see the n6 crash above).
+00000. Everything asked for is published; nothing half-finished. Waiting for Jacob's test, then tune:
+  - My fort: does snapping click too easily or not enough (R in magnet(), fort.js)? Two upright planks + a long plank across should line up by itself.
+  - Admin > Test games: new snowballs too strong (Firecracker first; offered to limit it to 2 like the Boom Gift, COPIES)? Steel fort is meant to be nearly impossible (bot: 0/24).
+  - Phones with the game still open must reload, or steel pieces are missing in forts they attack.
+  - Offered, no answer: stronger Boomerang. If he reports a freeze: suspect the Ice Cube (n6 crash above; 280 stress games since, no crash).
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
