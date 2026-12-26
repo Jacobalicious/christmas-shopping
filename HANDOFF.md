@@ -70,6 +70,7 @@
   - My fort: does snapping click too easily or not enough (R in magnet(), fort.js)? Two upright planks + a long plank across should line up by itself.
   - Admin > Test games: new snowballs too strong (Firecracker first; offered to limit it to 2 like the Boom Gift, COPIES)? Steel fort is meant to be nearly impossible (bot: 0/24).
   - Phones with the game still open must reload, or steel pieces are missing in forts they attack.
+  - Cancel a throw (12-25, live): while pulling, a Cancel sign shows; drag onto it and let go (also back to the slingshot, or Esc). pulling()/onNope() in game.js, test private/shots/nope.py 568 320 9031. Jacob to test on his phone.
   - Boomerang: weak enough now? If he reports a freeze: suspect the Ice Cube (n6 crash above; 280 stress games since, no crash).
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
