@@ -36,7 +36,8 @@
   Boomerang made weaker again 12-25 (Jacob asked): pow 1.2, thru .76, density .005, speed 32 in special() (was 2.5/.93/.009/36). One good throw breaks ice 2.7/wood 1.6/brick 1.0 pieces (was 3.7/2.8/2.4). Test: private/shots/boomer.py <port> ice. swap.py, lead.py, reset.py, back.py are outdated (secret links / old tray).
   8 snowballs: + Curling Stone (drops, slides), Firecracker (up, 9 sparks rain), Ice Cube (grows 2.5x). Unlock at presents 9, 11, 13 at the latest. Boom Gift explodes the moment it touches the fort.
   New 3 made much stronger 12-25 (Jacob: 'a lot more dmg'): pow in special(), sparks in crackle(), and wave() = every block they smash cracks its neighbours (b.wave=[how far, how hard]). Boomerang not touched.
-  Then weaker again 12-25 (Jacob: too much): stone pow 3.2 wave 80/12, cube pow 3 wave 130/20, sparks pow .75 no wave. Bot, 3 of one + 1 plain, buried of 24 ice/brick: Stone 0/1, Firecracker 9/0 (n6_320.py), Ice Cube 8/0, one of each on ice 3 (before 19/0, 23/16, 17/10).
+  12-25 weakened (too much), then half back up (Jacob: 'wayy too low'): now stone pow 4.7 thru .95 wave 90/20, cube 4.3/.92/150,31, sparks 1.3/.76/44,4. Bot, 3 of one + 1 plain, buried of 24 ice/brick: Stone 4/0, Firecracker 23/0 (n6_320.py), Ice Cube 12/0.
+  Too strong was: 5.5/.96/95,24 - 5.5/.95/170,42 - 3/.9/60,14 (19/0, 23/16, 17/10). Too weak was: 3.2/.9/80,12 - 3/.88/130,20 - .75/.7/none (0/1, 9/0, 8/0).
   Builder 12-25 (Jacob picked these; he did NOT want merging materials): steel (MAT, 2x brick, darkened Kenney metal in make_art.py, at most STEEL=4 in total, from presents, everybody got 1 block once: save.steel),
   tidy tray (material buttons #mats left, 5 shapes, x/30 counter), ROOM=30 pieces per fort without yourself (bigger old forts stay and can be moved around, but nothing new until under 30: jaden, dad, henry, mom, max),
   magnet edges (magnet() in fort.js: side/top/edges/across two pillars, straight pieces only, yellow outline = clicked). Test: private/shots/mag.py 844 390 8981 0. In tests click '#mats [data-m=wood]' before dragging a piece.
@@ -71,7 +72,7 @@
   - Admin > Test games: steel fort is meant to be nearly impossible (bot: 0/24).
   - Phones with the game still open must reload, or steel pieces are missing in forts they attack.
   - Cancel a throw (12-25, live): pull back to the slingshot and let go (under NOTHROW=34, the dots vanish), or Esc. Jacob did NOT want a Cancel button; Retry = circle arrow only. Test: private/shots/nope.py 568 320 9031.
-  - New snowballs made weaker 12-25 (Jacob: too much dmg): weak enough now?
+  - New snowballs now in between too strong and too weak: right?
   - Boomerang: weak enough now? If he reports a freeze: suspect the Ice Cube (n6 crash above; 280 stress games since, no crash).
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
