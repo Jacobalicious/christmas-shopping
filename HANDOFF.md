@@ -60,8 +60,11 @@
   TROPHIES (game/trophy.js, 12-26): TROPHY list = every trophy (need/have/prize), counters in save.tr, won in save.tro, gold presents in save.golds ('leg' = legendary, 1 in 20 presents), clothes/trail in save.look (server sends everybody's as looks).
   Snowballs AMMO 8-12 (dragon, hole, snow, magnet, gold; FREE=8 = never in normal presents, gold = once a day save.goldDay), physics in powers()/morph()/POWERS in game.js. Blocks = materials bouncy, spike, shield, diamond (only shape block, SPECIAL in fort.js).
   Counters started at 0 on 12-26 (stars counted at once). Number 1 for 3 days = server table crown. Shards 1 in 15 presents.
-  Bot, 1 of it + 3 plain, buried of 20 ice/brick: Dragon 12/4, Gold about 10/1 (ice measured at power 4.6 and 6, live is 5.2), Avalanche 7/0, Hole 3/0, Magnet 1/20 on steel. Balance test: private/shots/n8.py <fort,..> "[8,0,0,0]" <port> 20 "{gold:[..]}" (last = other POWERS).
-  Tests: tro.py <port> (whole flow + server), pow.py <port> <ball> <fort> (pictures + replay the same), small12.py (small phones), stress.py (all passed 12-26; tro.py not rerun after the last small-phone CSS change, small12.py was). Db before: Tower ~/snowball/backup-before-trophies.db, server-before-trophies.py.
+  12-26 retuned after Jacob's test (hole 'way too powerful', gold 'no more than a regular', magnet 'goes towards the metal'):
+  hole reach 380->300, pull 4.5->3.2, bang 90->55 (one well-placed hole buried 40% before, now about 8%); gold is strong without a tap and blows up on first touch (goldBang), tap = faster;
+  magnet hangs still, pulls ALL steel out through everything and flies off with it (o.held, s.load, s.lift); only drops on the fort if there is no steel.
+  Bot, 1 of it + 3 plain, buried ice/brick: Dragon 12/4 of 20, Gold 12/0 of 16, Hole 1/0 of 16, Avalanche 7/0 of 20. One ball by tap distance: private/shots/hole.py <port> <ball> <forts> "[150,30]" "{}" 20 "[.4,.8]". Balance test: private/shots/n8.py <fort,..> "[8,0,0,0]" <port> 20 "{gold:[..]}" (last = other POWERS).
+  Tests: tro.py <port> (whole flow + server), pow.py <port> <ball> <fort> (pictures + replay the same), small12.py (small phones), stress.py (all passed 12-26; tro.py uses port and port+1, never run two at once). Db before: Tower ~/snowball/backup-before-trophies.db, server-before-trophies.py.
 
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
   private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Mom PRINTED 12-22. Max sent to Puppy
@@ -71,7 +74,7 @@
 
 ## Next
 000000. TROPHIES went live 12-26 (Jacob asked for "a lot harder to get" stuff, all of the list built). Waiting for his test: Admin > Test games > Trophy blocks with all snowballs, and the Trophies button on home. Everyone must reload the game first.
-  He was asked which new snowballs feel too strong or too weak: tune one at a time in POWERS (game.js). Bot says Dragon and Gold strongest, Black Hole weakest, Magnet mostly for steel.
+  Black Hole, Gold and Magnet were changed 12-26 after his first test: waiting for his verdict, then tune one at a time in POWERS (game.js).
 00000. Everything asked for is published; nothing half-finished. Waiting for Jacob's test, then tune:
   - My fort: does snapping click too easily or not enough (R in magnet(), fort.js)? Two upright planks + a long plank across should line up by itself.
   - Admin > Test games: steel fort is meant to be nearly impossible (bot: 0/24).
