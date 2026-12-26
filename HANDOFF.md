@@ -13,7 +13,7 @@
 - Snowball Clash (game/): family snowball game, see In progress.
 
 ## In progress
-- Snowball Clash is LIVE (last update 12-25: stronger new snowballs, steel, tidy tray, 30-piece limit, snapping), no half-finished code. The family is playing it.
+- Snowball Clash is LIVE (last update 12-25: weaker Boomerang, new snowballs retuned, retry arrow, cancel a throw), no half-finished code. The family is playing it.
   SECRET LINKS (12-26, people cheated by editing #name; Jacob said NO PIN): the tag holds snowball/#<12 random characters>, the server checks it on every call. #name links are dead ('Tap your figure to play!').
   Phone remembers its key (localStorage snowkey), so the plain link works after one tap. Keys: Tower ~/snowball/data/keys.db, copy in private/links.txt. NEVER put them in the repo (public).
   Admin needs its own secret link once per phone (admin.html#key, in private/links.txt); then Copy link / Write tag (Android) / New link (kills the old one) per person. Test: private/shots/keys.py.
@@ -33,9 +33,9 @@
   Bot now, 4 plain: starter 11-12/24, every built fort 0/24; all specials: starter 23/40, ice 8/40, wood 3/40. Too hard for the family? Take a layer out of AUTO. Forts people already built stay as they were.
   Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, how 4 shots feels, fresh start.
   Boomerang: tap = dead straight line back to the slingshot, no gravity.
-  Boomerang made weaker again 12-25 (Jacob asked): pow 1.2, thru .76, density .005, speed 32 in special() (was 2.5/.93/.009/36). One good throw breaks ice 2.7/wood 1.6/brick 1.0 pieces (was 3.7/2.8/2.4). Test: private/shots/boomer.py <port> ice. swap.py, lead.py, reset.py, back.py are outdated (secret links / old tray).
+  Boomerang made weaker again 12-25 (Jacob asked): pow 1.2, thru .76, density .005, speed 32 in special() (was 2.5/.93/.009/36). One good throw breaks ice 2.7/wood 1.6/brick 1.0 pieces (was 3.7/2.8/2.4). Test: private/shots/boomer.py <port> ice (its V list swaps in values by matching the OLD 2.5/.93/.009 line: update that match before reuse). swap.py, lead.py, reset.py, back.py are outdated (secret links / old tray).
   8 snowballs: + Curling Stone (drops, slides), Firecracker (up, 9 sparks rain), Ice Cube (grows 2.5x). Unlock at presents 9, 11, 13 at the latest. Boom Gift explodes the moment it touches the fort.
-  New 3 made much stronger 12-25 (Jacob: 'a lot more dmg'): pow in special(), sparks in crackle(), and wave() = every block they smash cracks its neighbours (b.wave=[how far, how hard]). Boomerang not touched.
+  New 3 (Stone, Firecracker, Ice Cube) are tuned by pow in special(), sparks in crackle(), and wave() = every block they smash cracks its neighbours (b.wave=[how far, how hard]).
   12-25 weakened (too much), then half back up (Jacob: 'wayy too low'): now stone pow 4.7 thru .95 wave 90/20, cube 4.3/.92/150,31, sparks 1.3/.76/44,4. Bot, 3 of one + 1 plain, buried of 24 ice/brick: Stone 4/0, Firecracker 23/0 (n6_320.py), Ice Cube 12/0.
   Too strong was: 5.5/.96/95,24 - 5.5/.95/170,42 - 3/.9/60,14 (19/0, 23/16, 17/10). Too weak was: 3.2/.9/80,12 - 3/.88/130,20 - .75/.7/none (0/1, 9/0, 8/0).
   Builder 12-25 (Jacob picked these; he did NOT want merging materials): steel (MAT, 2x brick, darkened Kenney metal in make_art.py, at most STEEL=4 in total, from presents, everybody got 1 block once: save.steel),
@@ -64,7 +64,6 @@
   12-22 (done ~13:13, pauses at layer 15 for the NFC tag).
 - Jaden LIP (private/jaden-nfc-70mm-lip.3mf) was sliced in Studio on 12-21 (P1S, white PLA, walls 4, tree build-plate-only, pause layer 15
   = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
-- Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
 00000. Everything asked for is published; nothing half-finished. Waiting for Jacob's test, then tune:
@@ -72,8 +71,9 @@
   - Admin > Test games: steel fort is meant to be nearly impossible (bot: 0/24).
   - Phones with the game still open must reload, or steel pieces are missing in forts they attack.
   - Cancel a throw (12-25, live): pull back to the slingshot and let go (under NOTHROW=34, the dots vanish), or Esc. Jacob did NOT want a Cancel button; Retry = circle arrow only. Test: private/shots/nope.py 568 320 9031.
-  - New snowballs now in between too strong and too weak: right?
-  - Boomerang: weak enough now? If he reports a freeze: suspect the Ice Cube (n6 crash above; 280 stress games since, no crash).
+  - New snowballs: he said too strong, then 'wayy too low', now in between. Waiting for his verdict; then change ONE weapon at a time, in small steps (Firecracker on ice is very sensitive: sparks pow .75 = 9/24, 1.1 = 18/24, 1.3 = 23/24).
+  - Boomerang: weak enough now? Not known if 'wayy too low' also meant this one; it was left alone and he was told.
+  - If he reports a freeze: suspect the Ice Cube (n6 crash above; 280 stress games since, no crash).
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
