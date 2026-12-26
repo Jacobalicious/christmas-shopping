@@ -66,6 +66,13 @@
   = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
 
 ## Next
+**BIG JOB 12-26: Jacob said "do all of that" to this list (hard-to-get stuff). Build in stages, tick off here:**
+  Snowballs: Snow Dragon (flies through fort, freezes what it touches; all 24 stars), Black Hole (sucks blocks in, pops; 3 stars on 5 forts), Avalanche (wall of snow; win 25 attacks),
+   Magnet Ball (rips steel out; beat a fort that has steel), Golden Snowball (super strong, one throw per day; attack 7 days in a row).
+  Fort pieces: Bouncy block (fort survives 10 attacks), Ice spikes (split a snowball in half; survives 3 in a row), Shield bubble (blocks one hit then gone; survives 25), Diamond block (stronger than steel, 1 per fort; 10 shards, ~1 in 15 presents has one).
+  Show-off only: Gold outfit (#1 on leaderboard 3 days), Snowball trails sparkles/fire/rainbow (win with only plain snowballs), Fort flags (one per person you have 3 stars on), Secret character (everything else first).
+  Trophies screen with progress bars ("7/25 wins"); Legendary presents 1 in 20 with a gold box.
+  Stages: [ ] A trophies+counters(+server) [ ] B snowballs [ ] C pieces [ ] D show-off [ ] E legendary [ ] F balance, publish
 00000. Everything asked for is published; nothing half-finished. Waiting for Jacob's test, then tune:
   - My fort: does snapping click too easily or not enough (R in magnet(), fort.js)? Two upright planks + a long plank across should line up by itself.
   - Admin > Test games: steel fort is meant to be nearly impossible (bot: 0/24).
