@@ -13,7 +13,7 @@
 - Snowball Clash (game/): family snowball game, see In progress.
 
 ## In progress
-- Snowball Clash is LIVE (last update 12-26, secret links), no half-finished code. The family is playing it.
+- Snowball Clash is LIVE (last update: boomerang), no half-finished code. The family is playing it.
   SECRET LINKS (12-26, people cheated by editing #name; Jacob said NO PIN): the tag holds snowball/#<12 random characters>, the server checks it on every call. #name links are dead ('Tap your figure to play!').
   Phone remembers its key (localStorage snowkey), so the plain link works after one tap. Keys: Tower ~/snowball/data/keys.db, copy in private/links.txt. NEVER put them in the repo (public).
   Admin needs its own secret link once per phone (admin.html#key, in private/links.txt); then Copy link / Write tag (Android) / New link (kills the old one) per person. Test: private/shots/keys.py.
@@ -55,7 +55,8 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00000. Jacob wants more new weapons: asked him which (curling stone, firecracker, ice cube offered). He tries the boomerang in Admin > Test games, all snowballs.
+00000. Jacob wants 'some new weapons'; only the boomerang is built. Asked him which next, no answer yet: Curling Stone (tap = drops and slides along the ground), Firecracker (tap = shoots up, sparks rain down), Ice Cube (tap = grows huge), or his own idea.
+  Also waiting: does the boomerang come back too fast/slow/weak (speed 30 in special()). He tests in Admin > Test games, all snowballs, ice fort.
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
@@ -66,6 +67,7 @@
 4. Gift messages (card.html CARDS, to be merged into the game's gift box opening); NFC tags (B075CFXY8V fast / B087M9FLM4 cheap).
 
 ## Must know
+- Side question from Jacob about the Tower: notes and open questions in private/tower-notes.md (keep them out of this public repo).
 - Server deploy: copy server.py over Tower ~/snowball/server.py in place (it is a mounted file), `docker restart snowball`; server first, then push_game.sh. A new screen's state name must be in the list in update() in game.js, else the physics runs without a world.
 - Game tests: private/shots/tag.py jacob|ben, admin.py, swap.py, old5.py have their own ports: run them at the same time. n5.py <forts> "[1,0,0,0]" <port> = balance bot. hair.py <out.png> draws characters big.
 - Secret links tests: private/shots/keys.py (local, 48 checks, ~1 min), livekeys.py (live, read-only). XP going down on somebody is normal: it rolls over at each present.
