@@ -33,7 +33,7 @@
   Bot now, 4 plain: starter 11-12/24, every built fort 0/24; all specials: starter 23/40, ice 8/40, wood 3/40. Too hard for the family? Take a layer out of AUTO. Forts people already built stay as they were.
   Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, how 4 shots feels, fresh start.
   Boomerang: tap = dead straight line back to the slingshot, no gravity.
-  Boomerang hits ~3x harder since 12-25 (pow, density, thru in special()). swap.py, lead.py, reset.py, back.py are outdated (secret links / old tray).
+  Boomerang made weaker again 12-25 (Jacob asked): pow 1.2, thru .76, density .005, speed 32 in special() (was 2.5/.93/.009/36). One good throw breaks ice 2.7/wood 1.6/brick 1.0 pieces (was 3.7/2.8/2.4). Test: private/shots/boomer.py <port> ice. swap.py, lead.py, reset.py, back.py are outdated (secret links / old tray).
   8 snowballs: + Curling Stone (drops, slides), Firecracker (up, 9 sparks rain), Ice Cube (grows 2.5x). Unlock at presents 9, 11, 13 at the latest. Boom Gift explodes the moment it touches the fort.
   New 3 made much stronger 12-25 (Jacob: 'a lot more dmg'): pow in special(), sparks in crackle(), and wave() = every block they smash cracks its neighbours (b.wave=[how far, how hard]). Boomerang not touched.
   Bot, 3 of one kind + 1 plain, buried of 24 ice/brick: Stone 19/0, Firecracker 23/16 (n6_320.py taps early; tapping late = weak), Ice Cube 17/10, one of each 3/6 (before: 0 everywhere).
@@ -70,7 +70,7 @@
   - My fort: does snapping click too easily or not enough (R in magnet(), fort.js)? Two upright planks + a long plank across should line up by itself.
   - Admin > Test games: new snowballs too strong (Firecracker first; offered to limit it to 2 like the Boom Gift, COPIES)? Steel fort is meant to be nearly impossible (bot: 0/24).
   - Phones with the game still open must reload, or steel pieces are missing in forts they attack.
-  - Offered, no answer: stronger Boomerang. If he reports a freeze: suspect the Ice Cube (n6 crash above; 280 stress games since, no crash).
+  - Boomerang: weak enough now? If he reports a freeze: suspect the Ice Cube (n6 crash above; 280 stress games since, no crash).
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
