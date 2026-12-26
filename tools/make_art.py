@@ -82,11 +82,14 @@ for f in ('smile', 'evil', 'gloating', 'fright', 'dead', 'tempered', 'cute'):
 # ---- blocks: whole, chipped, cracked for each shape ----
 IDX = {'wood': ('Wood', dict(v=(19, 24, 51), h=(12, 15, 47), b=(11, 14, 46), q=(17, 22, 49), r=(54, 5, 43))),
        'ice': ('Glass', dict(v=(21, 26, 53), h=(14, 17, 49), b=(13, 16, 48), q=(19, 24, 51), r=(1, 7, 45))),
-       'brick': ('Stone', dict(v=(20, 25, 52), h=(13, 16, 48), b=(12, 15, 47), q=(18, 23, 50), r=(0, 6, 44)))}
+       'brick': ('Stone', dict(v=(20, 25, 52), h=(13, 16, 48), b=(12, 15, 47), q=(18, 23, 50), r=(0, 6, 44))),
+       'steel': ('Metal', dict(v=(20, 25, 55), h=(13, 16, 51), b=(12, 15, 50), q=(18, 23, 53), r=(0, 6, 44)))}
+# steel is made darker, else it looks like ice
+def dark(im): z = ImageChops.multiply(im.convert('RGB'), Image.new('RGB', im.size, (150, 158, 178))); z.putalpha(im.getchannel('A')); return z
 for m, (d, t) in IDX.items():
     for k, ns in t.items():
-        for i, n in enumerate(ns): save(f'{m}-{k}{i}', o(K / f'{d} elements/element{d}{n:03}.png'))
-    for i in (1, 2, 3): save(f'{m}-bit{i}', o(K / f'Debris/debris{d}_{i}.png'))
+        for i, n in enumerate(ns): save(f'{m}-{k}{i}', (dark if m == 'steel' else lambda im: im)(o(K / f'{d} elements/element{d}{n:03}.png')))
+    for i in (1, 2, 3): save(f'{m}-bit{i}', dark(o(K / f'Debris/debrisStone_{i}.png')) if m == 'steel' else o(K / f'Debris/debris{d}_{i}.png'))
 for c in ('Red', 'Blue', 'Green', 'Yellow'): save('flag' + c, o(K / f'Other/flag{c}.png'))
 save('star', o(K / 'Other/starGold.png')); save('nostar', o(K / 'Other/starSilver.png')); save('bush', o(K / 'Other/frozenBush.png'))
 

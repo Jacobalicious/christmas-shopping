@@ -37,6 +37,9 @@
   8 snowballs: + Curling Stone (drops, slides), Firecracker (up, 9 sparks rain), Ice Cube (grows 2.5x). Unlock at presents 9, 11, 13 at the latest. Boom Gift explodes the moment it touches the fort.
   New 3 made much stronger 12-25 (Jacob: 'a lot more dmg'): pow in special(), sparks in crackle(), and wave() = every block they smash cracks its neighbours (b.wave=[how far, how hard]). Boomerang not touched.
   Bot, 3 of one kind + 1 plain, buried of 24 ice/brick: Stone 19/0, Firecracker 23/16 (n6_320.py taps early; tapping late = weak), Ice Cube 17/10, one of each 3/6 (before: 0 everywhere).
+  Builder 12-25 (Jacob picked these; he did NOT want merging materials): steel (MAT, 2x brick, darkened Kenney metal in make_art.py, at most STEEL=4 in total, from presents, everybody got 1 block once: save.steel),
+  tidy tray (material buttons #mats left, 5 shapes, x/30 counter), ROOM=30 pieces per fort without yourself (bigger old forts stay and can be moved around, but nothing new until under 30: jaden, dad, henry, mom, max),
+  magnet edges (magnet() in fort.js: side/top/edges/across two pillars, straight pieces only, yellow outline = clicked). Test: private/shots/mag.py 844 390 8981 0. In tests click '#mats [data-m=wood]' before dragging a piece.
   My snowballs screen (loadout() in fort.js; home, attack picker, test games with all snowballs): save.load = the 4 you throw, save.got = HOW MANY you own ('One more ...' presents).
   At most COPIES(i): 3 of each, Boom Gift 2 (3 of them buried the ice fort 24/24 with the bot). A new kind = a line in AMMO + special() + PIC (picture) + TEST got.
   Roof piece (triangle; position = its centre of weight, h/6 below the picture's middle), everybody got 2 ice ones once (save.roofs), wood/brick in presents.
