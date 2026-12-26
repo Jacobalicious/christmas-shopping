@@ -18,6 +18,7 @@ create table if not exists raids(id integer primary key autoincrement, by_ text,
 create table if not exists resets(name text primary key, n integer);
 create table if not exists old(name text, save text, at integer);
 create table if not exists forts(name text primary key, n integer, fort text);
+create table if not exists crown(name text primary key, since integer, best integer);
 create table if not exists stars(by_ text, to_ text, n integer, fort integer, primary key(by_, to_));''')
 # forts: which version of their fort somebody is on. stars: the best attack on the newest version you tried; they only count while that is still the fort.
 if not db.execute('select 1 from forts').fetchone():  # first start with the leaderboard: everybody keeps the stars they had
@@ -83,19 +84,30 @@ def newfort(who, fort):
     if r and r[0] and fort and same(fort, json.loads(r[0])): return
     db.execute('insert into forts values(?,1,?) on conflict(name) do update set n=n+1, fort=excluded.fort', (who, json.dumps(fort) if fort else None))
 
+def crown(board, me):  # how many days in a row somebody has been first on the leaderboard (their record). First together counts too
+    now = int(time.time()); st = {n: sum(s.values()) for n, s in board.items()}; top = max(st.values(), default=0)
+    for n in NAMES:
+        r = db.execute('select since, best from crown where name=?', (n,)).fetchone(); first = top > 0 and st.get(n) == top
+        if first and not r: db.execute('insert into crown values(?,?,0)', (n, now))
+        elif first and r[0] is None: db.execute('update crown set since=? where name=?', (now, n))
+        elif r and r[0] is not None and (not first or now - r[0] > r[1] + 60): db.execute('update crown set best=max(best,?), since=? where name=?', (now - r[0], r[0] if first else None, n))
+    db.commit(); r = db.execute('select best from crown where name=?', (me,)).fetchone()
+    return round(r[0] / 86400, 2) if r else 0
+
 def state(q):
-    me = allow(qkey(q), name(q.get('me', [''])[0])); mine = None; forts = {}
+    me = allow(qkey(q), name(q.get('me', [''])[0])); mine = None; forts = {}; looks = {}
     for n, s in db.execute('select name, save from saves'):
         s = json.loads(s)
         if n == me: mine = s
         if s.get('built') and isinstance(s.get('fort'), list): forts[n] = s['fort']
+        if isinstance(s.get('look'), dict): looks[n] = s['look']
     raids = [dict(zip(('id', 'by', 'to', 'stars', 'left', 'at'), r)) for r in
              db.execute('select id, by_, to_, stars, left_, at from raids order by id desc limit 60')]
     vers = dict(db.execute('select name, n from forts')); board, tried = {}, {}
     for by, to, n, f in db.execute('select by_, to_, n, fort from stars'):
         if n and f == vers.get(to, 0): board.setdefault(by, {})[to] = n
         if by == me: tried[to] = f
-    return {'save': mine, 'forts': forts, 'raids': raids, 'reset': resets(me), 'vers': vers, 'board': board, 'tried': tried}
+    return {'looks': looks, 'crown': crown(board, me), 'save': mine, 'forts': forts, 'raids': raids, 'reset': resets(me), 'vers': vers, 'board': board, 'tried': tried}
 
 def save(b):
     me, s = allow(b.get('key'), name(b.get('me'))), b.get('save')
@@ -115,7 +127,7 @@ def reset(b):
     allow(b.get('key'), 'admin'); me = name(b.get('me'))
     db.execute('insert into old select name, save, ? from saves where name=?', (int(time.time()), me))
     db.execute('delete from saves where name=?', (me,)); db.execute('delete from raids where to_=?', (me,))
-    db.execute('delete from stars where by_=?', (me,)); newfort(me, None)
+    db.execute('delete from stars where by_=?', (me,)); db.execute('delete from crown where name=?', (me,)); newfort(me, None)
     db.execute('insert into resets values(?,1) on conflict(name) do update set n=n+1', (me,)); db.commit()
     return {'ok': 1}
 

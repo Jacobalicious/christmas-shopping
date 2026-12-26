@@ -1,6 +1,6 @@
 """Turns the free art packs (private/assets-research/x-*) into game/art.js: every picture + the font, embedded.
 Run from anywhere: python tools/make_art.py. Family looks are in PEOPLE below."""
-import base64, io, json, pathlib
+import base64, io, json, pathlib, re
 from PIL import Image, ImageDraw, ImageChops
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -42,7 +42,7 @@ PEOPLE = {
 X, Y, CX = 20, 40, 165
 def big(fn):  # smooth flat shapes: draw at 4x, shrink
     M = Image.new('RGBA', (1320, 1600)); fn(ImageDraw.Draw(M), lambda *v: [k * 4 for k in v]); return M.resize((330, 400), Image.LANCZOS)
-def person(id, front, hair, shirt, pants, back=None, sleeve=None, glass=None, hat=None, hc=None, brim=None, extra=None):
+def person(id, front, hair, shirt, pants, back=None, sleeve=None, glass=None, hat=None, hc=None, brim=None, extra=None, beard=None):
     U = Image.new('RGBA', (330, 400)); O = U.copy()
     if back: U.alpha_composite(tint(o(N / f'hairs/back/{back}.brown.png'), hair), (X, Y))
     for s in (-1, 1): U.alpha_composite(tint(o(N / 'pants/pants.png'), pants, BLU), (CX - 13 + s * 18, Y + 266))
@@ -55,6 +55,7 @@ def person(id, front, hair, shirt, pants, back=None, sleeve=None, glass=None, ha
             for s in (-1, 1): d.rounded_rectangle(q(CX + s * 9 - 2, Y + 226, CX + s * 9 + 2, Y + 247), radius=8, fill='white')
     O.alpha_composite(big(deco))
     O.alpha_composite(o(N / 'skin/tint_1/head.cheeks.png'), (X, Y)); O.alpha_composite(tint(o(N / f'hairs/front/{front}.brown.png'), hair), (X, Y))
+    if beard: O.alpha_composite(o(N / f'beards/{beard}.png'), (X, Y))
     if hat:
         def cap(d, q):
             top = Y + 44
@@ -76,6 +77,12 @@ def person(id, front, hair, shirt, pants, back=None, sleeve=None, glass=None, ha
                 ImageDraw.Draw(g).line((x - 12, y + 9, x + 8, y - 13), fill=(150, 122, 180, 255), width=7)
         Z = Image.new('RGBA', (330, 400)); Z.alpha_composite(g, (X, Y)); save(id + '-glass', Z, True)
 for i, p in PEOPLE.items(): person(i, **p)
+# the trophy outfits: everybody in gold, and the secret Santa
+for i, p in PEOPLE.items():
+    g = {**p, 'shirt': '#ffc928', 'sleeve': '#ffd95c', 'pants': '#d8930f'}
+    if 'hat' in p: g.update(hc='#ffc928', brim='#fff0b0')
+    person(i + '-gold', **{k: v for k, v in g.items() if k != 'glass' and not (k == 'extra' and v in ('moto', 'jacket'))})
+person('santa', front='regular', hair='#ffffff', shirt='#d8323f', pants='#8f1f2b', hat='beanie', hc='#d8323f', brim='#ffffff', beard='long.white')
 for f in ('smile', 'evil', 'gloating', 'fright', 'dead', 'tempered', 'cute'):
     Z = Image.new('RGBA', (330, 400)); Z.alpha_composite(o(N / f'faces/{f}.png').crop((0, 0, 290, 286)), (X, Y)); save('face-' + f, Z, True)
 
@@ -105,13 +112,31 @@ bg = o(B / 'Backgrounds/backgroundForest.png'); f = io.BytesIO()
 ImageChops.multiply(bg.convert('RGB'), Image.new('RGB', bg.size, (196, 224, 246))).save(f, 'WEBP', quality=88)
 ART['bg'] = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode(), 'x': 0, 'y': 0, 'w': bg.width, 'h': bg.height}
 
+# ---- Twemoji pictures, some in other colours: {old: new} ----
+ICY = {'5C913B': '3f86c9', '77B255': '7cc4ee', '3E721D': '2b5f9b', 'A6D388': 'c9ecfb', 'FFCC4D': 'fff3dc', 'DD2E44': 'ff7d9c'}
+SPACE = {'55ACEE': '6a3fb0', '3B88C3': '4a2a86', '226699': '2b1758', 'BBDDF5': 'b79af0', '269': '2b1758'}
+GOLDBOX = {'FDD888': 'FFC21F', 'FCAB40': 'E89A0C', 'DA2F47': '8b6cf0'}
 # ---- Twemoji snowman, present, cookie, boomerang ----
+COL = {'flake': {'88C9F9': 'ffffff'}, 'dragon': ICY, 'hole': SPACE, 'giftgold': GOLDBOX}
+def recolor(svg, m): return re.sub(r'#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b', lambda h: '#' + {k.upper(): v for k, v in m.items()}.get(h[1].upper(), h[1]), svg)
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); pg = b.new_page(viewport={'width': 200, 'height': 200})
-    for n, c in (('snowman', '26c4'), ('gift', '1f381'), ('cookie', '1f36a'), ('boomerang', '1fa83'), ('stone', '1f94c'), ('firecracker', '1f9e8'), ('icecube', '1f9ca')):
-        pg.set_content('<style>body{margin:0;background:transparent}svg{width:200px;height:200px}' + ('svg{box-sizing:border-box;padding:9px;filter:' + ' '.join(f'drop-shadow({x}px {y}px 0 #fff)' for x, y in ((5, 0), (-5, 0), (0, 5), (0, -5))) + '}' if n in ('boomerang', 'stone', 'firecracker', 'icecube') else '') + '</style>' + (A / f'x-twemoji/{c}.svg').read_text())
+    for n, c in (('snowman', '26c4'), ('gift', '1f381'), ('cookie', '1f36a'), ('boomerang', '1fa83'), ('stone', '1f94c'), ('firecracker', '1f9e8'), ('icecube', '1f9ca'),
+                 ('dragon', '1f409'), ('hole', '1f300'), ('avalanche', '1f3d4'), ('magnet', '1f9f2'), ('gem', '1f48e'), ('cup', '1f3c6'), ('heart', '2764'), ('flake', '2744'), ('mushroom', '1f344'), ('shieldpic', '1f6e1'), ('giftgold', '1f381')):
+        pg.set_content('<style>body{margin:0;background:transparent}svg{width:200px;height:200px}' + ('svg{box-sizing:border-box;padding:9px;filter:' + ' '.join(f'drop-shadow({x}px {y}px 0 #fff)' for x, y in ((5, 0), (-5, 0), (0, 5), (0, -5))) + '}' if n in ('boomerang', 'stone', 'firecracker', 'icecube', 'dragon', 'hole', 'avalanche', 'magnet') else '') + '</style>' + recolor((A / f'x-twemoji/{c}.svg').read_text(), COL.get(n, {})))
         save(n, Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert('RGBA'))
     b.close()
+# ---- trophy blocks: the frame of the explosive blocks, filled with a colour and a picture. Whole, chipped, cracked ----
+pics = {n: Image.open(io.BytesIO(base64.b64decode(ART[n]['s'].split(',')[1]))).convert('RGBA') for n in ('mushroom', 'shieldpic', 'gem')}
+YEL = lambda r, g, b: r > 180 and b < 90 and g > 120
+def shade(im, col): z = ImageChops.multiply(im.convert('RGB'), Image.new('RGB', im.size, rgb(col))); z.putalpha(im.getchannel('A')); return z
+for m, fill, frame, pic, bit in (('bouncy', '#ff9db1', '#ff8fb4', 'mushroom', '#ff8fb4'), ('shield', '#8fd6ff', '#7fa6e8', 'shieldpic', '#7fa6e8'), ('diamond', '#d9f6ff', '#a8f0ff', 'gem', '#a8f0ff')):
+    for i, n in enumerate((11, 14, 49)):
+        im = o(K / f'Explosive elements/elementExplosive{n:03}.png'); px = im.load(); yel = {(x, y) for y in range(im.height) for x in range(im.width) if YEL(*px[x, y][:3])}
+        im = shade(im, frame); px = im.load(); f = rgb(fill)
+        for x, y in yel: px[x, y] = f + (255,)
+        g = pics[pic].copy(); g.thumbnail((int(im.width * .5),) * 2); im.alpha_composite(g, ((im.width - g.width) // 2, (im.height - g.height) // 2)); save(f'{m}-q{i}', im)
+    for i in (1, 2, 3): save(f'{m}-bit{i}', shade(o(K / f'Debris/debrisStone_{i}.png'), bit))
 font = 'data:font/ttf;base64,' + base64.b64encode((A / 'x-font/LuckiestGuy.ttf').read_bytes()).decode()
 out = R / 'game/art.js'
 out.write_text('// Made by tools/make_art.py. Do not edit. Credits: see CREDITS.md\nconst FONT=' + json.dumps(font) + ',ART=' + json.dumps(ART, separators=(',', ':')) + ';\n', encoding='utf-8')
