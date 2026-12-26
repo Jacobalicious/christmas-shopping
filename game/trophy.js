@@ -2,7 +2,7 @@
 // save.tr = the counters, save.tro = what you have won, save.golds = gold presents waiting (a trophy id, or 'leg' = a legendary one), save.look = what you wear.
 const sumStars=()=>rivals().reduce((n,k)=>n+(save.stars[k]||0),0),perfect=()=>rivals().filter(k=>save.stars[k]===3);
 const ballPrize=k=>()=>{const i=AMMO.findIndex(a=>a.k===k);return{img:i,s:AMMO[i].tip,f:()=>gotBall(i)}};
-const blockPrize=(m,n,s)=>()=>({n:(n>1?n+' x ':'')+SNAME[m],img:pic('block-'+m),s,f:()=>addBlock(m,n),fort:1});
+const blockPrize=(m,n,s)=>()=>({n:(n>1?n+' x ':'')+SNAME[m],img:blockPic(m),s,f:()=>addBlock(m,n),fort:1});
 const showPrize=(key,v,s)=>()=>({s,f:()=>{},wear:()=>setLook(key,v)});
 const addBlock=(m,n)=>save.bag['block-'+m]=(save.bag['block-'+m]||0)+n;
 const TABS=['Snowballs','Fort','Show off'],LEGMAX={bouncy:4,spike:4,shield:2};
@@ -44,7 +44,7 @@ const more=()=>prizes().length>0||save.shards<10||legLeft().length>0; // is ther
 function legend(){
   const L=legLeft().map(t=>({r:4,n:t.n,...look1(t),s:'You can only find this in a legendary present',f:()=>save.tro[t.id]=1,wear:()=>setLook(...t.use)}));
   if(save.shards<10)L.push(shards(3));
-  for(const m in LEGMAX){const h=save.bag['block-'+m]||0;if(h&&h<LEGMAX[m])L.push({r:4,n:`One more ${SNAME[m]}`,img:pic('block-'+m),s:'Even harder to beat!',f:()=>addBlock(m,1),fort:1})}
+  for(const m in LEGMAX){const h=save.bag['block-'+m]||0;if(h&&h<LEGMAX[m])L.push({r:4,n:`One more ${SNAME[m]}`,img:blockPic(m),s:'Even harder to beat!',f:()=>addBlock(m,1),fort:1})}
   return L.length?L[Math.floor(Math.random()*L.length)]:cookie(120);
 }
 function unwrap(id){const t=TROPHY.find(t=>t.id===id);return t&&t.prize?{r:3,n:t.n,...look1(t),...t.prize()}:legend()}
@@ -58,14 +58,15 @@ function setLook(k,v){const L=save.look;L[k]=L[k]===v?'':v;if(L[k]&&k==='gold')L
 // ---------- the screen ----------
 let tab=0;
 const face1=k=>{const was=save.look;save.look={[k]:1};const s=portrait(me);save.look=was;return s};
+const blockPic=m=>{const v=document.createElement('canvas'),o=c;v.width=v.height=96;c=v.getContext('2d');c.translate(48,54);c.scale(.95,.95);const b=toObj({k:'block',m});b.position={x:0,y:0};drawObj(b);c=o;return v.toDataURL()};
 const trailPic=k=>{const v=document.createElement('canvas'),o=c;v.width=v.height=96;c=v.getContext('2d');drawTrail(Array.from({length:7},(_,i)=>({x:10+i*12.5,y:80-i*11,r:4+i*1.7})),k);c=o;return v.toDataURL()};
-const look1=t=>({img:t.ball!==undefined?icons[t.ball]:t.pic?pic(t.pic):t.trail?trailPic(t.trail):t.face?face1(t.face):ART[t.img].s});
+const look1=t=>({img:t.ball!==undefined?icons[t.ball]:t.pic?blockPic(t.pic.slice(6)):t.trail?trailPic(t.trail):t.face?face1(t.face):ART[t.img].s});
 function trophies(){away('trophy');show('trophy');trophyUI()}
 function trophyUI(){
   $('ttabs').innerHTML='';TABS.forEach((s,i)=>{const b=document.createElement('button');b.className='btn sm'+(i===tab?' on':'');b.textContent=s;b.onclick=()=>{wake();tab=i;tone(500,.08,{type:'triangle',v:.2});trophyUI()};$('ttabs').append(b)});
   $('tcards').innerHTML='';for(const t of TROPHY.filter(t=>t.tab===tab)){
     const b=document.createElement('button'),got=save.tro[t.id],h=Math.min(t.need,t.have()),on=t.use&&got&&save.look[t.use[0]]===t.use[1];
-    b.className=(got||t.auto&&h?'':'lock')+(on?' on':'');
+    b.className=(got||t.auto&&h?'':'lock'+(t.tab===1?' see':''))+(on?' on':'');
     b.innerHTML=`<img src="${look1(t).img}"><span>${t.id==='santa'&&!got?'???':t.n}</span><small>${got&&!t.auto?'':t.how}</small>`+(got?`<em>${save.golds.includes(t.id)?'Open your present!':t.use?on?'On':'Tap to use':'Yours!'}</em>`:t.leg?'<em></em>':`<span class="xb"><u style="width:${h/t.need*100}%"></u><i>${h}/${t.need}</i></span>`);
     b.onclick=()=>{wake();if(!t.use||!got||save.golds.includes(t.id))return;setLook(...t.use);tone(640,.09,{type:'triangle',v:.25});buzz(12);trophyUI()};$('tcards').append(b)}
 }

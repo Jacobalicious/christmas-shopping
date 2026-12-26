@@ -59,6 +59,12 @@
   Art = game/art.js from tools/make_art.py. Never hand-draw art, no gradients/glow. Disliked: "Snowballs come from here" sign, trees behind the tray buttons,
   yellow oval under picked person, point-blank shots, box-grid builder, Defend, computer rivals.
 
+  TROPHIES (game/trophy.js, 12-26): TROPHY list = every trophy (need/have/prize), counters in save.tr, won in save.tro, gold presents in save.golds ('leg' = legendary, 1 in 20 presents), clothes/trail in save.look (server sends everybody's as looks).
+  Snowballs AMMO 8-12 (dragon, hole, snow, magnet, gold; FREE=8 = never in normal presents, gold = once a day save.goldDay), physics in powers()/morph()/POWERS in game.js. Blocks = materials bouncy, spike, shield, diamond (only shape block, SPECIAL in fort.js).
+  Counters started at 0 on 12-26 (stars counted at once). Number 1 for 3 days = server table crown. Shards 1 in 15 presents.
+  Bot, 1 of it + 3 plain, buried of 20 ice/brick: Dragon 12/4, Gold 11/1, Avalanche 7/0, Hole 3/0, Magnet 1/20 on steel. Balance test: private/shots/n8.py <fort,..> "[8,0,0,0]" <port> 20 "{gold:[..]}" (last = other POWERS).
+  Tests: tro.py <port> (whole flow + server), pow.py <port> <ball> <fort> (pictures + replay the same), small12.py (small phones), stress.py. Db before: Tower ~/snowball/backup-before-trophies.db, server-before-trophies.py.
+
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
   private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Mom PRINTED 12-22. Max sent to Puppy
   12-22 (done ~13:13, pauses at layer 15 for the NFC tag).
@@ -66,13 +72,7 @@
   = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
 
 ## Next
-**BIG JOB 12-26: Jacob said "do all of that" to this list (hard-to-get stuff). Build in stages, tick off here:**
-  Snowballs: Snow Dragon (flies through fort, freezes what it touches; all 24 stars), Black Hole (sucks blocks in, pops; 3 stars on 5 forts), Avalanche (wall of snow; win 25 attacks),
-   Magnet Ball (rips steel out; beat a fort that has steel), Golden Snowball (super strong, one throw per day; attack 7 days in a row).
-  Fort pieces: Bouncy block (fort survives 10 attacks), Ice spikes (split a snowball in half; survives 3 in a row), Shield bubble (blocks one hit then gone; survives 25), Diamond block (stronger than steel, 1 per fort; 10 shards, ~1 in 15 presents has one).
-  Show-off only: Gold outfit (#1 on leaderboard 3 days), Snowball trails sparkles/fire/rainbow (win with only plain snowballs), Fort flags (one per person you have 3 stars on), Secret character (everything else first).
-  Trophies screen with progress bars ("7/25 wins"); Legendary presents 1 in 20 with a gold box.
-  Stages: [ ] A trophies+counters(+server) [ ] B snowballs [ ] C pieces [ ] D show-off [ ] E legendary [ ] F balance, publish
+000000. TROPHIES went live 12-26 (Jacob asked for "a lot harder to get" stuff, all of the list built). Waiting for his test: Admin > Test games > Trophy blocks with all snowballs, and the Trophies button on home.
 00000. Everything asked for is published; nothing half-finished. Waiting for Jacob's test, then tune:
   - My fort: does snapping click too easily or not enough (R in magnet(), fort.js)? Two upright planks + a long plank across should line up by itself.
   - Admin > Test games: steel fort is meant to be nearly impossible (bot: 0/24).
