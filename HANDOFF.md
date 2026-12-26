@@ -13,7 +13,7 @@
 - Snowball Clash (game/): family snowball game, see In progress.
 
 ## In progress
-- Snowball Clash is LIVE (last update 12-25, leaderboard), no half-finished code. The family is playing it.
+- Snowball Clash is LIVE (last update 12-26, secret links), no half-finished code. The family is playing it.
   SECRET LINKS (12-26, people cheated by editing #name; Jacob said NO PIN): the tag holds snowball/#<12 random characters>, the server checks it on every call. #name links are dead ('Tap your figure to play!').
   Phone remembers its key (localStorage snowkey), so the plain link works after one tap. Keys: Tower ~/snowball/data/keys.db, copy in private/links.txt. NEVER put them in the repo (public).
   Admin needs its own secret link once per phone (admin.html#key, in private/links.txt); then Copy link / Write tag (Android) / New link (kills the old one) per person. Test: private/shots/keys.py.
@@ -24,7 +24,7 @@
   My tag (game/tag.js): person sets their own link, their secret link then forwards AT ONCE. No Save button, the box saves itself. Android Chrome also writes tags (Web NFC); iPhones can't.
   Admin Reset (two taps) = that person from scratch, tag link stays. Server POST /reset: counts up `resets`, old save kept in table `old`, attacks on them deleted; save.r must match, so phones drop their old save within 6s at home.
   Admin Test games = ./?stay&test=ice-all-4 (start|ice|wood|mix|brick - plain|all - 4|5), TEST in game.js: nothing saved or sent. Check: private/shots/reset.py.
-  All tag links were empty (= game) at the end of 12-23. Server: data/tags.db, survives resets.
+  Server data: data/snow.db (game), data/tags.db (own links), data/keys.db (secret keys); the last two survive resets. Db before secret links: Tower ~/snowball/backup-before-secret-links.db. Older backups on Tower: offered to delete, Jacob has not answered.
   Character lines = FAMILY.say in game/chibi.js. Jacob wants no "I made this" type lines for himself; he picks/swaps lines often.
   4 throws instead of 5 (Jacob, "maybe"); old recordings keep 5 (rec.n). Same bot, buried of 24, 5 -> 4 throws: starter 18->15, ice 9->4, ice all specials 19->8,
   wood all specials 11->4. Offered easier-to-knock-out characters (BOSSHP in game.js); waiting for Jacob to try it.
@@ -52,6 +52,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
+0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
 0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
@@ -63,6 +64,7 @@
 ## Must know
 - Server deploy: copy server.py over Tower ~/snowball/server.py in place (it is a mounted file), `docker restart snowball`; server first, then push_game.sh. A new screen's state name must be in the list in update() in game.js, else the physics runs without a world.
 - Game tests: private/shots/tag.py jacob|ben, admin.py, swap.py, old5.py have their own ports: run them at the same time. n5.py <forts> "[1,0,0,0]" <port> = balance bot. hair.py <out.png> draws characters big.
+- Secret links tests: private/shots/keys.py (local, 48 checks, ~1 min), livekeys.py (live, read-only). XP going down on somebody is normal: it rolls over at each present.
 - itch.io free downloads work by curl (csrf_token POST to <page>/file/<upload_id>?source=game_download); kenney.nl pages gave no zip link, OpenGameArt has the same packs.
 - Game tests (git-ignored), run from project root: private/shots/fresh.py (first join, reset; its 'empty Done' step is outdated, empty forts are allowed now), small.py (tiny fort, attack shows up), swap.py (swap, presents), inc.py (builder pictures), lab.py (picker on a phone), private/shots/n1.py a (builder) / b (attack, server, replay), n2.py ice,wood,mix,start (balance), n4.py (forts stand still). Never set body.id (Matter uses it; ours is .no).
 - Jacob wants an Angry Birds feel (NOT top-down), as addictive and good-looking as possible. Never use Jacob's pink-shark figure in the game. No real photos online.
