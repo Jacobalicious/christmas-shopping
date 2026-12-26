@@ -102,11 +102,11 @@ bg = o(B / 'Backgrounds/backgroundForest.png'); f = io.BytesIO()
 ImageChops.multiply(bg.convert('RGB'), Image.new('RGB', bg.size, (196, 224, 246))).save(f, 'WEBP', quality=88)
 ART['bg'] = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode(), 'x': 0, 'y': 0, 'w': bg.width, 'h': bg.height}
 
-# ---- Twemoji snowman, present, cookie ----
+# ---- Twemoji snowman, present, cookie, boomerang ----
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); pg = b.new_page(viewport={'width': 200, 'height': 200})
-    for n, c in (('snowman', '26c4'), ('gift', '1f381'), ('cookie', '1f36a')):
-        pg.set_content('<style>body{margin:0;background:transparent}svg{width:200px;height:200px}</style>' + (A / f'x-twemoji/{c}.svg').read_text())
+    for n, c in (('snowman', '26c4'), ('gift', '1f381'), ('cookie', '1f36a'), ('boomerang', '1fa83')):
+        pg.set_content('<style>body{margin:0;background:transparent}svg{width:200px;height:200px}' + ('svg{box-sizing:border-box;padding:9px;filter:' + ' '.join(f'drop-shadow({x}px {y}px 0 #fff)' for x, y in ((5, 0), (-5, 0), (0, 5), (0, -5))) + '}' if n == 'boomerang' else '') + '</style>' + (A / f'x-twemoji/{c}.svg').read_text())
         save(n, Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert('RGBA'))
     b.close()
 font = 'data:font/ttf;base64,' + base64.b64encode((A / 'x-font/LuckiestGuy.ttf').read_bytes()).decode()

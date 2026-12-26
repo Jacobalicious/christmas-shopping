@@ -32,6 +32,9 @@
   (older saves get the difference once, save.more), wood/brick limit MOST 6 -> 12, starter forts got a front and back wall (WALLS in game.js).
   Bot now, 4 plain: starter 11-12/24, every built fort 0/24; all specials: starter 23/40, ice 8/40, wood 3/40. Too hard for the family? Take a layer out of AUTO. Forts people already built stay as they were.
   Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, how 4 shots feels, fresh start.
+  Boomerang (5th snowball, live): tap = dead straight line back to the slingshot, no gravity. Comes in a present (7th at the latest, next one if you opened more).
+  Tray now shows every snowball you own, you throw any 4 (THROWS = tray, LIMIT = 4 in game.js); recordings keep the tray in rec.th. A new kind = a line in AMMO + special() + the 1s in TEST.
+  Test: private/shots/back.py (all of it), bkpic.py (pictures). swap.py, lead.py, reset.py time out since the secret links (also without the boomerang): they need a key.
   Leaderboard (12-25, live): button on home, stars out of 24. Server tables forts (fort version per person) + stars (best attack, tied to a version). Changing a fort (piece added/removed/moved 25+ units)
   = new version: everybody's stars on it stop counting, attackers get a sign on home + 'New fort!' badge (picker, leaderboard) until they attack it again. save.stars is now a copy of the server's. Test: private/shots/lead.py. Db before: Tower ~/snowball/backup-before-leaderboard.db.
   Server: https://cat.tail50ab6c.ts.net:10000 (Tower ~/snowball, docker, 127.0.0.1:8797, `tailscale funnel --bg --https=10000`; undo: `tailscale funnel --https=10000 off`).
@@ -52,6 +55,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
+00000. Jacob wants more new weapons: asked him which (curling stone, firecracker, ice cube offered). He tries the boomerang in Admin > Test games, all snowballs.
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
