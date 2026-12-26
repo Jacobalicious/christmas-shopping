@@ -1,8 +1,10 @@
 """Snowball Clash family server: saves, forts and attack recordings. Plain Python, one SQLite file.
 GET /state?me=ben  POST /save {me, save}  POST /raid {me, to, stars, left, replay}  GET /replay?id=1
 POST /reset {me}: that person starts from scratch (the old save stays in table old)
-GET /tag?me=ben  POST /tag {me, url or null}: the own link of somebody's NFC tag"""
-import json, os, sqlite3, threading, time
+GET /tag?me=ben  POST /tag {me, url or null}: the own link of somebody's NFC tag
+Who you are = the secret key in your link (table keys). Everything but GET /tag needs one; the admin key counts for everybody.
+GET /who?key=  GET /links (admin)  POST /newkey {me} (admin): the old link of that person stops working"""
+import json, os, secrets, sqlite3, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -28,6 +30,13 @@ if not db.execute('select 1 from forts').fetchone():  # first start with the lea
 # in its own file, so a game reset does not wipe people's links
 tags = sqlite3.connect(os.path.join(os.path.dirname(os.environ.get('DB', 'snow.db')), 'tags.db'), check_same_thread=False)
 tags.execute('create table if not exists tags(name text primary key, url text)')
+# the secret links, also in their own file. Made here on the first start, never in the (public) repo
+keys = sqlite3.connect(os.path.join(os.path.dirname(os.environ.get('DB', 'snow.db')), 'keys.db'), check_same_thread=False)
+keys.execute('create table if not exists keys(name text primary key, key text unique)')
+def newkey(who):
+    keys.execute('insert or replace into keys values(?,?)', (who, ''.join(secrets.choice('abcdefghjkmnpqrstuvwxyz23456789') for _ in range(12)))); keys.commit()
+for n in sorted(NAMES) + ['admin']:
+    if not keys.execute('select 1 from keys where name=?', (n,)).fetchone(): newkey(n)
 lock, seen = threading.Lock(), {}
 
 class Bad(Exception): pass
@@ -39,6 +48,18 @@ def whole(x, lo, hi):
 def name(x):
     if not isinstance(x, str) or x not in NAMES: raise Bad
     return x
+
+def owner(key):
+    r = keys.execute('select name from keys where key=?', (key,)).fetchone() if isinstance(key, str) else None
+    if not r: raise Bad
+    return r[0]
+
+def allow(key, me):  # is this link the one of that person (or the admin's)?
+    o = owner(key)
+    if o != 'admin' and o != me: raise Bad
+    return me
+
+def qkey(q): return q.get('key', [''])[0]
 
 def resets(me):
     r = db.execute('select n from resets where name=?', (me,)).fetchone()
@@ -63,7 +84,7 @@ def newfort(who, fort):
     db.execute('insert into forts values(?,1,?) on conflict(name) do update set n=n+1, fort=excluded.fort', (who, json.dumps(fort) if fort else None))
 
 def state(q):
-    me = name(q.get('me', [''])[0]); mine = None; forts = {}
+    me = allow(qkey(q), name(q.get('me', [''])[0])); mine = None; forts = {}
     for n, s in db.execute('select name, save from saves'):
         s = json.loads(s)
         if n == me: mine = s
@@ -77,7 +98,7 @@ def state(q):
     return {'save': mine, 'forts': forts, 'raids': raids, 'reset': resets(me), 'vers': vers, 'board': board, 'tried': tried}
 
 def save(b):
-    me, s = name(b.get('me')), b.get('save')
+    me, s = allow(b.get('key'), name(b.get('me'))), b.get('save')
     if not isinstance(s, dict) or s.get('r', 0) != resets(me): raise Bad  # a phone from before a reset can't send its old save back
     v = whole(s.get('v'), 0, 10**9); t = json.dumps(s, separators=(',', ':'))
     if len(t) > 40_000 or not isinstance(s.get('fort'), list) or len(s['fort']) > 90: raise Bad
@@ -91,7 +112,7 @@ def save(b):
     return {'ok': 1}
 
 def reset(b):
-    me = name(b.get('me'))
+    allow(b.get('key'), 'admin'); me = name(b.get('me'))
     db.execute('insert into old select name, save, ? from saves where name=?', (int(time.time()), me))
     db.execute('delete from saves where name=?', (me,)); db.execute('delete from raids where to_=?', (me,))
     db.execute('delete from stars where by_=?', (me,)); newfort(me, None)
@@ -99,7 +120,7 @@ def reset(b):
     return {'ok': 1}
 
 def raid(b):
-    me, to, r = name(b.get('me')), name(b.get('to')), b.get('replay')
+    me, to, r = allow(b.get('key'), name(b.get('me'))), name(b.get('to')), b.get('replay')
     if me == to or not isinstance(r, dict) or not isinstance(r.get('t'), list) or not isinstance(r.get('fort'), list) or len(r['t']) > 5: raise Bad
     st, now = whole(b.get('stars'), 0, 3), version(to); f = whole(b.get('fv', now), 0, now)  # fv = the version of the fort that was attacked
     c = db.execute('insert into raids(by_,to_,stars,left_,at,replay) values(?,?,?,?,?,?)',
@@ -110,6 +131,7 @@ def raid(b):
     return {'id': c.lastrowid}
 
 def replay(q):
+    owner(qkey(q))
     i = q.get('id', [''])[0]
     r = db.execute('select replay from raids where id=?', (int(i) if i.isdigit() and len(i) < 12 else 0,)).fetchone()
     if not r: raise Bad
@@ -120,7 +142,7 @@ def tag(q):
     return {'url': r[0] if r else None}
 
 def settag(b):
-    me, u = name(b.get('me')), b.get('url')
+    me, u = allow(b.get('key'), name(b.get('me'))), b.get('url')
     if u is None: tags.execute('delete from tags where name=?', (me,))
     else:
         if not isinstance(u, str) or len(u) > 600 or not u.isascii() or any(c <= ' ' for c in u): raise Bad
@@ -128,6 +150,17 @@ def settag(b):
         if p.scheme not in ('http', 'https') or '.' not in (p.hostname or '') or '@' in p.netloc: raise Bad
         tags.execute('insert or replace into tags values(?,?)', (me, u))
     tags.commit(); return {'ok': 1}
+
+def who(q):
+    n = owner(qkey(q)); r = tags.execute('select url from tags where name=?', (n,)).fetchone()
+    return {'name': n, 'url': r[0] if r else None}
+
+def links(q):
+    allow(qkey(q), 'admin'); u = dict(tags.execute('select name, url from tags'))
+    return {'links': {n: {'key': k, 'url': u.get(n)} for n, k in keys.execute('select name, key from keys') if n != 'admin'}}
+
+def relink(b):
+    allow(b.get('key'), 'admin'); newkey(name(b.get('me'))); return {'ok': 1}
 
 class H(BaseHTTPRequestHandler):
     timeout = 20
@@ -146,10 +179,10 @@ class H(BaseHTTPRequestHandler):
             self.out(200, r)
         except (Bad, ValueError, TypeError, KeyError): self.out(400)
     def do_GET(self):
-        u = urlparse(self.path); f = {'/state': state, '/replay': replay, '/tag': tag}.get(u.path)
+        u = urlparse(self.path); f = {'/state': state, '/replay': replay, '/tag': tag, '/who': who, '/links': links}.get(u.path)
         self.run(f, parse_qs(u.query)) if f else self.out(404)
     def do_POST(self):
-        f = {'/save': save, '/raid': raid, '/reset': reset, '/tag': settag}.get(urlparse(self.path).path); n = self.headers.get('Content-Length', '')
+        f = {'/save': save, '/raid': raid, '/reset': reset, '/tag': settag, '/newkey': relink}.get(urlparse(self.path).path); n = self.headers.get('Content-Length', '')
         if not f: return self.out(404)
         if not n.isdigit() or int(n) > MAX_BODY: self.close_connection = True; return self.out(413)
         try: b = json.loads(self.rfile.read(int(n)))

@@ -14,10 +14,13 @@
 
 ## In progress
 - Snowball Clash is LIVE (last update 12-25, leaderboard), no half-finished code. The family is playing it.
-  LINK: https://jacobalicious.github.io/snowball/#name (jacob mom dad max henry makenna jaden ben oriana; these go on the tags). Plain link = "Who are you?" picker.
+  SECRET LINKS (12-26, people cheated by editing #name; Jacob said NO PIN): the tag holds snowball/#<12 random characters>, the server checks it on every call. #name links are dead ('Tap your figure to play!').
+  Phone remembers its key (localStorage snowkey), so the plain link works after one tap. Keys: Tower ~/snowball/data/keys.db, copy in private/links.txt. NEVER put them in the repo (public).
+  Admin needs its own secret link once per phone (admin.html#key, in private/links.txt); then Copy link / Write tag (Android) / New link (kills the old one) per person. Test: private/shots/keys.py.
+  Older tests in private/shots that open #name or call /state without a key need the key now (see keys.py). Jacob must rewrite ALL tags already on figures.
   Own public repo Jacobalicious/snowball = copy of game/. Publish: commit + git push, then `bash tools/push_game.sh`.
   Old christmas-shopping/game/ link forwards there with ?query and #name: given-away figures have it, so NEVER rename/remove this repo or game/.
-  Admin: snowball/admin.html (also a button on home, only where Jacob is/was the player): everybody's tag link, Change link, Play (?stay#name = never forwards, counts as Jacob looking). No password (Jacob told).
+  Admin: snowball/admin.html (also a button on home, only on the admin's phone): everybody's own link, Play (?stay#name, admin phone only, never forwards).
   Admin Reset (two taps) = that person from scratch, tag link stays. Server POST /reset: counts up `resets`, old save kept in table `old`, attacks on them deleted; save.r must match, so phones drop their old save within 6s at home.
   Admin Test games = ./?stay&test=ice-all-4 (start|ice|wood|mix|brick - plain|all - 4|5), TEST in game.js: nothing saved or sent. Check: private/shots/reset.py.
   My tag (game/tag.js): person sets their own link; game/#name forwards AT ONCE (no countdown). No Save button, the box saves itself. Android Chrome also writes tags (Web NFC); iPhones can't.
@@ -49,6 +52,7 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
+0000. Jacob rewrites every tag with the new secret links and sends them to people; then check he sees nobody locked out.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
 0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
