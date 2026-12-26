@@ -13,7 +13,7 @@
 - Snowball Clash (game/): family snowball game, see In progress.
 
 ## In progress
-- Snowball Clash is LIVE (last update 12-25: weaker Boomerang, new snowballs retuned, retry arrow, cancel a throw), no half-finished code. The family is playing it.
+- Snowball Clash is LIVE (last update 12-26: trophies), no half-finished code, all committed, pushed and published. The family is playing it.
   SECRET LINKS (12-26, people cheated by editing #name; Jacob said NO PIN): the tag holds snowball/#<12 random characters>, the server checks it on every call. #name links are dead ('Tap your figure to play!').
   Phone remembers its key (localStorage snowkey), so the plain link works after one tap. Keys: Tower ~/snowball/data/keys.db, copy in private/links.txt. NEVER put them in the repo (public).
   Admin needs its own secret link once per phone (admin.html#key, in private/links.txt); then Copy link / Write tag (Android) / New link (kills the old one) per person. Test: private/shots/keys.py.
@@ -31,13 +31,11 @@
   Jacob beat every test fort with 4 plain snowballs, so 12-23 "more blocks": ready-made fort (AUTO) 16 -> 28 pieces, bag 14 planks/5 long/14 blocks/3 snowmen
   (older saves get the difference once, save.more), wood/brick limit MOST 6 -> 12, starter forts got a front and back wall (WALLS in game.js).
   Bot now, 4 plain: starter 11-12/24, every built fort 0/24; all specials: starter 23/40, ice 8/40, wood 3/40. Too hard for the family? Take a layer out of AUTO. Forts people already built stay as they were.
-  Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, how 4 shots feels, fresh start.
   Boomerang: tap = dead straight line back to the slingshot, no gravity.
   Boomerang made weaker again 12-25 (Jacob asked): pow 1.2, thru .76, density .005, speed 32 in special() (was 2.5/.93/.009/36). One good throw breaks ice 2.7/wood 1.6/brick 1.0 pieces (was 3.7/2.8/2.4). Test: private/shots/boomer.py <port> ice (its V list swaps in values by matching the OLD 2.5/.93/.009 line: update that match before reuse). swap.py, lead.py, reset.py, back.py are outdated (secret links / old tray).
   8 snowballs: + Curling Stone (drops, slides), Firecracker (up, 9 sparks rain), Ice Cube (grows 2.5x). Unlock at presents 9, 11, 13 at the latest. Boom Gift explodes the moment it touches the fort.
   New 3 (Stone, Firecracker, Ice Cube) are tuned by pow in special(), sparks in crackle(), and wave() = every block they smash cracks its neighbours (b.wave=[how far, how hard]).
   12-25 weakened (too much), then half back up (Jacob: 'wayy too low'): now stone pow 4.7 thru .95 wave 90/20, cube 4.3/.92/150,31, sparks 1.3/.76/44,4. Bot, 3 of one + 1 plain, buried of 24 ice/brick: Stone 4/0, Firecracker 23/0 (n6_320.py), Ice Cube 12/0.
-  Too strong was: 5.5/.96/95,24 - 5.5/.95/170,42 - 3/.9/60,14 (19/0, 23/16, 17/10). Too weak was: 3.2/.9/80,12 - 3/.88/130,20 - .75/.7/none (0/1, 9/0, 8/0).
   Builder 12-25 (Jacob picked these; he did NOT want merging materials): steel (MAT, 2x brick, darkened Kenney metal in make_art.py, at most STEEL=4 in total, from presents, everybody got 1 block once: save.steel),
   tidy tray (material buttons #mats left, 5 shapes, x/30 counter), ROOM=30 pieces per fort without yourself (bigger old forts stay and can be moved around, but nothing new until under 30: jaden, dad, henry, mom, max),
   magnet edges (magnet() in fort.js: side/top/edges/across two pillars, straight pieces only, yellow outline = clicked). Test: private/shots/mag.py 844 390 8981 0. In tests click '#mats [data-m=wood]' before dragging a piece.
@@ -62,8 +60,8 @@
   TROPHIES (game/trophy.js, 12-26): TROPHY list = every trophy (need/have/prize), counters in save.tr, won in save.tro, gold presents in save.golds ('leg' = legendary, 1 in 20 presents), clothes/trail in save.look (server sends everybody's as looks).
   Snowballs AMMO 8-12 (dragon, hole, snow, magnet, gold; FREE=8 = never in normal presents, gold = once a day save.goldDay), physics in powers()/morph()/POWERS in game.js. Blocks = materials bouncy, spike, shield, diamond (only shape block, SPECIAL in fort.js).
   Counters started at 0 on 12-26 (stars counted at once). Number 1 for 3 days = server table crown. Shards 1 in 15 presents.
-  Bot, 1 of it + 3 plain, buried of 20 ice/brick: Dragon 12/4, Gold 11/1, Avalanche 7/0, Hole 3/0, Magnet 1/20 on steel. Balance test: private/shots/n8.py <fort,..> "[8,0,0,0]" <port> 20 "{gold:[..]}" (last = other POWERS).
-  Tests: tro.py <port> (whole flow + server), pow.py <port> <ball> <fort> (pictures + replay the same), small12.py (small phones), stress.py. Db before: Tower ~/snowball/backup-before-trophies.db, server-before-trophies.py.
+  Bot, 1 of it + 3 plain, buried of 20 ice/brick: Dragon 12/4, Gold about 10/1 (ice measured at power 4.6 and 6, live is 5.2), Avalanche 7/0, Hole 3/0, Magnet 1/20 on steel. Balance test: private/shots/n8.py <fort,..> "[8,0,0,0]" <port> 20 "{gold:[..]}" (last = other POWERS).
+  Tests: tro.py <port> (whole flow + server), pow.py <port> <ball> <fort> (pictures + replay the same), small12.py (small phones), stress.py (all passed 12-26; tro.py not rerun after the last small-phone CSS change, small12.py was). Db before: Tower ~/snowball/backup-before-trophies.db, server-before-trophies.py.
 
 - Mom + Max: Jacob picked the round-1 ones (mom-3, max-2). 3D made 12-22: private/mom.3mf, max.3mf, print files
   private/{mom,max}-nfc-70mm-lip.3mf (42mm base), viewers private/{mom,max}-paint.html. Mom PRINTED 12-22. Max sent to Puppy
@@ -72,7 +70,8 @@
   = 3.00mm, 1h6m 21g), waiting for Jacob to Send to Puppy; not known if he did. Studio window '* jaden-nfc-40mm-1col' (old 92mm) must NOT be sent.
 
 ## Next
-000000. TROPHIES went live 12-26 (Jacob asked for "a lot harder to get" stuff, all of the list built). Waiting for his test: Admin > Test games > Trophy blocks with all snowballs, and the Trophies button on home.
+000000. TROPHIES went live 12-26 (Jacob asked for "a lot harder to get" stuff, all of the list built). Waiting for his test: Admin > Test games > Trophy blocks with all snowballs, and the Trophies button on home. Everyone must reload the game first.
+  He was asked which new snowballs feel too strong or too weak: tune one at a time in POWERS (game.js). Bot says Dragon and Gold strongest, Black Hole weakest, Magnet mostly for steel.
 00000. Everything asked for is published; nothing half-finished. Waiting for Jacob's test, then tune:
   - My fort: does snapping click too easily or not enough (R in magnet(), fort.js)? Two upright planks + a long plank across should line up by itself.
   - Admin > Test games: steel fort is meant to be nearly impossible (bot: 0/24).
@@ -84,7 +83,7 @@
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
-0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game (by Christmas), then monthly gifts, seasonal themes, family trophy.
+0. (Offered 12-22, Jacob has not said go yet) Snowball Clash: gift box opening -> message -> game, then monthly gifts, seasonal themes, family trophy.
 1. Max: Jacob puts the NFC tag in at the layer 15 pause and resumes; then check the print came out. Mom's and Max's 3D viewers were sent to him.
 2. Jaden keyboard fidget needs 3 switches (Amazon B0FM88HSCL) + bases model 2305154.
 3. Gift boxes: PAPER from Amazon, not printed. Offered B0DK1QNDXH red glitter / B0BGXHH7JB gold (4.75x4.75x3.53in, fits 70mm fig), B0DXF726R5 white 3x3x4.
