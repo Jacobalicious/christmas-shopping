@@ -62,7 +62,7 @@
   Counters started at 0 on 12-26 (stars counted at once). Number 1 for 3 days = server table crown. Shards 1 in 15 presents.
   12-26 retuned after Jacob's test (hole 'way too powerful', gold 'no more than a regular', magnet 'goes towards the metal'):
   hole reach 380->300, pull 4.5->3.2, bang 90->55 (one well-placed hole buried 40% before, now about 8%); gold is strong without a tap and blows up on first touch (goldBang), tap = faster;
-  magnet hangs still, pulls ALL steel out through everything and flies off with it (o.held, s.load, s.lift); only drops on the fort if there is no steel.
+  magnet hangs still, pulls ALL steel out through everything and flies off with it (o.held, s.load, s.lift). Jacob: ONLY works on steel (no steel = fizzles, 'No steel!') and the person can't get hurt during a magnet throw (safe).
   Bot, 1 of it + 3 plain, buried ice/brick: Dragon 12/4 of 20, Gold 12/0 of 16, Hole 1/0 of 16, Avalanche 7/0 of 20. One ball by tap distance: private/shots/hole.py <port> <ball> <forts> "[150,30]" "{}" 20 "[.4,.8]". Balance test: private/shots/n8.py <fort,..> "[8,0,0,0]" <port> 20 "{gold:[..]}" (last = other POWERS).
   Tests: tro.py <port> (whole flow + server), pow.py <port> <ball> <fort> (pictures + replay the same), small12.py (small phones), stress.py (all passed 12-26; tro.py uses port and port+1, never run two at once). Db before: Tower ~/snowball/backup-before-trophies.db, server-before-trophies.py.
 

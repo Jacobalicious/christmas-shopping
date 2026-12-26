@@ -62,7 +62,7 @@ const AMMO=[
   {k:'dragon',n:'Snow Dragon',r:19,d:.0034,tip:'Tap in the air: it flies through everything and freezes it!'},
   {k:'hole',n:'Black Hole',r:18,d:.0034,tip:'Tap in the air to suck the fort in!'},
   {k:'snow',n:'Avalanche',r:20,d:.0042,tip:'Tap in the air to call an avalanche!'},
-  {k:'magnet',n:'Magnet Ball',r:19,d:.0042,tip:'Tap in the air to pull out all the steel!'},
+  {k:'magnet',n:'Magnet Ball',r:19,d:.0042,tip:'Tap in the air to pull out all the steel! Only works on steel.'},
   {k:'gold',n:'Golden Snowball',r:22,d:.0042,tip:'Blows up in gold when it hits. Tap = faster!'},
 ];
 const FREE=8,GOLD=12,LUMP={k:'lump',r:25,d:.003}; // FREE = the first trophy ball, GOLD = only one throw a day
@@ -213,8 +213,9 @@ function hits(e){
   }
 }
 function bonk(o,at){ev('h',o.no);o.last=time;o.hit++;o.face=1;if(o.hp>0){sfx.yelp();say(lookOf(own).santa?['Ho ho OW!','Naughty list!','My beard!']:FAMILY[own].say);txt(o.position.x,o.position.y-80,'BONK!','#ffd45e',30)}puff(at.x,at.y,12,'#fff',5)}
+let safe=false; // during a magnet throw nothing hurts the person: it only takes steel
 function harm(o,d,by,at){
-  if(o.dead||d<1.5)return;
+  if(o.dead||d<1.5||(safe&&o.kind==='boss')||(by&&by.k==='magnet'&&o.m!=='steel'))return;
   if(o.kind==='boss'&&by&&by.kind==='shot'&&by.k!=='spark')d=Math.max(d,10*by.pow);
   o.hp-=d;
   if(o.kind==='boss'&&time-(o.last||-9)>.25)bonk(o,at)
@@ -252,7 +253,7 @@ function shot(k,r,d,x,y,vx,vy){
   if(k==='stone')Body.setInertia(b,Infinity); // always flat on its belly
   Object.assign(b,{kind:'shot',k,r,born:time,lv:tiers[AMMO.findIndex(a=>a.k===(k==='spark'?'fire':k))]||0});b.pow=1+.3*b.lv;b.no=sid++;ev('s',b.no,k,r,x-FX,y);Composite.add(eng.world,b);shots.push(b);Body.setVelocity(b,{x:vx,y:vy});return b}
 function fire(){
-  const a=AMMO[THROWS[sel]];stepN=0;seenAt=new Map(objs.map(o=>[o.no,spots(o).join()]));cur={s:sel,p:[Math.round(pull.x),Math.round(pull.y)],f:[],e:[]};if(rec)rec.t.push(cur);
+  const a=AMMO[THROWS[sel]];safe=a.k==='magnet';stepN=0;seenAt=new Map(objs.map(o=>[o.no,spots(o).join()]));cur={s:sel,p:[Math.round(pull.x),Math.round(pull.y)],f:[],e:[]};if(rec)rec.t.push(cur);
   shot(a.k,a.r,a.d,SLING.x+pull.x,SLING.y+pull.y,-pull.x*POWER,-pull.y*POWER);
   if(a.k==='back')Body.setAngularVelocity(shots[shots.length-1],-.3);
   if(THROWS[sel]===GOLD&&!TEST&&!isTest()){save.goldDay=today();keep()}
@@ -280,14 +281,14 @@ function special(){
   if(b.k==='gold'){const l=Math.hypot(v.x,v.y)||1;goldOn(b);Body.setVelocity(b,{x:v.x/l*36,y:v.y/l*36});morph(b,'gold')}
 }
 // ---------- the trophy balls ----------
-const POWERS={lump:[12,.7],gold:[5.2,[150,32],240,60],dragon:[9,20],hole:[300,3.2,55,1.6,110],mag:[4]}; // tuned with private/shots/n8.py
+const POWERS={lump:[12,.7],gold:[5.2,[150,32],240,60],dragon:[9,20],hole:[300,3.2,55,1.6,110]}; // tuned with private/shots/n8.py
 // what a ball turns into when you tap: only looks and sound, so a replay can do it too
 function morph(b,how){
   ev('m',b.no,how);b.how=how;const{x,y}=b.position;
   if(how==='dragon'){b.r=40;b.grew=time;puff(x,y,26,'#7cc4ee',9);puff(x,y,18,'#fff',8);noise(.8,{f:300,to:1500,v:.5,type:'bandpass'});tone(170,.7,{type:'sawtooth',to:90,v:.12})}
   if(how==='hole'){b.r=32;b.grew=time;puff(x,y,22,'#6a3fb0',8);tone(400,1.1,{to:45,v:.5})}
   if(how==='mag'){puff(x,y,16,'#ffd45e',7);for(let i=0;i<5;i++)tone(140,.09,{type:'square',v:.1,at:i*.13})}
-  if(how==='heavy'){puff(x,y,10,'#fff',5);tone(500,.2,{to:120,v:.25})}
+  if(how==='fizz'){b.gone=true;puff(x,y,14,'#fff',5);txt(x,y-40,'No steel!','#fff',26);tone(300,.3,{to:120,v:.2})}
   if(how==='snow'){puff(x,y,30,'#fff',11);noise(1.8,{f:180,to:900,v:1});shake=16;buzz([80,40,120])}
   if(how==='gold'){puff(x,y,22,'#ffd45e',9);sfx.throw();sfx.star(1)}
   if(how==='bang'){sfx.boom();shake=20;buzz(90);puff(x,y,36,'#ffd45e',13);puff(x,y,24,'#fff',9);puff(x,y,18,'#f0a818',10);pops.push({ring:1,x,y,t:0})}
@@ -321,7 +322,7 @@ function powers(){
         const L=s.load.filter(o=>!o.dead),up=s.lift?Math.min(16,(s.n-s.lift)*.3):0,vy=s.lift?-up:p.y>-190?-3:0;Body.setVelocity(s,{x:0,y:vy});Body.setAngle(s,Math.sin(s.n*.5)*.2);let all=true;
         for(const o of L){const dx=p.x+Math.cos(o.slot)*62-o.position.x,dy=p.y+Math.sin(o.slot)*62-o.position.y,d=Math.hypot(dx,dy)||1,k=Math.min(d,4+s.n*.25,22);if(d>25)all=false;Body.setVelocity(o,{x:dx/d*k,y:dy/d*k+(d<25?vy:0)});Body.setAngularVelocity(o,d>25?.06:0)}
         if(L.length){if(!s.lift&&(all&&s.n>45||s.n>220)){s.lift=s.n;morph(s,'lift');s.how='mag'}if(p.y<-1300){for(const o of L)o.dead=true;s.gone=true}}
-        else if(s.n>25){s.isSensor=false;s.pow*=POWERS.mag[0];s.thru=.85;Body.setDensity(s,.008);Body.setVelocity(s,{x:9,y:24});morph(s,'heavy')}}
+        else if(s.n>45)morph(s,'fizz')}
     }
     if(!s.gone&&s.k!=='gone')for(const o of objs)if(o.m==='shield'&&!o.dead&&Math.hypot(o.position.x-s.position.x,o.position.y-s.position.y)<BUBBLE+s.r){burstBubble(s,o);break}
   }
