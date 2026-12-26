@@ -32,7 +32,7 @@
   (older saves get the difference once, save.more), wood/brick limit MOST 6 -> 12, starter forts got a front and back wall (WALLS in game.js).
   Bot now, 4 plain: starter 11-12/24, every built fort 0/24; all specials: starter 23/40, ice 8/40, wood 3/40. Too hard for the family? Take a layer out of AUTO. Forts people already built stay as they were.
   Reset + Test games went live 12-23 (server updated too, live admin page checked, Reset itself only tried on a local copy). Live db copy from before: Tower ~/snowball/backup-before-reset-button.db. Jacob still to test: test games + Reset, how 4 shots feels, fresh start.
-  Boomerang (5th snowball, live): tap = dead straight line back to the slingshot, no gravity. Comes in a present (7th at the latest, next one if you opened more).
+  Boomerang: tap = dead straight line back to the slingshot, no gravity.
   Boomerang hits ~3x harder since 12-25 (pow, density, thru in special()). swap.py, lead.py, reset.py, back.py are outdated (secret links / old tray).
   8 snowballs: + Curling Stone (drops, slides), Firecracker (up, 9 sparks rain), Ice Cube (grows 2.5x). Unlock at presents 9, 11, 13 at the latest. Boom Gift explodes the moment it touches the fort.
   My snowballs screen (loadout() in fort.js; home, attack picker, test games with all snowballs): save.load = the 4 you throw, save.got = HOW MANY you own ('One more ...' presents).
@@ -61,7 +61,8 @@
 - Ben + Oriana LIP versions sent to Puppy 12-21 (Ben printed).
 
 ## Next
-00000. Jacob tests on his phone: new snowballs, My snowballs, roofs + wide building, Retry. Then tune what he reports.
+00000. Everything Jacob asked for on 12-25 is published and checked live; nothing half-finished. Waiting for his test: Admin > Test games > All snowballs > Ice fort (are the 3 new ones too weak/strong?),
+  My fort (block right on the snow, build far to the side), Retry, boomerang strength. Then tune (numbers in special() and SPARK in game.js). If he reports a freeze: suspect the Ice Cube (see the n6 crash above).
 0000. Jacob taps a figure > My tag: it should load without an error (last change of 12-26, only tested by script). If a link leaks: Admin > New link, then rewrite that tag.
 000. Jacob tests the leaderboard: somebody he has beaten moves a block in My fort > Done!, within ~10s his home shows the sign, stars on them go to 0, yellow tag in the attack picker. Phones with the game open must reload first.
 00. Wait for Jacob's verdict on the bigger forts with 4 shots (Admin > Test games), then fix what he reports (Reset, new link, My tag).
